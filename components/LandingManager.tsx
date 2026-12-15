@@ -2,11 +2,14 @@
 
 import React, { useEffect, useMemo, useState } from 'react';
 import Link from 'next/link';
+import { useRouter } from 'next/navigation';
 import { LandingPageSummary } from '@/lib/getLandingPages';
 
 interface LandingManagerProps {
   pages: LandingPageSummary[];
   generatedAt: string;
+  deleteMode: 'local' | 'github' | 'off';
+  needsPassword: boolean;
   envStatus: {
     hasFbPixel: boolean;
     hasTikTokPixel: boolean;
@@ -41,7 +44,22 @@ const fmtDate = (iso: string) => {
   return Number.isNaN(d.getTime()) ? '—' : d.toLocaleDateString('vi-VN');
 };
 
-export default function LandingManager({ pages, generatedAt, envStatus }: LandingManagerProps) {
+export default function LandingManager({
+  pages: allPages,
+  generatedAt,
+  envStatus,
+  deleteMode,
+  needsPassword,
+}: LandingManagerProps) {
+  const router = useRouter();
+  const [removed, setRemoved] = useState<string[]>([]);
+  const pages = useMemo(() => allPages.filter((p) => !removed.includes(p.slug)), [allPages, removed]);
+  const [deleteTarget, setDeleteTarget] = useState<LandingPageSummary | null>(null);
+  const [confirmText, setConfirmText] = useState('');
+  const [adminPassword, setAdminPassword] = useState('');
+  const [deleting, setDeleting] = useState(false);
+  const [deleteError, setDeleteError] = useState('');
+  const [toast, setToast] = useState('');
   const [query, setQuery] = useState('');
   const [filterTemplate, setFilterTemplate] = useState<'all' | 'editorial' | 'festive'>('all');
   const [filterStatus, setFilterStatus] = useState<'all' | Status | 'warn'>('all');
@@ -140,6 +158,43 @@ export default function LandingManager({ pages, generatedAt, envStatus }: Landin
     a.download = `landing-pages-${new Date().toISOString().slice(0, 10)}.csv`;
     a.click();
     URL.revokeObjectURL(url);
+  };
+
+  const openDelete = (p: LandingPageSummary) => {
+    setDeleteTarget(p);
+    setConfirmText('');
+    setAdminPassword('');
+    setDeleteError('');
+  };
+
+  const confirmDelete = async () => {
+    if (!deleteTarget) return;
+    setDeleting(true);
+    setDeleteError('');
+    try {
+      const res = await fetch(`/api/landing/${deleteTarget.slug}`, {
+        method: 'DELETE',
+        headers: adminPassword ? { 'x-admin-password': adminPassword } : {},
+      });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok) {
+        setDeleteError(data.error || `Lỗi ${res.status}`);
+        return;
+      }
+      setRemoved((prev) => [...prev, deleteTarget.slug]);
+      setToast(
+        deleteMode === 'github'
+          ? `Đã xoá /${deleteTarget.slug} — Vercel đang build lại, link sẽ ngừng hoạt động sau khoảng 1 phút.`
+          : `Đã xoá thư mục app/${deleteTarget.slug}. Nhớ commit & push để gỡ trang trên bản live.`,
+      );
+      setTimeout(() => setToast(''), 9000);
+      setDeleteTarget(null);
+      router.refresh();
+    } catch {
+      setDeleteError('Không kết nối được máy chủ.');
+    } finally {
+      setDeleting(false);
+    }
   };
 
   const envChip = (ok: boolean, label: string) => (
@@ -433,6 +488,15 @@ export default function LandingManager({ pages, generatedAt, envStatus }: Landin
                             >
                               Cảm ơn
                             </Link>
+                            {deleteMode !== 'off' && (
+                              <button
+                                type="button"
+                                onClick={() => openDelete(p)}
+                                className="rounded-lg border border-red-200 bg-white px-2.5 py-1.5 text-xs font-semibold text-red-600 transition hover:bg-red-50"
+                              >
+                                Xoá
+                              </button>
+                            )}
                           </div>
                           <p className="mt-1.5 font-mono text-[10px] text-slate-400">{p.filePath}</p>
                         </td>
@@ -486,6 +550,80 @@ export default function LandingManager({ pages, generatedAt, envStatus }: Landin
           </div>
         </section>
       </main>
+
+      {deleteMode === 'off' && (
+        <p className="mx-auto max-w-6xl px-4 pb-8 text-[11px] text-slate-400 md:px-6">
+          Xoá trang trên bản live đang tắt. Muốn bật: thêm GITHUB_TOKEN và ADMIN_PASSWORD vào Vercel
+          (hoặc chạy npm run dev trên máy để xoá).
+        </p>
+      )}
+
+      {toast && (
+        <div className="fixed bottom-4 left-1/2 z-50 w-[92%] max-w-lg -translate-x-1/2 rounded-xl bg-slate-900 px-4 py-3 text-sm text-white shadow-lg">
+          {toast}
+        </div>
+      )}
+
+      {deleteTarget && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/50 px-4">
+          <div className="w-full max-w-md rounded-2xl bg-white p-6 shadow-xl">
+            <h2 className="text-base font-bold text-slate-900">Xoá landing page?</h2>
+            <p className="mt-2 text-sm text-slate-600">
+              Sẽ xoá toàn bộ thư mục <code className="font-mono">app/{deleteTarget.slug}</code>
+              {deleteMode === 'github'
+                ? ' trên GitHub (1 commit) và bản live sẽ ngừng hoạt động sau khi Vercel build lại.'
+                : ' trên máy này. Bản live chỉ đổi sau khi anh commit và push.'}{' '}
+              Dữ liệu dùng chung (<code className="font-mono">data/</code>) và các trang khác không bị ảnh hưởng.
+              Có thể khôi phục từ lịch sử Git.
+            </p>
+            <p className="mt-3 text-sm font-semibold text-slate-900">{deleteTarget.title}</p>
+
+            <label className="mt-4 block text-xs font-medium text-slate-500">
+              Gõ <b className="font-mono text-slate-800">{deleteTarget.slug}</b> để xác nhận
+            </label>
+            <input
+              type="text"
+              value={confirmText}
+              onChange={(e) => setConfirmText(e.target.value)}
+              className="mt-1 w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 font-mono text-sm focus:border-red-400 focus:bg-white focus:outline-none"
+              autoFocus
+            />
+
+            {needsPassword && (
+              <>
+                <label className="mt-3 block text-xs font-medium text-slate-500">Mật khẩu quản trị</label>
+                <input
+                  type="password"
+                  value={adminPassword}
+                  onChange={(e) => setAdminPassword(e.target.value)}
+                  className="mt-1 w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-sm focus:border-red-400 focus:bg-white focus:outline-none"
+                />
+              </>
+            )}
+
+            {deleteError && <p className="mt-3 text-sm font-medium text-red-600">{deleteError}</p>}
+
+            <div className="mt-5 flex justify-end gap-2">
+              <button
+                type="button"
+                onClick={() => setDeleteTarget(null)}
+                disabled={deleting}
+                className="rounded-lg border border-slate-200 bg-white px-4 py-2 text-sm font-semibold text-slate-700 hover:bg-slate-50"
+              >
+                Huỷ
+              </button>
+              <button
+                type="button"
+                onClick={confirmDelete}
+                disabled={deleting || confirmText !== deleteTarget.slug || (needsPassword && !adminPassword)}
+                className="rounded-lg bg-red-600 px-4 py-2 text-sm font-semibold text-white transition hover:bg-red-700 disabled:cursor-not-allowed disabled:opacity-40"
+              >
+                {deleting ? 'Đang xoá...' : 'Xoá vĩnh viễn'}
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   );
 }

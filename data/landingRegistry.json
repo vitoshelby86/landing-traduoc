@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-15T06:57:11.531Z",
+  "generatedAt": "2026-12-15T07:06:25.433Z",
   "pages": [
     {
       "slug": "van-hy-tra-mau-2",
@@ -27,16 +27,13 @@
     },
     {
       "slug": "van-thinh-song-tra",
-      "title": "Vạn Thịnh Song Trà — Bộ Trà Đinh Biếu Tặng Cao Cấp",
+      "title": "Vạn Thịnh Song Trà — Trà Đinh Thượng Hạng",
       "template": "festive",
       "filePath": "app/van-thinh-song-tra/page.tsx",
-      "heroImage": "https://traduoc.vn/wp-content/uploads/2025/06/01_96cf6790.jpg",
-      "minPrice": 740000,
-      "variantCount": 1,
-      "warnings": [
-        "Chưa có đánh giá khách hàng",
-        "Chưa có phiếu lô truy xuất"
-      ],
+      "heroImage": "/images/van-hy-tra/hop-100g.png",
+      "minPrice": 117000,
+      "variantCount": 5,
+      "warnings": [],
       "createdAt": "2026-12-15T13:33:54+07:00",
       "updatedAt": "2026-12-15T13:33:54+07:00"
     },
