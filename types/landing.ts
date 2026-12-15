@@ -59,6 +59,43 @@ export interface TraceabilityStep {
   description: string;
 }
 
+export interface TraceabilityTicket {
+  lotCode: string;
+  harvestDate: string;
+  originShort: string;
+  standard: string;
+  packSpec: string;
+  verifyUrl?: string;
+}
+
+export interface CompanyGalleryItem {
+  tag: string;
+  title: string;
+  caption: string;
+  image?: string;
+}
+
+export interface CompanyMilestone {
+  year: string;
+  title: string;
+  description: string;
+  highlight?: boolean;
+}
+
+export interface CompanyCertification {
+  code: string;
+  title: string;
+  description: string;
+}
+
+export interface CompanyProfile {
+  headline: string;
+  summary: string;
+  gallery: CompanyGalleryItem[];
+  certifications: CompanyCertification[];
+  milestones: CompanyMilestone[];
+}
+
 export interface MascotStory {
   image: string;
   headline: string;
@@ -79,6 +116,8 @@ export interface LandingPageProps {
   flavorOrigin: FlavorOrigin;
   mascot?: MascotStory;
   traceabilitySteps?: TraceabilityStep[];
+  traceabilityTicket?: TraceabilityTicket;
+  companyProfile?: CompanyProfile;
   brewingGuide: BrewingStep[];
   variants: ProductVariant[];
   realOffers?: RealOffer[];

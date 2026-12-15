@@ -2,6 +2,133 @@
 @tailwind components;
 @tailwind utilities;
 
+:root {
+  --bg: #fbfaf3;
+  --bg2: #eef5e2;
+  --text: #15251a;
+  --text2: #4b5b4d;
+  --line: rgba(21, 37, 26, 0.12);
+  --leaf: #3f8c33;
+  --leaf-d: #2c6e2a;
+  --fresh: #7cbd3d;
+  --lime: #cfe88a;
+  --sprout: #a9d45a;
+  --deep: #1e4d22;
+  --deep2: #173e1b;
+}
+
 html {
   scroll-behavior: smooth;
+  scroll-padding-top: 84px;
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  overflow-x: hidden;
+}
+
+::selection {
+  background: var(--fresh);
+  color: #10260f;
+}
+
+@keyframes spinSlow {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes scanLine {
+  0% {
+    top: 0;
+    opacity: 1;
+  }
+  50% {
+    top: calc(100% - 3px);
+    opacity: 1;
+  }
+  100% {
+    top: 0;
+    opacity: 1;
+  }
+}
+
+.animate-spin-slow {
+  animation: spinSlow 28s linear infinite;
+}
+
+.animate-scan {
+  animation: scanLine 1.3s ease-in-out 2;
+}
+
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--leaf-d);
+}
+
+.eyebrow::before {
+  content: "";
+  width: 28px;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--fresh);
+}
+
+.eyebrow-light {
+  color: var(--lime);
+}
+
+.eyebrow-light::before {
+  background: var(--lime);
+}
+
+.orn-divider {
+  display: block;
+  width: 120px;
+  height: 12px;
+  margin: 0.65rem auto 0;
+  background: linear-gradient(
+      90deg,
+      transparent,
+      #d6b86a 30%,
+      transparent 47%,
+      transparent 53%,
+      #d6b86a 70%,
+      transparent
+    )
+    center / 100% 1px no-repeat;
+  position: relative;
+}
+
+.orn-divider::after {
+  content: "❦";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -55%);
+  font-size: 0.75rem;
+  color: #c9a54e;
+}
+
+.tk-paper {
+  background-color: #fffdf6;
+  background-image: repeating-linear-gradient(
+    0deg,
+    rgba(21, 37, 26, 0.02) 0 1px,
+    transparent 1px 3px
+  );
+}
+
+.watermark-text {
+  background: linear-gradient(180deg, rgba(169, 212, 90, 0.42), rgba(169, 212, 90, 0));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
 }

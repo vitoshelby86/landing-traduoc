@@ -1,4 +1,3 @@
-// Dán mã này vào Google Sheet -> Extensions -> Apps Script -> Deploy -> Web app (Anyone)
 function doPost(e) {
   var sheet = SpreadsheetApp.getActiveSpreadsheet().getActiveSheet();
   var data = JSON.parse(e.postData.contents);
