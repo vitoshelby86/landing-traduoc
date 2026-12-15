@@ -6,7 +6,10 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "next lint"
+    "lint": "next lint",
+    "predev": "node scripts/generate-registry.mjs",
+    "prebuild": "node scripts/generate-registry.mjs",
+    "registry": "node scripts/generate-registry.mjs"
   },
   "dependencies": {
     "next": "^15.1.6",

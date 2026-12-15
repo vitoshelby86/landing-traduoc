@@ -1,13 +1,17 @@
 ---
 name: tao-landing
-description: Tự động tạo Landing Page sản phẩm Trà Dược Việt Nam theo chuẩn 19 module, hỗ trợ chọn Mẫu 1 (Editorial Light-First) hoặc Mẫu 2 (Festive & Gifting Light-First — Trà Biếu & Quà Tặng Thượng Hạng), tự lấy giá & link ảnh trực tiếp từ traduoc.vn (không tải file), kế thừa dữ liệu doanh nghiệp dùng chung, gắn sẵn Pixel/Google Sheet, kiểm tra build, đẩy Git và trả về domain live trên Vercel (landing.traduoc.vn/[slug]). Dùng khi người dùng yêu cầu tạo landing page cho bất kỳ dòng trà nào (VD: Vạn Hỷ Trà, Vạn Lộc Trà, Vạn Phúc Trà, Vạn Thịnh Song Trà, Trà Đinh...).
+description: Tự động tạo Landing Page sản phẩm Trà Dược Việt Nam theo chuẩn 19 module, hỗ trợ chọn Mẫu 1 (Editorial Light-First) hoặc Mẫu 2 (Festive & Gifting Light-First — Trà Biếu & Quà Tặng Thượng Hạng), tự lấy giá & link ảnh trực tiếp từ traduoc.vn (không tải file), kế thừa dữ liệu doanh nghiệp dùng chung, gắn sẵn Pixel/Google Sheet, kiểm tra build, đẩy Git và trả về domain live trên Vercel (landing-traduoc.vercel.app/[slug]), tự cập nhật trang quản lý ở trang chủ. Dùng khi người dùng yêu cầu tạo landing page cho bất kỳ dòng trà nào (VD: Vạn Hỷ Trà, Vạn Lộc Trà, Vạn Phúc Trà, Vạn Thịnh Song Trà, Trà Đinh...).
 ---
 
-# Trà Dược VN - Landing Page Factory (v6 — Remote Image URLs & Shared Assets)
+# Trà Dược VN - Landing Page Factory (v7 — Remote Image URLs & Shared Assets)
 
 ## Danh sách Template hiện có
 - **`editorial` (Mẫu số 1 — Mặc định):** Botanical Editorial & Heritage (`#fbfaf3` / `#eef5e2` / `#3f8c33` / `#1e4d22`), phù hợp dòng trà xanh chủ lực bán lẻ.
 - **`festive` (Mẫu số 2):** Contemporary Festive & Gifting Light-First (`#FFFDF9` / `#FAF4E8` / `#F2F7F3`, nhấn đỏ son `#B82925`, xanh ngọc lục bảo `#156846` và viền vàng đồng `#C89A3E`), phù hợp dòng trà biếu, quà tặng lễ Tết và đơn doanh nghiệp cần xuất VAT (*Vạn Hỷ Trà*, *Vạn Thịnh Song Trà*, *Combo Trà & Bánh*).
+
+## Trang quản lý (trang chủ `/`)
+- `components/LandingManager.tsx` + `lib/getLandingPages.ts` đọc `data/landingRegistry.json` (sinh lúc `predev`/`prebuild`). Hiển thị giá, ảnh, template, cảnh báo thiếu nội dung (đánh giá, phiếu lô, ảnh hero), copy link gốc/FB/TikTok kèm UTM, lọc/sắp xếp, xuất CSV; trạng thái/ghim/ghi chú lưu localStorage.
+- Trang mới chỉ cần nằm ở `app/<slug>/page.tsx`; không phải sửa trang quản lý. Luôn để `template` và `productName`/`title` viết dạng chuỗi đơn giản để script đọc được.
 
 ## Quy trình bắt buộc (Chạy tuần tự, không bỏ bước)
 
@@ -37,18 +41,21 @@ description: Tự động tạo Landing Page sản phẩm Trà Dược Việt Na
   - `tracking`: mặc định lấy `process.env.NEXT_PUBLIC_FB_PIXEL_ID` và `process.env.NEXT_PUBLIC_TIKTOK_PIXEL_ID` (ghi đè nếu người dùng truyền ID riêng).
 
 ### Bước 4: Build & Deploy GitHub -> Vercel
-1. Chạy `npm run build` đến khi pass sạch lỗi TypeScript & Next.js.
-2. Chạy tuần tự:
+1. Chạy `npm run build` đến khi pass sạch lỗi TypeScript & Next.js. (`prebuild` tự chạy `scripts/generate-registry.mjs` để cập nhật `data/landingRegistry.json` — danh sách cho trang quản lý ở trang chủ `/`.)
+   - Nếu không chạy được build (VD: môi trường Linux/cloud với node_modules Windows) thì chạy `node scripts/generate-registry.mjs` và `node node_modules/typescript/bin/tsc --noEmit -p .`, rồi báo người dùng tự build + push trên máy.
+2. Chạy tuần tự (chỉ add đúng 2 file, không add file khác đang sửa dở):
    ```bash
-   git add app/<slug>/page.tsx
+   git add app/<slug>/page.tsx data/landingRegistry.json
    git commit -m "feat(landing): add <slug> (<template>)"
    git push origin main
    ```
+   Nếu push bị chặn (403) thì báo người dùng đẩy từ terminal máy họ, không dùng `--force`.
 
 ### Bước 5: Trả kết quả
 Trả về ngắn gọn đúng mẫu:
 - **Sản phẩm:** <Tên sản phẩm> (Template: `<editorial | festive>`)
-- **Link Landing Page:** `https://landing.traduoc.vn/<slug>`
-- **Link Trang Cảm Ơn:** `https://landing.traduoc.vn/<slug>/cam-on`
+- **Link Landing Page:** `https://landing-traduoc.vercel.app/<slug>`
+- **Link Trang Cảm Ơn:** `https://landing-traduoc.vercel.app/<slug>/cam-on`
+- **Trang quản lý:** `https://landing-traduoc.vercel.app/` (tự có trang mới sau deploy)
 - **Tracking:** Meta Pixel + Meta CAPI (`Lead`) + TikTok Pixel + Google Sheet (`/api/order`).
 - **Lưu ý:** Vercel đang tự động build, trang sẽ live sau khoảng 45–60 giây.

@@ -1,16 +1,24 @@
+import type { Metadata } from 'next';
 import LandingManager from '@/components/LandingManager';
-import { getLandingPages } from '@/lib/getLandingPages';
+import { getLandingPages, getRegistryGeneratedAt } from '@/lib/getLandingPages';
 
-export const dynamic = 'force-dynamic';
+export const metadata: Metadata = {
+  title: 'Quản lý Landing Page — Trà Dược Việt Nam',
+  robots: { index: false, follow: false },
+};
 
 export default function HomePage() {
-  const pages = getLandingPages();
-
   const envStatus = {
     hasFbPixel: Boolean(process.env.NEXT_PUBLIC_FB_PIXEL_ID),
     hasTikTokPixel: Boolean(process.env.NEXT_PUBLIC_TIKTOK_PIXEL_ID),
     hasSheetWebhook: Boolean(process.env.SHEET_WEBHOOK_URL),
   };
 
-  return <LandingManager pages={pages} envStatus={envStatus} />;
+  return (
+    <LandingManager
+      pages={getLandingPages()}
+      generatedAt={getRegistryGeneratedAt()}
+      envStatus={envStatus}
+    />
+  );
 }
