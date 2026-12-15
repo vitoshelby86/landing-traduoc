@@ -1,10 +1,12 @@
-# Trà Dược Việt Nam — Landing Page Factory (v3 Full)
+# Trà Dược Việt Nam — Landing Page Factory (v6)
 
-Hệ thống dựng nhanh nhiều Landing Page cho Trà Dược Việt Nam (`landing.traduoc.vn/[slug]`):
-- Giao diện Editorial Light-First (Playfair Display + Be Vietnam Pro, bảng màu `#fbfaf3` / `#eef5e2` / `#3f8c33` / `#1e4d22`).
-- Vé Truy Xuất Nguồn Gốc 8 bước có tia quét QR.
-- Khối Hình ảnh & Năng lực doanh nghiệp (Gallery 4:3, VietGAP, ISO 22000:2018, Timeline 1990–2025).
-- Đủ 19 module chuyển đổi & tracking (Meta Pixel + CAPI `Lead`, TikTok Pixel, UTM + `fbclid` -> Google Sheets).
+Hệ thống dựng nhanh nhiều Landing Page cho Trà Dược Việt Nam (`landing.traduoc.vn/[slug]`), tích hợp sẵn **2 mẫu template**:
+1. **Mẫu số 1 (`editorial`):** Botanical Editorial & Heritage (`/van-hy-tra`).
+2. **Mẫu số 2 (`festive`):** Contemporary Festive & Gifting Light-First — Trà Biếu & Quà Tặng Thượng Hạng (`/van-hy-tra-mau-2`).
+
+## Điểm mới ở bản v6 (Gọn nhẹ & Tiết kiệm token)
+- **Dùng chung ảnh doanh nghiệp 1 lần duy nhất (`data/companyAssets.ts`):** Dán 4 link ảnh xưởng/vùng trồng từ `traduoc.vn` vào `SHARED_COMPANY_PROFILE` 1 lần, mọi landing page sinh ra sau này đều tự động kế thừa.
+- **Lấy link ảnh sản phẩm trực tiếp từ `traduoc.vn`:** Skill `.claude/skills/tao-landing/SKILL.md` dùng 1 lệnh `node -e` gọi WooCommerce Store API lấy giá & URL ảnh, không tải file nặng vào repo Git.
 
 ## Khởi chạy nhanh
 ```bash
@@ -12,4 +14,4 @@ npm install
 cp .env.example .env.local
 npm run dev
 ```
-Đặt ảnh sản phẩm vào `public/images/van-hy-tra/` (`hop-100g.png`, `tui-500g.png`) và ảnh doanh nghiệp vào `public/images/company/`, sau đó mở `http://localhost:3000/van-hy-tra`.
+Mở `http://localhost:3000` để xem Mẫu 1 (`/van-hy-tra`) và Mẫu 2 (`/van-hy-tra-mau-2`).

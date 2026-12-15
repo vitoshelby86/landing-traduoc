@@ -1,3 +1,5 @@
+export type TemplateStyle = 'editorial' | 'festive';
+
 export interface ProductVariant {
   id: string;
   label: string;
@@ -104,6 +106,7 @@ export interface MascotStory {
 }
 
 export interface LandingPageProps {
+  template?: TemplateStyle;
   slug: string;
   productName: string;
   tagline: string;

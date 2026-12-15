@@ -1,46 +1,54 @@
 ---
 name: tao-landing
-description: Tự động tạo Landing Page sản phẩm Trà Dược Việt Nam theo chuẩn 19 module, phong cách Editorial Xanh Lá - Kem Sáng (#fbfaf3, #eef5e2, #3f8c33, #1e4d22), có Vé Truy Xuất 8 bước và khối Hình ảnh & Năng lực doanh nghiệp (VietGAP, ISO 22000:2018, Timeline 1990-2025), gắn sẵn Pixel/Google Sheet, kiểm tra build, đẩy Git và trả về domain live trên Vercel (landing.traduoc.vn/[slug]). Dùng khi người dùng yêu cầu tạo landing page cho bất kỳ dòng trà nào (VD: Vạn Hỷ Trà, Vạn Lộc Trà, Vạn Phúc Trà, Trà Đinh...).
+description: Tự động tạo Landing Page sản phẩm Trà Dược Việt Nam theo chuẩn 19 module, hỗ trợ chọn Mẫu 1 (Editorial Light-First) hoặc Mẫu 2 (Festive & Gifting Light-First — Trà Biếu & Quà Tặng Thượng Hạng), tự lấy giá & link ảnh trực tiếp từ traduoc.vn (không tải file), kế thừa dữ liệu doanh nghiệp dùng chung, gắn sẵn Pixel/Google Sheet, kiểm tra build, đẩy Git và trả về domain live trên Vercel (landing.traduoc.vn/[slug]). Dùng khi người dùng yêu cầu tạo landing page cho bất kỳ dòng trà nào (VD: Vạn Hỷ Trà, Vạn Lộc Trà, Vạn Phúc Trà, Vạn Thịnh Song Trà, Trà Đinh...).
 ---
 
-# Trà Dược VN - Landing Page Factory (v3 Full)
+# Trà Dược VN - Landing Page Factory (v6 — Remote Image URLs & Shared Assets)
 
-## Mục tiêu
-Từ tên sản phẩm người dùng nhập vào, tự động sinh trang đích hoàn chỉnh trong Next.js App Router, kiểm tra build sạch lỗi, đẩy lên GitHub để Vercel deploy và trả về đường dẫn chính thức.
+## Danh sách Template hiện có
+- **`editorial` (Mẫu số 1 — Mặc định):** Botanical Editorial & Heritage (`#fbfaf3` / `#eef5e2` / `#3f8c33` / `#1e4d22`), phù hợp dòng trà xanh chủ lực bán lẻ.
+- **`festive` (Mẫu số 2):** Contemporary Festive & Gifting Light-First (`#FFFDF9` / `#FAF4E8` / `#F2F7F3`, nhấn đỏ son `#B82925`, xanh ngọc lục bảo `#156846` và viền vàng đồng `#C89A3E`), phù hợp dòng trà biếu, quà tặng lễ Tết và đơn doanh nghiệp cần xuất VAT (*Vạn Hỷ Trà*, *Vạn Thịnh Song Trà*, *Combo Trà & Bánh*).
 
 ## Quy trình bắt buộc (Chạy tuần tự, không bỏ bước)
 
-### Bước 1: Chuẩn hóa Slug
-Chuyển tên sản phẩm tiếng Việt sang slug chữ thường, không dấu, ngăn cách bằng dấu gạch ngang:
-- "Vạn Hỷ Trà" -> `van-hy-tra`
-- "Vạn Lộc Trà" -> `van-loc-tra`
-- "Vạn Phúc Trà" -> `van-phuc-tra`
+### Bước 1: Chuẩn hóa Slug & Chọn Template
+- Chuyển tên sản phẩm tiếng Việt sang slug chữ thường, không dấu, ngăn cách bằng dấu gạch ngang (`van-hy-tra`, `van-loc-tra`, `van-thinh-song-tra`...).
+- Nếu người dùng ghi "mẫu 2", "festive", "quà biếu", "quà tết" -> đặt `template: 'festive'`. Ngược lại dùng `template: 'editorial'`.
+- Nếu người dùng chỉ định slug riêng (VD: `van-hy-tra-tet`), ưu tiên dùng slug đó.
 
-### Bước 2: Lấy dữ liệu & Ảnh thật từ traduoc.vn
-- Gọi WooCommerce Store API tại `https://traduoc.vn/wp-json/wc/store/v1/products?search=<tu-khoa>` (hoặc đọc trực tiếp từ `https://traduoc.vn/shop/`) để lấy tên sản phẩm, bảng giá từng phân loại, mô tả hương vị và URL ảnh thật.
-- Tải ảnh sản phẩm về `public/images/<slug>/` hoặc dùng trực tiếp URL ảnh từ `traduoc.vn`.
-- **Luật cứng:** Không bịa giá, không bịa khuyến mãi/đồng hồ đếm ngược giả, không dùng từ ngữ khẳng định chữa bệnh (vi phạm Meta Ads).
+### Bước 2: Lấy giá & Link ảnh trực tiếp từ traduoc.vn (Không tải file ảnh)
+- Chạy lệnh Node.js 1 dòng sau để lấy tên, bảng giá và danh sách URL ảnh từ WooCommerce Store API:
+  ```bash
+  node -e "fetch('https://traduoc.vn/wp-json/wc/store/v1/products?search=' + encodeURIComponent('<tu-khoa>')).then(r=>r.json()).then(d=>console.log(JSON.stringify(d.map(p=>({name:p.name, prices:p.prices, images:p.images.map(i=>i.src)})), null, 2)))"
+  ```
+- **Luật cứng:**
+  - Dùng trực tiếp URL ảnh `https://traduoc.vn/wp-content/uploads/...` gắn vào `heroMedia.src` và `variants[].image` (`next.config.ts` đã mở sẵn `remotePatterns`). **Không** tải ảnh về `public/images/`.
+  - Không bịa giá, không bịa khuyến mãi/đồng hồ đếm ngược giả, không dùng từ ngữ khẳng định chữa bệnh (vi phạm chính sách Meta Ads).
 
 ### Bước 3: Sinh file `app/<slug>/page.tsx`
-- Chỉ tạo duy nhất `app/<slug>/page.tsx` gọi `<LandingTemplate />` từ `@/components/LandingTemplate`.
-- Không sửa `components/LandingTemplate.tsx` trừ khi được yêu cầu đổi giao diện toàn hệ thống.
+- Chỉ tạo duy nhất file `app/<slug>/page.tsx` gọi `<LandingTemplate />` từ `@/components/LandingTemplate`.
+- **Import `SHARED_COMPANY_PROFILE` từ `@/data/companyAssets`** để truyền vào prop `companyProfile` (không viết lại dữ liệu doanh nghiệp, giúp đồng bộ 4 ảnh xưởng/vùng trồng trên mọi trang).
+- Không sửa các file trong `components/templates/` trừ khi được yêu cầu đổi giao diện toàn hệ thống.
 - Truyền đủ `LandingPageProps` gồm:
-  - 19 module chuyển đổi & tracking.
-  - `traceabilitySteps` (8 bước) & `traceabilityTicket` (vé lý lịch lô trà).
-  - `companyProfile` (dùng chung bộ ảnh doanh nghiệp tại `public/images/company/`, chứng nhận VietGAP + ISO 22000:2018 và Timeline 1990-2025).
-  - `tracking`: lấy mặc định từ `process.env.NEXT_PUBLIC_FB_PIXEL_ID` và `process.env.NEXT_PUBLIC_TIKTOK_PIXEL_ID` (hoặc ghi đè nếu người dùng chỉ định).
+  - `template` (`'editorial'` hoặc `'festive'`), `slug`, `productName`, `tagline`, `heroMedia`, `highlights`, `flavorOrigin`, `brewingGuide`, `variants`, `reviews`, `policySummary`, `faqs`.
+  - `traceabilitySteps` (8 bước chuẩn) & `traceabilityTicket`.
+  - `companyProfile: SHARED_COMPANY_PROFILE`.
+  - `businessInfo` cố định của CÔNG TY TNHH TRÀ DƯỢC VIỆT NAM (Hotline `1900 0093`, `traduoc.vn`).
+  - `tracking`: mặc định lấy `process.env.NEXT_PUBLIC_FB_PIXEL_ID` và `process.env.NEXT_PUBLIC_TIKTOK_PIXEL_ID` (ghi đè nếu người dùng truyền ID riêng).
 
 ### Bước 4: Build & Deploy GitHub -> Vercel
-1. Chạy `npm run build` đến khi pass sạch lỗi.
-2. Chạy:
+1. Chạy `npm run build` đến khi pass sạch lỗi TypeScript & Next.js.
+2. Chạy tuần tự:
    ```bash
-   git add app/<slug>/page.tsx public/images/<slug>/
-   git commit -m "feat(landing): add <slug>"
+   git add app/<slug>/page.tsx
+   git commit -m "feat(landing): add <slug> (<template>)"
    git push origin main
    ```
 
 ### Bước 5: Trả kết quả
-- **Sản phẩm:** <Tên sản phẩm>
+Trả về ngắn gọn đúng mẫu:
+- **Sản phẩm:** <Tên sản phẩm> (Template: `<editorial | festive>`)
 - **Link Landing Page:** `https://landing.traduoc.vn/<slug>`
 - **Link Trang Cảm Ơn:** `https://landing.traduoc.vn/<slug>/cam-on`
 - **Tracking:** Meta Pixel + Meta CAPI (`Lead`) + TikTok Pixel + Google Sheet (`/api/order`).
+- **Lưu ý:** Vercel đang tự động build, trang sẽ live sau khoảng 45–60 giây.

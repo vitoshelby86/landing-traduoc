@@ -5,7 +5,7 @@ function doPost(e) {
   if (sheet.getLastRow() === 0) {
     sheet.appendRow([
       "Thời gian", "Slug", "Sản phẩm", "Quy cách", "Số lượng", "Tổng tiền",
-      "Họ tên", "SĐT", "UTM Source", "UTM Medium", "UTM Campaign",
+      "Họ tên", "SĐT", "Ghi chú / VAT", "UTM Source", "UTM Medium", "UTM Campaign",
       "UTM Content", "FBCLID", "Link đặt hàng"
     ]);
   }
@@ -19,6 +19,7 @@ function doPost(e) {
     data.totalPrice || 0,
     data.name || "",
     "'" + (data.phone || ""),
+    data.note || "",
     data.utm_source || "",
     data.utm_medium || "",
     data.utm_campaign || "",

@@ -13,9 +13,15 @@ export default function HomePage() {
       <div className="mt-8 flex flex-wrap justify-center gap-3">
         <Link
           href="/van-hy-tra"
-          className="rounded-full bg-td-leaf px-7 py-3.5 text-sm font-semibold text-white shadow-md transition hover:bg-td-leaf-d"
+          className="rounded-full bg-td-leaf px-6 py-3.5 text-sm font-semibold text-white shadow-md transition hover:bg-td-leaf-d"
         >
-          Xem trang mẫu: Vạn Hỷ Trà →
+          Mẫu 1 (Editorial): /van-hy-tra →
+        </Link>
+        <Link
+          href="/van-hy-tra-mau-2"
+          className="rounded-full bg-fest-crimson px-6 py-3.5 text-sm font-semibold text-white shadow-md transition hover:bg-fest-crimson-d"
+        >
+          Mẫu 2 (Quà Biếu Festive): /van-hy-tra-mau-2 →
         </Link>
         <a
           href="https://traduoc.vn/shop/"
