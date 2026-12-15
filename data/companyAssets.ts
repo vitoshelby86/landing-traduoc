@@ -1,4 +1,4 @@
-import { CompanyProfile } from '@/types/landing';
+import { CompanyProfile } from '@/types/landingLegacy';
 
 export const SHARED_COMPANY_PROFILE: CompanyProfile = {
   headline: 'Năng lực sản xuất & Vùng nguyên liệu thực tế',
@@ -10,25 +10,25 @@ export const SHARED_COMPANY_PROFILE: CompanyProfile = {
       title: 'Hơn 20 vùng trồng VietGAP',
       caption: 'Tự chủ nguồn búp trà tươi tại Tân Cương, Thái Nguyên theo quy trình canh tác sạch.',
       // Dán link ảnh thật 1 lần từ https://traduoc.vn/wp-content/uploads/...
-      image: '',
+      image: 'https://traduoc.vn/wp-content/uploads/2024/03/Vung-nguyen-lieu-890x990.jpg',
     },
     {
       tag: 'Xưởng sản xuất',
       title: 'Dây chuyền chuẩn ISO 22000',
       caption: 'Quy trình sao sấy khép kín, kiểm soát độ ẩm và giữ trọn hương cốm tự nhiên.',
-      image: '',
+      image: 'https://traduoc.vn/wp-content/uploads/2024/03/San-xuat-890x810.jpg',
     },
     {
       tag: 'Đóng gói & Kiểm nghiệm',
       title: 'Tự kiểm 6/6 chỉ tiêu lô',
       caption: 'Đóng gói túi Kraft/PE 2 lớp, hộp thiếc sang trọng và gắn tem QR truy xuất riêng.',
-      image: '',
+      image: 'https://traduoc.vn/wp-content/uploads/2024/03/Dong-goi-890x990.jpg',
     },
     {
       tag: 'Vận chuyển & VAT',
       title: 'Giao hỏa tốc & Xuất VAT',
       caption: 'Hỗ trợ xuất hóa đơn VAT miễn phí cho cá nhân/doanh nghiệp, giao hàng toàn quốc.',
-      image: '',
+      image: 'https://traduoc.vn/wp-content/uploads/2024/03/Van-chuyen-890x810.jpg',
     },
   ],
   certifications: [

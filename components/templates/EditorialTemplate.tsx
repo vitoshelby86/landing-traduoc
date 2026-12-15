@@ -4,7 +4,7 @@ import React from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
 import TrackingScripts from '../TrackingScripts';
-import { LandingPageProps } from '@/types/landing';
+import { LandingPageProps } from '@/types/landingLegacy';
 import { formatVND, useLandingController } from '@/hooks/useLandingController';
 
 export default function EditorialTemplate(props: LandingPageProps) {

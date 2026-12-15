@@ -132,3 +132,34 @@ body {
   background-clip: text;
   color: transparent;
 }
+
+/* --- ExperienceLandingTemplate (mẫu mới) --- */
+
+@keyframes spinSlow {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes scanLaser {
+  0% {
+    top: 4%;
+    opacity: 1;
+  }
+  50% {
+    top: 92%;
+    opacity: 1;
+  }
+  100% {
+    top: 4%;
+    opacity: 1;
+  }
+}
+
+.animate-spin-slow {
+  animation: spinSlow 24s linear infinite;
+}
+
+.animate-scan {
+  animation: scanLaser 1.3s ease-in-out infinite;
+}

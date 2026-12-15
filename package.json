@@ -1,17 +1,15 @@
 {
-  "name": "landing-traduoc",
-  "version": "7.0.0",
+  "name": "landing-traduoc-v2-real-photos",
+  "version": "2.2.0",
   "private": true,
   "scripts": {
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "next lint",
-    "predev": "node scripts/generate-registry.mjs",
-    "prebuild": "node scripts/generate-registry.mjs",
-    "registry": "node scripts/generate-registry.mjs"
+    "lint": "next lint"
   },
   "dependencies": {
+    "lucide-react": "^0.469.0",
     "next": "^15.1.6",
     "react": "^19.0.0",
     "react-dom": "^19.0.0"

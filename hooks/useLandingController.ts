@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from 'react';
 import { useRouter } from 'next/navigation';
-import { LandingPageProps, ProductVariant } from '@/types/landing';
+import { LandingPageProps, ProductVariant } from '@/types/landingLegacy';
 
 declare global {
   interface Window {

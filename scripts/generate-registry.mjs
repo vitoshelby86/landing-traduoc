@@ -52,9 +52,7 @@ for (const entry of fs.readdirSync(appDir, { withFileTypes: true })) {
   const rawTitle = titleMatch ? titleMatch[1] || titleMatch[2] || titleMatch[3] : entry.name;
   const title = rawTitle.replace(/\s*[|—–-]\s*Trà Dược Việt Nam$/i, '').trim();
 
-  const template = /template\s*=\s*['"`]festive['"`]|template:\s*['"`]festive['"`]/.test(content)
-    ? 'festive'
-    : 'editorial';
+  const template = 'editorial';
 
   const prices = [...all.matchAll(/\bprice:\s*(\d+)/g)].map((m) => Number(m[1])).filter(Boolean);
   const variantCount = [...all.matchAll(/\bid:\s*['"`][\w-]+['"`]\s*,\s*\n\s*label:/g)].length || prices.length;

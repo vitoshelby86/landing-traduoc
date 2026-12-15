@@ -1,4 +1,4 @@
-import { LandingPageProps } from '@/types/landing';
+import { LandingPageProps } from '@/types/landingLegacy';
 import { SHARED_COMPANY_PROFILE } from './companyAssets';
 
 export const vanHyTraBaseData: Omit<LandingPageProps, 'template' | 'slug'> = {
@@ -100,18 +100,21 @@ export const vanHyTraBaseData: Omit<LandingPageProps, 'template' | 'slug'> = {
   reviews: [
     {
       name: 'Anh Hưng Trần',
+      image: 'https://traduoc.vn/wp-content/uploads/2024/03/465413684_9175758732435583_2527795128027812850_n.jpg',
       location: 'Kinh doanh',
       rating: 5,
       comment: 'Doanh nghiệp bên anh mỗi tháng dùng mấy cân trà Thái Nguyên tiếp khách, cần lấy VAT mà mãi mới gặp được bên em. Doanh nghiệp làm việc rất chỉn chu và uy tín.',
     },
     {
       name: 'BS Cường',
+      image: 'https://traduoc.vn/wp-content/uploads/2025/07/3-1.jpg',
       location: 'Bác sĩ',
       rating: 5,
       comment: 'Uống trà xanh rất tốt cho sức khỏe nhưng phải uống đúng và sạch. Trà của bên bạn thơm ngon, đậm đà, được nước và rất yên tâm về nguồn gốc.',
     },
     {
       name: 'Chú Hoàng Nam',
+      image: 'https://traduoc.vn/wp-content/uploads/2024/03/327904191_555461089935575_6326473367324362679_n.jpg',
       location: 'Chủ nhà hàng',
       rating: 5,
       comment: 'Chú uống trà của bên cháu 3 năm nay, ấn tượng nhất là chất lượng đồng đều, giá không thay đổi. Đóng gói dày nhiều lớp giữ hương rất tốt.',

@@ -1,15 +1,18 @@
 {
-  "generatedAt": "2026-12-15T07:06:25.433Z",
+  "generatedAt": "2026-12-15T09:59:56.967Z",
   "pages": [
     {
       "slug": "van-hy-tra-mau-2",
       "title": "Vạn Hỷ Trà (Quà Biếu Thượng Hạng)",
-      "template": "festive",
+      "template": "editorial",
       "filePath": "app/van-hy-tra-mau-2/page.tsx",
-      "heroImage": "/images/van-hy-tra/hop-100g.png",
+      "heroImage": "",
       "minPrice": 117000,
-      "variantCount": 3,
-      "warnings": [],
+      "variantCount": 5,
+      "warnings": [
+        "Chưa có ảnh hero",
+        "Chưa có phiếu lô truy xuất"
+      ],
       "createdAt": "2026-12-15T13:39:47+07:00",
       "updatedAt": "2026-12-15T13:39:47+07:00"
     },
@@ -18,39 +21,15 @@
       "title": "Vạn Hỷ Trà — Trà Xanh Thái Nguyên",
       "template": "editorial",
       "filePath": "app/van-hy-tra/page.tsx",
-      "heroImage": "/images/van-hy-tra/hop-100g.png",
-      "minPrice": 117000,
-      "variantCount": 3,
-      "warnings": [],
-      "createdAt": "2026-12-13T21:20:58+07:00",
-      "updatedAt": "2026-12-15T13:39:47+07:00"
-    },
-    {
-      "slug": "van-thinh-song-tra",
-      "title": "Vạn Thịnh Song Trà — Trà Đinh Thượng Hạng",
-      "template": "festive",
-      "filePath": "app/van-thinh-song-tra/page.tsx",
-      "heroImage": "/images/van-hy-tra/hop-100g.png",
+      "heroImage": "",
       "minPrice": 117000,
       "variantCount": 5,
-      "warnings": [],
-      "createdAt": "2026-12-15T13:33:54+07:00",
-      "updatedAt": "2026-12-15T13:33:54+07:00"
-    },
-    {
-      "slug": "van-loc-tra",
-      "title": "Vạn Lộc Trà — Trà Nõn Tôm Thái Nguyên Hảo Hạng",
-      "template": "editorial",
-      "filePath": "app/van-loc-tra/page.tsx",
-      "heroImage": "https://traduoc.vn/wp-content/uploads/2025/06/01_1dbd6cf1.jpg",
-      "minPrice": 67000,
-      "variantCount": 3,
       "warnings": [
-        "Chưa có đánh giá khách hàng",
+        "Chưa có ảnh hero",
         "Chưa có phiếu lô truy xuất"
       ],
       "createdAt": "2026-12-13T21:20:58+07:00",
-      "updatedAt": "2026-12-13T21:30:15+07:00"
+      "updatedAt": "2026-12-15T13:39:47+07:00"
     }
   ]
 }

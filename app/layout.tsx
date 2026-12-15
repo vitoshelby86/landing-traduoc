@@ -17,7 +17,8 @@ const serif = Playfair_Display({
 
 export const metadata: Metadata = {
   title: 'Trà Dược Việt Nam — Trà sạch cho người sành',
-  description: 'Đặc sản trà xanh Thái Nguyên nguyên bản, truy xuất nguồn gốc 8 bước chuẩn ISO 22000:2018.',
+  description:
+    'Vạn Hỷ Trà — Trà Xanh Thái Nguyên chuẩn ISO 22000:2018 & VietGAP, truy xuất nguồn gốc 8 bước minh bạch.',
 };
 
 export default function RootLayout({
@@ -27,7 +28,9 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="vi" className={`${sans.variable} ${serif.variable}`}>
-      <body className="font-sans antialiased">{children}</body>
+      <body className="bg-[#fbfaf3] font-sans text-[#15251a] antialiased selection:bg-[#7cbd3d] selection:text-[#10260f]">
+        {children}
+      </body>
     </html>
   );
 }
