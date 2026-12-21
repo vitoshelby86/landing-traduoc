@@ -69,3 +69,27 @@ export const SHARED_COMPANY_PROFILE: CompanyProfile = {
     },
   ],
 };
+
+// ---------------------------------------------------------------------------
+// Thông tin dùng chung cho MỌI landing (2 template tự áp dụng qua prepareLandingConfig).
+// Sửa ở đây một lần là toàn bộ trang cập nhật — không sửa lẻ từng page.tsx.
+// ---------------------------------------------------------------------------
+export const SHARED_BUSINESS_INFO = {
+  companyName: 'CÔNG TY TNHH TRÀ DƯỢC VIỆT NAM',
+  address: 'Số 15, Ngõ 19, Đường Hoàng Ngân, Phường Phan Đình Phùng, Tỉnh Thái Nguyên',
+  hotline: '1900 0093',
+  email: 'traduocvietnam@gmail.com',
+  website: 'traduoc.vn',
+  zaloUrl: 'https://zalo.me/19000093',
+  isoText: 'Hệ thống quản lý An toàn thực phẩm chuẩn ISO 22000:2018 & VietGAP',
+};
+
+export const SHARED_TIMELINE = [
+  { year: '1990', title: 'Khởi nguồn tự doanh', desc: 'Gắn bó với nghề làm trà tại vùng chè Thái Nguyên, tích lũy hơn 30 năm kinh nghiệm.' },
+  { year: '2018', title: 'Mở rộng TMĐT', desc: 'Đưa trà sạch Thái Nguyên đến người tiêu dùng cả nước qua các kênh thương mại điện tử.' },
+  { year: '2021', title: 'TRAF VINA & Xưởng ISO', desc: 'Thành lập TRAF VINA, vận hành xưởng sản xuất đạt chứng nhận an toàn thực phẩm ISO 22000:2018.' },
+  { year: '2022', title: '20+ vùng VietGAP', desc: 'Mở rộng liên kết chuẩn hóa canh tác sạch cùng hơn 20 vùng trồng tại Thái Nguyên.' },
+  { year: '2023', title: '150.000 SP / 1 triệu USD', desc: 'Đạt mốc hơn 150.000 sản phẩm mỗi năm và doanh thu 1 triệu USD.' },
+  { year: '2024', title: 'Trà Dược Việt Nam', desc: 'Phát triển thương hiệu Trà Dược Việt Nam & TraF, doanh thu đạt 1,3 triệu USD.' },
+  { year: '2025', title: 'Truy xuất 8 bước', desc: 'Chuẩn hóa truy xuất 8 bước cho từng lô thành phẩm, nâng tầm minh bạch chuỗi trà Việt.', highlight: true },
+];

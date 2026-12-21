@@ -1,0 +1,220 @@
+{
+  "generatedAt": "2026-12-21T03:40:21.457Z",
+  "source": "SALE-KIT_2026",
+  "products": {
+    "van-phuc-tra": {
+      "spent": [
+        "/images/salekit/van-phuc-tra/spent.webp"
+      ],
+      "leaf": [
+        "/images/salekit/van-phuc-tra/leaf.webp"
+      ],
+      "giftBox": [
+        "/images/salekit/van-phuc-tra/giftBox.webp"
+      ],
+      "liquor": [
+        "/images/salekit/van-phuc-tra/liquor.webp"
+      ]
+    },
+    "van-loc-tra": {
+      "spent": [
+        "/images/salekit/van-loc-tra/spent.webp"
+      ],
+      "leaf": [
+        "/images/salekit/van-loc-tra/leaf.webp"
+      ],
+      "giftBox": [
+        "/images/salekit/van-loc-tra/giftBox.webp",
+        "/images/salekit/van-loc-tra/giftBox-2.webp"
+      ],
+      "liquor": [
+        "/images/salekit/van-loc-tra/liquor.webp"
+      ],
+      "tinRed": [
+        "/images/salekit/van-loc-tra/tinRed.webp",
+        "/images/salekit/van-loc-tra/tinRed-2.webp",
+        "/images/salekit/van-loc-tra/tinRed-3.webp"
+      ]
+    },
+    "van-tho-tra": {
+      "tinBlue": [
+        "/images/salekit/van-tho-tra/tinBlue.webp",
+        "/images/salekit/van-tho-tra/tinBlue-2.webp",
+        "/images/salekit/van-tho-tra/tinBlue-3.webp"
+      ],
+      "giftBox": [
+        "/images/salekit/van-tho-tra/giftBox.webp",
+        "/images/salekit/van-tho-tra/giftBox-2.webp"
+      ],
+      "tinRed": [
+        "/images/salekit/van-tho-tra/tinRed.webp",
+        "/images/salekit/van-tho-tra/tinRed-2.webp",
+        "/images/salekit/van-tho-tra/tinRed-3.webp"
+      ],
+      "cert": [
+        "/images/salekit/van-tho-tra/cert.webp"
+      ],
+      "tin100g": [
+        "/images/salekit/van-tho-tra/tin100g.webp",
+        "/images/salekit/van-tho-tra/tin100g-2.webp"
+      ]
+    },
+    "van-hy-tra": {
+      "clean": [
+        "/images/salekit/van-hy-tra/clean.webp"
+      ],
+      "pouch500g": [
+        "/images/salekit/van-hy-tra/pouch500g.webp"
+      ],
+      "pouch100g": [
+        "/images/salekit/van-hy-tra/pouch100g.webp"
+      ],
+      "tin100g": [
+        "/images/salekit/van-hy-tra/tin100g.webp",
+        "/images/salekit/van-hy-tra/tin100g-2.webp"
+      ],
+      "gift200": [
+        "/images/salekit/van-hy-tra/gift200.webp"
+      ],
+      "leaf": [
+        "/images/salekit/van-hy-tra/leaf.webp"
+      ],
+      "liquor": [
+        "/images/salekit/van-hy-tra/liquor.webp"
+      ],
+      "spent": [
+        "/images/salekit/van-hy-tra/spent.webp"
+      ],
+      "giftBox": [
+        "/images/salekit/van-hy-tra/giftBox.webp",
+        "/images/salekit/van-hy-tra/giftBox-2.webp",
+        "/images/salekit/van-hy-tra/giftBox-3.webp"
+      ],
+      "tinBlue": [
+        "/images/salekit/van-hy-tra/tinBlue.webp",
+        "/images/salekit/van-hy-tra/tinBlue-2.webp"
+      ],
+      "tinRed": [
+        "/images/salekit/van-hy-tra/tinRed.webp",
+        "/images/salekit/van-hy-tra/tinRed-2.webp",
+        "/images/salekit/van-hy-tra/tinRed-3.webp"
+      ],
+      "cert": [
+        "/images/salekit/van-hy-tra/cert.webp"
+      ]
+    },
+    "van-khang-tra": {
+      "tinBlue": [
+        "/images/salekit/van-khang-tra/tinBlue.webp",
+        "/images/salekit/van-khang-tra/tinBlue-2.webp",
+        "/images/salekit/van-khang-tra/tinBlue-3.webp"
+      ],
+      "giftBox": [
+        "/images/salekit/van-khang-tra/giftBox.webp",
+        "/images/salekit/van-khang-tra/giftBox-2.webp"
+      ],
+      "tinRed": [
+        "/images/salekit/van-khang-tra/tinRed.webp",
+        "/images/salekit/van-khang-tra/tinRed-2.webp",
+        "/images/salekit/van-khang-tra/tinRed-3.webp"
+      ],
+      "cert": [
+        "/images/salekit/van-khang-tra/cert.webp"
+      ],
+      "pouch100g": [
+        "/images/salekit/van-khang-tra/pouch100g.webp"
+      ],
+      "tin100g": [
+        "/images/salekit/van-khang-tra/tin100g.webp",
+        "/images/salekit/van-khang-tra/tin100g-2.webp"
+      ],
+      "gift200": [
+        "/images/salekit/van-khang-tra/gift200.webp"
+      ]
+    },
+    "van-thinh-tra": {
+      "giftBox": [
+        "/images/salekit/van-thinh-tra/giftBox.webp",
+        "/images/salekit/van-thinh-tra/giftBox-2.webp",
+        "/images/salekit/van-thinh-tra/giftBox-3.webp"
+      ],
+      "tinBlue": [
+        "/images/salekit/van-thinh-tra/tinBlue.webp",
+        "/images/salekit/van-thinh-tra/tinBlue-2.webp"
+      ],
+      "tinRed": [
+        "/images/salekit/van-thinh-tra/tinRed.webp",
+        "/images/salekit/van-thinh-tra/tinRed-2.webp",
+        "/images/salekit/van-thinh-tra/tinRed-3.webp"
+      ],
+      "cert": [
+        "/images/salekit/van-thinh-tra/cert.webp"
+      ],
+      "tin100g": [
+        "/images/salekit/van-thinh-tra/tin100g.webp",
+        "/images/salekit/van-thinh-tra/tin100g-2.webp"
+      ],
+      "gift200": [
+        "/images/salekit/van-thinh-tra/gift200.webp"
+      ]
+    },
+    "tra-dinh-ngoc": {
+      "cert": [
+        "/images/salekit/tra-dinh-ngoc/cert.webp"
+      ]
+    },
+    "hong-hy-tra": {
+      "tinBlue": [
+        "/images/salekit/hong-hy-tra/tinBlue.webp",
+        "/images/salekit/hong-hy-tra/tinBlue-2.webp",
+        "/images/salekit/hong-hy-tra/tinBlue-3.webp"
+      ],
+      "tinRed": [
+        "/images/salekit/hong-hy-tra/tinRed.webp",
+        "/images/salekit/hong-hy-tra/tinRed-2.webp",
+        "/images/salekit/hong-hy-tra/tinRed-3.webp"
+      ],
+      "giftBox": [
+        "/images/salekit/hong-hy-tra/giftBox.webp"
+      ],
+      "cert": [
+        "/images/salekit/hong-hy-tra/cert.webp"
+      ]
+    },
+    "tui-dung-tra": {
+      "pouch100g": [
+        "/images/salekit/tui-dung-tra/pouch100g.webp",
+        "/images/salekit/tui-dung-tra/pouch100g-2.webp"
+      ]
+    }
+  },
+  "company": {
+    "factory": [
+      "/images/salekit/company/factory.webp",
+      "/images/salekit/company/factory-2.webp",
+      "/images/salekit/company/factory-3.webp",
+      "/images/salekit/company/factory-4.webp",
+      "/images/salekit/company/factory-5.webp",
+      "/images/salekit/company/factory-6.webp"
+    ],
+    "farm": [
+      "/images/salekit/company/farm.webp",
+      "/images/salekit/company/farm-2.webp",
+      "/images/salekit/company/farm-3.webp",
+      "/images/salekit/company/farm-4.webp",
+      "/images/salekit/company/farm-5.webp",
+      "/images/salekit/company/farm-6.webp"
+    ]
+  },
+  "gift": {
+    "concept": [
+      "/images/salekit/gift/concept.webp",
+      "/images/salekit/gift/concept-2.webp",
+      "/images/salekit/gift/concept-3.webp",
+      "/images/salekit/gift/concept-4.webp"
+    ],
+    "tinRed": [
+      "/images/salekit/gift/tinRed.webp"
+    ]
+  }
+}

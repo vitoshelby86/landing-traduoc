@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import {
   Phone,
   QrCode,
@@ -22,6 +22,8 @@ import {
 } from 'lucide-react';
 import TrackingScripts from './TrackingScripts';
 import { LandingPageConfig } from '@/types/landing';
+import { prepareLandingConfig } from '@/lib/prepareLandingConfig';
+import { RETURN_POLICY_TEXT, RETURN_POLICY_TITLE, VAT_TEXT } from '@/lib/adsCompliance';
 
 declare global {
   interface Window {
@@ -66,7 +68,9 @@ interface OrderResult {
   total: number;
 }
 
-export default function GiftLandingTemplate({ config }: { config: LandingPageConfig }) {
+export default function GiftLandingTemplate({ config: rawConfig }: { config: LandingPageConfig }) {
+  const config = useMemo(() => prepareLandingConfig(rawConfig), [rawConfig]);
+  const [showVat, setShowVat] = useState(false);
   const [selected, setSelected] = useState(config.variants[0]);
   const [quantity, setQuantity] = useState(1);
   const [activeStep, setActiveStep] = useState(1);
@@ -104,6 +108,7 @@ export default function GiftLandingTemplate({ config }: { config: LandingPageCon
   }, []);
 
   const photo = (id: string) => config.heroPhotos.find((p) => p.id === id)?.imageUrl;
+  // Ảnh hero phải là hộp quà / hộp thiếc; không có thì ẩn khung.
   const heroImg = photo('giftSet') || photo('tin100g') || config.heroPhotos[0]?.imageUrl;
   const total = selected.price * quantity;
   const step = config.traceabilitySteps.find((s) => s.step === activeStep) || config.traceabilitySteps[0];
@@ -215,21 +220,21 @@ export default function GiftLandingTemplate({ config }: { config: LandingPageCon
   );
 
   return (
-    <div className="min-h-screen pb-20 md:pb-0" style={{ background: C.cream, color: C.ink }}>
+    <div className="min-h-screen w-full max-w-full overflow-x-hidden pb-24 md:pb-0" style={{ background: C.cream, color: C.ink }}>
       <TrackingScripts fbPixelId={config.tracking.fbPixelId} tiktokPixelId={config.tracking.tiktokPixelId} />
 
       {/* HEADER */}
       <header className="sticky top-0 z-50 border-b" style={{ background: C.green, borderColor: C.gold }}>
-        <div className="mx-auto flex h-[68px] max-w-6xl items-center justify-between gap-3 px-4 md:px-6">
-          <div className="flex items-center gap-3">
+        <div className="mx-auto flex h-14 max-w-6xl items-center justify-between gap-2 px-3 md:h-16 md:px-6">
+          <div className="flex min-w-0 items-center gap-2.5">
             <div
-              className="font-serif flex h-10 w-10 items-center justify-center rounded-full border-2 text-sm font-bold"
+              className="font-serif flex h-9 w-9 shrink-0 items-center justify-center rounded-full border-2 text-xs font-bold"
               style={{ borderColor: C.gold, color: C.goldL }}
             >
               TD
             </div>
             <div>
-              <span className="font-serif block text-base font-bold leading-none tracking-wide md:text-lg" style={{ color: C.goldL }}>
+              <span className="font-serif block truncate text-sm font-bold leading-none tracking-wide md:text-lg" style={{ color: C.goldL }}>
                 TRÀ DƯỢC VIỆT NAM
               </span>
               <span className="hidden text-[10px] sm:block" style={{ color: C.gold }}>
@@ -245,7 +250,7 @@ export default function GiftLandingTemplate({ config }: { config: LandingPageCon
             <a href="#dat-hang">Đặt Hàng</a>
           </nav>
           <div className="flex items-center gap-3">
-            <a href={tel} onClick={() => contact('Header Phone')} className="hidden items-center gap-2 sm:flex" style={{ color: C.goldL }}>
+            <a href={tel} onClick={() => contact('Header Phone')} className="hidden min-h-[44px] items-center gap-2 sm:flex" style={{ color: C.goldL }}>
               <Phone className="h-4 w-4" />
               <span className="text-left leading-tight">
                 <span className="block text-[9px] opacity-80">Hotline</span>
@@ -255,10 +260,10 @@ export default function GiftLandingTemplate({ config }: { config: LandingPageCon
             <button
               type="button"
               onClick={() => goOrder(true)}
-              className="rounded-md border px-3 py-2 text-xs font-bold text-white"
+              className="min-h-[44px] shrink-0 whitespace-nowrap rounded-md border px-4 text-xs font-bold text-white"
               style={{ background: C.crimson, borderColor: C.gold }}
             >
-              Đặt Quà Tết / Quà Biếu
+              Đặt quà
             </button>
           </div>
         </div>
@@ -268,47 +273,54 @@ export default function GiftLandingTemplate({ config }: { config: LandingPageCon
       <section id="qua-tang" className="relative overflow-hidden" style={{ background: `radial-gradient(ellipse at 50% 30%, ${C.green2} 0%, ${C.green} 70%)` }}>
         <div className="pointer-events-none absolute inset-0 opacity-70" style={{ backgroundImage: LATTICE }} />
         <div className="pointer-events-none absolute inset-y-0 right-0 hidden w-24 md:block" style={{ background: `linear-gradient(270deg, ${C.crimson}, transparent)`, opacity: 0.55 }} />
-        <div className="relative mx-auto max-w-6xl px-4 py-10 md:px-6 md:py-14">
+        <div className="relative mx-auto max-w-6xl px-4 py-6 md:px-6 md:py-14">
           <div className="mx-auto max-w-3xl text-center">
-            <p className="text-[11px] font-bold uppercase tracking-[0.2em]" style={{ color: C.gold }}>
+            <p className="hidden text-[11px] font-bold uppercase tracking-[0.2em] sm:block" style={{ color: C.gold }}>
               Tinh hoa quà tặng trà Thái Nguyên • Đạt chuẩn quốc tế ISO 22000:2018
             </p>
-            <h1 className="font-serif mt-3 text-3xl font-bold uppercase leading-tight sm:text-4xl md:text-5xl" style={{ color: C.goldL }}>
-              {config.productName.split('—')[0].trim()} — Món quà hỷ sự
-              <span className="block" style={{ color: '#e2564f' }}>& tri ân thượng hạng</span>
+            <h1 className="font-serif text-[26px] font-bold uppercase leading-tight sm:mt-3 sm:text-4xl md:text-5xl" style={{ color: C.goldL }}>
+              {config.productName.split('—')[0].trim()}
+              <span className="block text-lg sm:text-2xl" style={{ color: '#e2564f' }}>Quà biếu Tân Cương, mở hộp thơm cốm</span>
             </h1>
-            <p className="mx-auto mt-4 max-w-2xl text-sm leading-relaxed text-white/85 md:text-base">{config.tagline}</p>
+            <p className="mx-auto mt-3 line-clamp-3 max-w-2xl text-sm leading-relaxed text-white/85 sm:line-clamp-none md:text-base">{config.tagline}</p>
           </div>
 
-          <div className="mt-8 grid items-center gap-6 lg:grid-cols-12">
+          <div className="mt-5 grid items-center gap-5 md:mt-8 lg:grid-cols-12">
             <div className="lg:col-span-7">
               <div className="mx-auto max-w-xl overflow-hidden rounded-[2rem] border-2 shadow-2xl" style={{ borderColor: C.gold, background: C.cream2 }}>
-                {heroImg ? (
-                  <img src={heroImg} alt={config.productName} className="aspect-[4/3] w-full object-cover" />
-                ) : (
-                  <div className="aspect-[4/3] w-full" />
-                )}
+                {heroImg && <img src={heroImg} alt={config.productName} className="aspect-[4/3] w-full object-cover" />}
               </div>
             </div>
 
             <div className="lg:col-span-5">
               <div className="rounded-2xl border-2 p-5 shadow-xl" style={{ background: C.cream, borderColor: C.gold }}>
-                <ul className="space-y-1.5 text-sm">
-                  {config.variants.map((v) => (
-                    <li key={v.id} className="flex items-baseline justify-between gap-3">
-                      <span>• {v.label}</span>
-                      <b style={{ color: C.crimson }}>{formatVND(v.price)}</b>
-                    </li>
-                  ))}
-                </ul>
+                <div role="radiogroup" aria-label="Chọn quy cách" className="space-y-2">
+                  {config.variants.map((v) => {
+                    const on = v.id === selected.id;
+                    return (
+                      <button
+                        key={v.id}
+                        type="button"
+                        role="radio"
+                        aria-checked={on}
+                        onClick={() => setSelected(v)}
+                        className="flex min-h-[44px] w-full items-center justify-between gap-3 rounded-md border px-3 py-2 text-left text-sm"
+                        style={{ borderColor: on ? C.gold : C.goldL, background: on ? C.cream2 : '#fff', boxShadow: on ? `0 0 0 1px ${C.gold}` : 'none' }}
+                      >
+                        <span className="font-semibold">{v.label}</span>
+                        <b className="shrink-0" style={{ color: C.crimson }}>{formatVND(v.price)}</b>
+                      </button>
+                    );
+                  })}
+                </div>
                 <div className="mt-4 space-y-2.5">
                   <button
                     type="button"
                     onClick={() => goOrder(true)}
-                    className="w-full rounded-md py-3 text-xs font-bold uppercase tracking-wider text-white shadow-md"
+                    className="min-h-[48px] w-full rounded-md py-3 text-xs font-bold uppercase tracking-wider text-white shadow-md"
                     style={{ background: C.crimson }}
                   >
-                    Đặt mua quà biếu — Giao toàn quốc
+                    Đặt mua — {formatVND(selected.price)}
                   </button>
                   <button
                     type="button"
@@ -316,17 +328,17 @@ export default function GiftLandingTemplate({ config }: { config: LandingPageCon
                       setNote('Đơn hàng doanh nghiệp — cần tư vấn chiết khấu và xuất hóa đơn VAT');
                       goOrder();
                     }}
-                    className="w-full rounded-md border-2 py-2.5 text-xs font-bold"
+                    className="min-h-[44px] w-full rounded-md border-2 py-2.5 text-xs font-bold"
                     style={{ borderColor: C.gold, color: C.green, background: '#fff' }}
                   >
-                    Đơn hàng doanh nghiệp (hỗ trợ VAT)
+                    Đơn hàng doanh nghiệp
                   </button>
                 </div>
               </div>
             </div>
           </div>
 
-          <ul className="mx-auto mt-8 grid max-w-4xl gap-2 text-xs text-white/90 sm:grid-cols-2">
+          <ul className="mx-auto mt-6 grid max-w-4xl gap-2 text-xs text-white/90 sm:grid-cols-2">
             {config.highlights.map((h) => (
               <li key={h} className="flex items-start gap-2">
                 <ShieldCheck className="mt-0.5 h-4 w-4 shrink-0" style={{ color: C.gold }} />
@@ -384,7 +396,7 @@ export default function GiftLandingTemplate({ config }: { config: LandingPageCon
                       key={s.step}
                       type="button"
                       onClick={() => setActiveStep(s.step)}
-                      className="rounded-lg p-2 text-left transition"
+                      className="min-h-[44px] rounded-lg p-2 text-left transition"
                       style={{ background: on ? '#fff' : 'transparent', boxShadow: on ? `0 0 0 1px ${C.gold}` : 'none' }}
                     >
                       <span className="flex items-center gap-2">
@@ -432,14 +444,10 @@ export default function GiftLandingTemplate({ config }: { config: LandingPageCon
         <div className="mx-auto max-w-6xl px-4 md:px-6">
           {sectionTitle('Trà Dược Việt Nam', 'Năng lực doanh nghiệp — chuẩn mực quà tặng cao cấp')}
           <div className="grid grid-cols-2 gap-4 lg:grid-cols-4">
-            {config.companyGallery.map((g) => (
+            {config.companyGallery.filter((g) => g.imageUrl).map((g) => (
               <figure key={g.id} className="text-center">
                 <div className="overflow-hidden rounded-sm border-[3px] p-1 shadow-md" style={{ borderColor: C.gold, background: '#fff' }}>
-                  {g.imageUrl ? (
-                    <img src={g.imageUrl} alt={g.title} loading="lazy" className="aspect-[4/3] w-full object-cover" />
-                  ) : (
-                    <div className="aspect-[4/3] w-full" style={{ background: C.cream2 }} />
-                  )}
+                  <img src={g.imageUrl} alt={g.title} loading="lazy" className="aspect-[4/3] w-full object-cover" />
                 </div>
                 <figcaption className="mt-2 text-xs font-bold" style={{ color: C.green }}>{g.title}</figcaption>
                 <p className="mt-0.5 text-[11px] leading-snug" style={{ color: C.muted }}>{g.caption}</p>
@@ -496,92 +504,12 @@ export default function GiftLandingTemplate({ config }: { config: LandingPageCon
         </div>
       </section>
 
-      {/* ĐẶT HÀNG */}
-      <section id="dat-hang" className="relative py-12 md:py-16" style={{ background: C.green }}>
-        <div className="pointer-events-none absolute inset-0 opacity-50" style={{ backgroundImage: LATTICE }} />
-        <div className="relative mx-auto max-w-3xl px-4 md:px-6">
-          <form onSubmit={submit} className="rounded-sm border-[3px] p-1.5 shadow-2xl" style={{ background: C.cream, borderColor: C.gold }}>
-            <div className="space-y-4 border p-5 md:p-8" style={{ borderColor: C.gold }}>
-              <h2 className="font-serif text-center text-2xl font-bold uppercase md:text-3xl" style={{ color: C.green }}>
-                Đặt quà tặng & đơn hàng doanh nghiệp
-              </h2>
-
-              <div className="grid gap-2.5 sm:grid-cols-2 lg:grid-cols-4">
-                {config.variants.map((v) => {
-                  const on = v.id === selected.id;
-                  return (
-                    <label
-                      key={v.id}
-                      className="relative cursor-pointer rounded-md border p-3 text-xs transition"
-                      style={{ borderColor: on ? C.gold : C.goldL, background: on ? C.cream2 : '#fff', boxShadow: on ? `0 0 0 1px ${C.gold}` : 'none' }}
-                    >
-                      <input type="radio" name="variant" className="sr-only" checked={on} onChange={() => setSelected(v)} />
-                      {v.badge && (
-                        <span className="absolute -top-2 right-2 rounded-full px-2 py-0.5 text-[9px] font-bold text-white" style={{ background: C.crimson }}>
-                          {v.badge}
-                        </span>
-                      )}
-                      <b className="block" style={{ color: C.ink }}>{v.label}</b>
-                      <span className="mt-1 block font-bold" style={{ color: C.crimson }}>{formatVND(v.price)}</span>
-                    </label>
-                  );
-                })}
-              </div>
-
-              <div className="flex items-center gap-3 text-xs">
-                <span className="font-semibold" style={{ color: C.muted }}>Số lượng</span>
-                <div className="flex items-center rounded-md border bg-white" style={{ borderColor: C.goldL }}>
-                  <button type="button" className="px-3 py-1.5 font-bold" onClick={() => setQuantity((q) => Math.max(1, q - 1))}>−</button>
-                  <span className="w-8 text-center font-bold">{quantity}</span>
-                  <button type="button" className="px-3 py-1.5 font-bold" onClick={() => setQuantity((q) => Math.min(99, q + 1))}>+</button>
-                </div>
-              </div>
-
-              <div className="grid gap-3 sm:grid-cols-2">
-                <input
-                  type="text"
-                  value={name}
-                  onChange={(e) => setName(e.target.value)}
-                  placeholder="Họ và tên *"
-                  autoComplete="name"
-                  className="w-full rounded-md border bg-white px-3.5 py-3 text-sm outline-none focus:border-[#16513a]"
-                  style={{ borderColor: C.goldL }}
-                />
-                <input
-                  type="tel"
-                  value={phone}
-                  onChange={(e) => setPhone(e.target.value)}
-                  placeholder="Số điện thoại *"
-                  autoComplete="tel"
-                  className="w-full rounded-md border bg-white px-3.5 py-3 text-sm outline-none focus:border-[#16513a]"
-                  style={{ borderColor: C.goldL }}
-                />
-              </div>
-              <textarea
-                value={note}
-                onChange={(e) => setNote(e.target.value)}
-                rows={2}
-                placeholder="Ghi chú / Yêu cầu xuất VAT (nếu có)"
-                className="w-full rounded-md border bg-white px-3.5 py-3 text-sm outline-none focus:border-[#16513a]"
-                style={{ borderColor: C.goldL }}
-              />
-              {error && <p className="text-center text-xs font-semibold" style={{ color: C.crimson }}>{error}</p>}
-              <button
-                type="submit"
-                disabled={submitting}
-                className="w-full rounded-md py-4 text-xs font-bold uppercase tracking-wider text-white shadow-md disabled:opacity-60"
-                style={{ background: C.crimson }}
-              >
-                {submitting ? 'Đang gửi đơn hàng...' : `Hoàn tất đặt quà (${formatVND(total)}) — Kiểm tra hàng COD trước khi nhận`}
-              </button>
-              <p className="text-center text-[11px]" style={{ color: C.muted }}>
-                Hotline <a href={tel} className="font-bold underline" onClick={() => contact('Form Phone')}>{config.businessInfo.hotline}</a>{' '}
-                • <a href={config.businessInfo.zaloUrl} target="_blank" rel="noreferrer" className="font-bold underline" onClick={() => contact('Form Zalo')}>Zalo Trà Dược Việt Nam</a>
-              </p>
-            </div>
-          </form>
-
-          <div className="mt-8 grid gap-3 md:grid-cols-3">
+      {/* ĐÁNH GIÁ — trước form; chỉ hiện đánh giá có nguồn */}
+      {config.reviews.length > 0 && (
+        <section id="danh-gia" className="py-10 md:py-14" style={{ background: C.cream2 }}>
+          <div className="mx-auto max-w-5xl px-4 md:px-6">
+            {sectionTitle('Khách hàng nói gì', 'Đánh giá từ khách hàng')}
+          <div className="grid gap-3 md:grid-cols-3">
             {config.reviews.map((r) => (
               <div key={r.name} className="rounded-md border p-4 text-xs" style={{ background: C.cream, borderColor: C.gold }}>
                 <div className="flex items-center gap-2.5">
@@ -603,9 +531,109 @@ export default function GiftLandingTemplate({ config }: { config: LandingPageCon
                   </span>
                 </div>
                 <p className="mt-2.5 leading-relaxed" style={{ color: C.muted }}>{r.comment}</p>
+                {r.source && <p className="mt-1.5 text-[11px]" style={{ color: C.muted }}>Nguồn: {r.source}</p>}
               </div>
             ))}
           </div>
+          </div>
+        </section>
+      )}
+
+      {/* ĐẶT HÀNG */}
+      <section id="dat-hang" className="relative py-12 md:py-16" style={{ background: C.green }}>
+        <div className="pointer-events-none absolute inset-0 opacity-50" style={{ backgroundImage: LATTICE }} />
+        <div className="relative mx-auto max-w-3xl px-4 md:px-6">
+          <form onSubmit={submit} className="rounded-sm border-[3px] p-1.5 shadow-2xl" style={{ background: C.cream, borderColor: C.gold }}>
+            <div className="space-y-4 border p-5 md:p-8" style={{ borderColor: C.gold }}>
+              <h2 className="font-serif text-center text-2xl font-bold uppercase md:text-3xl" style={{ color: C.green }}>
+                Đặt quà tặng & đơn hàng doanh nghiệp
+              </h2>
+
+              <div className="flex items-center justify-between gap-3 rounded-md border p-3 text-sm" style={{ borderColor: C.gold, background: C.cream2 }}>
+                <div className="min-w-0">
+                  <b className="block" style={{ color: C.ink }}>{selected.label}</b>
+                  <span className="font-bold" style={{ color: C.crimson }}>{formatVND(selected.price)}</span>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => document.getElementById('qua-tang')?.scrollIntoView({ behavior: 'smooth' })}
+                  className="min-h-[44px] shrink-0 px-2 text-xs font-bold underline"
+                  style={{ color: C.green2 }}
+                >
+                  Đổi quy cách
+                </button>
+              </div>
+
+              <div className="flex items-center gap-3 text-sm">
+                <span className="font-semibold" style={{ color: C.muted }}>Số lượng</span>
+                <div className="flex items-center rounded-md border bg-white" style={{ borderColor: C.goldL }}>
+                  <button type="button" aria-label="Giảm số lượng" className="h-11 w-11 text-lg font-bold" onClick={() => setQuantity((q) => Math.max(1, q - 1))}>−</button>
+                  <span className="w-10 text-center text-base font-bold">{quantity}</span>
+                  <button type="button" aria-label="Tăng số lượng" className="h-11 w-11 text-lg font-bold" onClick={() => setQuantity((q) => Math.min(99, q + 1))}>+</button>
+                </div>
+              </div>
+
+              <div className="grid gap-3 sm:grid-cols-2">
+                <input
+                  type="text"
+                  value={name}
+                  onChange={(e) => setName(e.target.value)}
+                  placeholder="Họ và tên *"
+                  autoComplete="name"
+                  className="min-h-[48px] w-full rounded-md border bg-white px-3.5 py-3 text-base outline-none focus:border-[#16513a]"
+                  style={{ borderColor: C.goldL }}
+                />
+                <input
+                  type="tel"
+                  value={phone}
+                  onChange={(e) => setPhone(e.target.value)}
+                  placeholder="Số điện thoại *"
+                  autoComplete="tel"
+                  className="min-h-[48px] w-full rounded-md border bg-white px-3.5 py-3 text-base outline-none focus:border-[#16513a]"
+                  style={{ borderColor: C.goldL }}
+                />
+              </div>
+              {showVat || note ? (
+                <div>
+                  <textarea
+                    value={note}
+                    onChange={(e) => setNote(e.target.value)}
+                    rows={2}
+                    placeholder="Ghi chú / thông tin xuất hóa đơn VAT (tên công ty, MST)"
+                    className="w-full rounded-md border bg-white px-3.5 py-3 text-base outline-none focus:border-[#16513a]"
+                    style={{ borderColor: C.goldL }}
+                  />
+                  <p className="mt-1 text-xs" style={{ color: C.muted }}>{VAT_TEXT}</p>
+                </div>
+              ) : (
+                <button
+                  type="button"
+                  onClick={() => setShowVat(true)}
+                  className="min-h-[44px] w-full text-center text-sm font-semibold underline"
+                  style={{ color: C.green2 }}
+                >
+                  Cần xuất hóa đơn VAT hoặc ghi chú?
+                </button>
+              )}
+              {error && <p className="text-center text-xs font-semibold" style={{ color: C.crimson }}>{error}</p>}
+              <button
+                type="submit"
+                disabled={submitting}
+                className="min-h-[52px] w-full rounded-md py-4 text-sm font-bold uppercase tracking-wider text-white shadow-md disabled:opacity-60"
+                style={{ background: C.crimson }}
+              >
+                {submitting ? 'Đang gửi đơn...' : `Đặt mua — ${formatVND(total)}`}
+              </button>
+              <p className="text-center text-xs" style={{ color: C.muted }}>
+                Kiểm tra hàng rồi thanh toán (COD). {RETURN_POLICY_TITLE}: {RETURN_POLICY_TEXT}
+              </p>
+              <div className="flex items-center justify-center gap-6 text-sm">
+                <a href={tel} className="inline-flex min-h-[44px] items-center font-bold underline" onClick={() => contact('Form Phone')}>Hotline {config.businessInfo.hotline}</a>
+                <a href={config.businessInfo.zaloUrl} target="_blank" rel="noreferrer" className="inline-flex min-h-[44px] items-center font-bold underline" onClick={() => contact('Form Zalo')}>Zalo</a>
+              </div>
+            </div>
+          </form>
+
         </div>
       </section>
 
@@ -621,7 +649,7 @@ export default function GiftLandingTemplate({ config }: { config: LandingPageCon
                   <button
                     type="button"
                     onClick={() => setOpenFaq(open ? null : i)}
-                    className="flex w-full items-center justify-between gap-3 px-4 py-3.5 text-left text-sm font-bold"
+                    className="flex min-h-[44px] w-full items-center justify-between gap-3 px-4 py-3.5 text-left text-sm font-bold"
                     style={{ color: C.green }}
                   >
                     {f.question}
@@ -640,21 +668,21 @@ export default function GiftLandingTemplate({ config }: { config: LandingPageCon
         <p className="font-bold" style={{ color: C.goldL }}>{config.businessInfo.companyName}</p>
         <p className="mt-2 flex flex-wrap items-center justify-center gap-x-4 gap-y-1">
           <span className="inline-flex items-center gap-1"><MapPin className="h-3 w-3" />{config.businessInfo.address}</span>
-          <span className="inline-flex items-center gap-1"><Phone className="h-3 w-3" />Hotline: {config.businessInfo.hotline}</span>
-          <span className="inline-flex items-center gap-1"><Mail className="h-3 w-3" />{config.businessInfo.email}</span>
+          <a href={tel} className="inline-flex min-h-[44px] items-center gap-1"><Phone className="h-3 w-3" />Hotline: {config.businessInfo.hotline}</a>
+          <a href={`mailto:${config.businessInfo.email}`} className="inline-flex min-h-[44px] items-center gap-1"><Mail className="h-3 w-3" />{config.businessInfo.email}</a>
           <span>Website: {config.businessInfo.website}</span>
         </p>
         <p className="mt-2">{config.businessInfo.isoText}</p>
       </footer>
 
       {/* THANH ĐẶT HÀNG TRÊN ĐIỆN THOẠI */}
-      <div className="fixed inset-x-0 bottom-0 z-40 flex gap-2 border-t p-2.5 md:hidden" style={{ background: C.green, borderColor: C.gold }}>
+      <div className="fixed inset-x-0 bottom-0 z-40 flex w-full max-w-full gap-2 overflow-hidden border-t p-2.5 md:hidden" style={{ background: C.green, borderColor: C.gold, paddingBottom: 'calc(0.625rem + env(safe-area-inset-bottom))' }}>
         <a
           href={config.businessInfo.zaloUrl}
           target="_blank"
           rel="noreferrer"
           onClick={() => contact('Mobile Sticky Zalo')}
-          className="flex-1 rounded-md border py-3 text-center text-xs font-bold"
+          className="flex min-h-[48px] min-w-0 flex-1 items-center justify-center rounded-md border text-center text-xs font-bold"
           style={{ borderColor: C.gold, color: C.goldL }}
         >
           Zalo
@@ -662,7 +690,7 @@ export default function GiftLandingTemplate({ config }: { config: LandingPageCon
         <button
           type="button"
           onClick={() => goOrder(true)}
-          className="flex-[2] rounded-md py-3 text-center text-xs font-bold text-white"
+          className="min-h-[48px] min-w-0 flex-[2] truncate rounded-md px-2 text-center text-xs font-bold text-white"
           style={{ background: C.crimson }}
         >
           Đặt quà ({formatVND(selected.price)})

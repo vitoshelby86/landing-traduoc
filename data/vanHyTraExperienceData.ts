@@ -12,7 +12,7 @@ export const vanHyTraExperienceConfig: LandingPageConfig = {
     'Cốt trà xanh Tân Cương thuần khiết: hương cốm tự nhiên, không tẩm hương liệu hay phụ gia.',
     'Rõ nguồn gốc từng lô: quét mã QR đối chiếu vùng trồng, ngày thu hái và quy trình chế biến.',
     'Sản xuất khép kín chuẩn ISO 22000:2018, liên kết hơn 20 vùng nguyên liệu VietGAP.',
-    'Nhận hàng được kiểm tra bao bì & quét QR trước khi thanh toán COD; hỗ trợ xuất VAT miễn phí.',
+    'Nhận hàng được kiểm tra bao bì & quét QR trước khi thanh toán COD; hỗ trợ xuất hóa đơn VAT theo yêu cầu.',
   ],
   lotCode: 'TP-181126-01',
   harvestSummary: '25/10/2026 (130 kg)',
@@ -159,7 +159,7 @@ export const vanHyTraExperienceConfig: LandingPageConfig = {
   faqs: [
     {
       question: 'Có hỗ trợ xuất hóa đơn VAT khi mua lẻ hoặc đặt quà biếu không?',
-      answer: 'Có. Trà Dược Việt Nam hỗ trợ xuất hóa đơn VAT miễn phí; anh/chị chỉ cần để lại thông tin khi nhân viên gọi xác nhận đơn hàng.',
+      answer: 'Có. Trà Dược Việt Nam hỗ trợ xuất hóa đơn VAT theo yêu cầu; anh/chị chỉ cần để lại thông tin khi nhân viên gọi xác nhận đơn hàng.',
     },
     {
       question: 'Quét mã QR truy xuất nguồn gốc trên bao bì sẽ xem được gì?',
@@ -170,8 +170,8 @@ export const vanHyTraExperienceConfig: LandingPageConfig = {
       answer: 'Có. Đơn giao COD toàn quốc cho phép anh/chị kiểm tra nguyên vẹn bao bì, đối chiếu thông tin và quét mã QR trước khi thanh toán.',
     },
     {
-      question: 'Đổi trả trong 48 giờ được xử lý thế nào?',
-      answer: 'Trong vòng 48 giờ kể từ khi nhận hàng, nếu sản phẩm gặp vấn đề về bao bì hoặc anh/chị chưa hài lòng, hãy gọi 1900 0093 để được hỗ trợ đổi trả nhanh chóng.',
+      question: 'Chính sách đổi trả được xử lý thế nào?',
+      answer: 'Trong 7 ngày kể từ khi nhận hàng, nếu sản phẩm lỗi, bao bì hư hỏng hoặc giao sai quy cách, hãy gọi 1900 0093 để được hỗ trợ đổi trả.',
     },
   ],
   businessInfo: {

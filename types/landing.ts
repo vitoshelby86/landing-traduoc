@@ -61,6 +61,8 @@ export interface ReviewItem {
   tag: string;
   comment: string;
   photoUrl?: string;
+  /** Nguồn kiểm chứng được (VD: 'Zalo 12/2026', link bài đánh giá). Không có nguồn → template ẩn đánh giá. */
+  source?: string;
 }
 
 export interface FaqItem {
@@ -71,7 +73,11 @@ export interface FaqItem {
 export interface LandingPageConfig {
   slug: string;
   productName: string;
-  rating: string;
+  rating?: string;
+  /** Nguồn của điểm đánh giá (VD: 'Shopee 4.9/5 — 1.200 đánh giá'). Không có → ẩn điểm sao. */
+  ratingSource?: string;
+  /** Số liệu bán hàng hiển thị ở dải USP; chỉ hiện khi có `source`. */
+  salesStats?: Array<{ value: string; desc: string; source: string }>;
   eyebrow: string;
   tagline: string;
   highlights: string[];
@@ -81,7 +87,7 @@ export interface LandingPageConfig {
   verifyUrl: string;
   heroPhotos: PhotoSlide[];
   companyGallery: CompanyGalleryItem[];
-  timeline: TimelineMilestone[];
+  timeline?: TimelineMilestone[];
   traceabilitySteps: TraceabilityStep[];
   flavorOrigin: FlavorOriginItem[];
   brewingGuide: BrewingGuideItem[];

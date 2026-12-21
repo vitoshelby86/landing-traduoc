@@ -1,7 +1,6 @@
 'use client';
 
 import React from 'react';
-import { Camera, Upload } from 'lucide-react';
 
 export function SpinningIsoSeal() {
   return (
@@ -36,45 +35,21 @@ export function SpinningIsoSeal() {
 interface RealPhotoSlotProps {
   src?: string;
   alt: string;
-  label: string;
+  label?: string;
   aspectClass?: string;
-  onUpload?: (e: React.ChangeEvent<HTMLInputElement>) => void;
-  uploadText?: string;
 }
 
-export function RealPhotoSlot({
-  src,
-  alt,
-  label,
-  aspectClass = 'aspect-[4/3]',
-  onUpload,
-  uploadText = 'Tải ảnh thật',
-}: RealPhotoSlotProps) {
+/** Khung ảnh thật: không có ảnh khớp slot thì ẩn hẳn (không ô trống, không nút upload). */
+export function RealPhotoSlot({ src, alt, aspectClass = 'aspect-[4/3]' }: RealPhotoSlotProps) {
+  if (!src) return null;
   return (
     <div className={`relative ${aspectClass} w-full overflow-hidden bg-[#eef5e2]`}>
-      {src ? (
-        <img
-          src={src}
-          alt={alt}
-          className="h-full w-full object-cover transition duration-500 group-hover:scale-105"
-        />
-      ) : (
-        <div className="flex h-full w-full flex-col items-center justify-center gap-2 bg-gradient-to-br from-[#eef5e2] via-[#fbfaf3] to-[#e3eed2] p-4 text-center">
-          <div className="flex h-10 w-10 items-center justify-center rounded-full bg-white text-[#2c6e2a] shadow-sm">
-            <Camera className="h-4 w-4" />
-          </div>
-          <span className="text-[11px] font-semibold text-[#15251a]">{label}</span>
-          <span className="text-[10px] text-[#4b5b4d]">Chờ gắn link traduoc.vn hoặc tải ảnh</span>
-        </div>
-      )}
-
-      {onUpload && (
-        <label className="absolute bottom-2.5 left-2.5 inline-flex cursor-pointer items-center gap-1 rounded-full bg-white/95 px-2.5 py-1 text-[10px] font-semibold text-[#2c6e2a] shadow-sm backdrop-blur transition hover:bg-[#3f8c33] hover:text-white">
-          <Upload className="h-3 w-3" />
-          <span>{uploadText}</span>
-          <input type="file" accept="image/*" onChange={onUpload} className="hidden" />
-        </label>
-      )}
+      <img
+        src={src}
+        alt={alt}
+        loading="lazy"
+        className="h-full w-full object-cover transition duration-500 group-hover:scale-105"
+      />
     </div>
   );
 }

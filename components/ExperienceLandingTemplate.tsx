@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useMemo } from 'react';
 import {
   Phone,
   ShieldCheck,
@@ -19,12 +19,9 @@ import {
   Scale,
   ArrowLeft,
   ArrowRight,
-  Code2,
   MapPin,
   Award,
   Check,
-  Upload,
-  Activity,
   ExternalLink,
   ShoppingBag,
   Sprout,
@@ -39,6 +36,8 @@ import TrackingScripts from './TrackingScripts';
 import { RealPhotoSlot, SpinningIsoSeal } from './VisualArtwork';
 import SectionVisualCard from './SectionVisualCard';
 import { LandingPageConfig } from '@/types/landing';
+import { prepareLandingConfig } from '@/lib/prepareLandingConfig';
+import { RETURN_POLICY_TEXT, RETURN_POLICY_TITLE, VAT_TEXT, VAT_TITLE } from '@/lib/adsCompliance';
 
 declare global {
   interface Window {
@@ -70,18 +69,18 @@ interface OrderResultState {
   payload: Record<string, unknown>;
 }
 
-export default function ExperienceLandingTemplate({ config }: { config: LandingPageConfig }) {
+export default function ExperienceLandingTemplate({ config: rawConfig }: { config: LandingPageConfig }) {
+  // Mọi trang đi qua 1 bước chuẩn hoá: ảnh sale-kit, thông tin chung, tuân thủ ads.
+  const config = useMemo(() => prepareLandingConfig(rawConfig), [rawConfig]);
   const [selectedVariant, setSelectedVariant] = useState(config.variants[0]);
-  const [activePhotoId, setActivePhotoId] = useState(config.heroPhotos[0]?.id || 'tin100g');
+  const [activePhotoId, setActivePhotoId] = useState(
+    config.heroPhotos.find((p) => p.id === config.variants[0]?.photoId)?.id || config.heroPhotos[0]?.id || 'tin100g',
+  );
   const [quantity, setQuantity] = useState(1);
   const [activeStep, setActiveStep] = useState(1);
   const [openFaq, setOpenFaq] = useState<number | null>(0);
   const [scanning, setScanning] = useState(false);
 
-  // Tải ảnh sản phẩm thật theo từng khung ảnh
-  const [customHeroImages, setCustomHeroImages] = useState<Record<string, string>>({});
-  // Tải ảnh doanh nghiệp thật cho 4 thẻ gallery
-  const [companyImages, setCompanyImages] = useState<Record<string, string>>({});
   // Lightbox phóng to ảnh trải nghiệm
   const [lightboxData, setLightboxData] = useState<{
     title: string;
@@ -97,7 +96,6 @@ export default function ExperienceLandingTemplate({ config }: { config: LandingP
   const [formError, setFormError] = useState('');
   const [submitting, setSubmitting] = useState(false);
   const [orderResult, setOrderResult] = useState<OrderResultState | null>(null);
-  const [showPayloadPreview, setShowPayloadPreview] = useState(false);
 
   const [trackingToast, setTrackingToast] = useState<string | null>(null);
   const [showTrackingLog, setShowTrackingLog] = useState(false);
@@ -181,28 +179,14 @@ export default function ExperienceLandingTemplate({ config }: { config: LandingP
     }
   };
 
-  const handleHeroImageUpload = (e: React.ChangeEvent<HTMLInputElement>) => {
-    const file = e.target.files?.[0];
-    if (!file) return;
-    const url = URL.createObjectURL(file);
-    setCustomHeroImages((prev) => ({ ...prev, [activePhotoId]: url }));
-  };
-
-  const handleCompanyImageUpload = (id: string, e: React.ChangeEvent<HTMLInputElement>) => {
-    const file = e.target.files?.[0];
-    if (!file) return;
-    const url = URL.createObjectURL(file);
-    setCompanyImages((prev) => ({ ...prev, [id]: url }));
-  };
-
   const handleQrScan = () => {
     setScanning(true);
     setTimeout(() => setScanning(false), 2600);
   };
 
-  const activePhoto =
+  const activePhoto: (typeof config.heroPhotos)[number] | undefined =
     config.heroPhotos.find((p) => p.id === activePhotoId) || config.heroPhotos[0];
-  const currentHeroImg = customHeroImages[activePhoto.id] || activePhoto.imageUrl;
+  const currentHeroImg = activePhoto?.imageUrl;
   const totalPrice = selectedVariant.price * quantity;
   const activeStepData =
     config.traceabilitySteps.find((s) => s.step === activeStep) || config.traceabilitySteps[0];
@@ -320,7 +304,6 @@ export default function ExperienceLandingTemplate({ config }: { config: LandingP
               setOrderResult(null);
               setName('');
               setPhone('');
-              setShowPayloadPreview(false);
             }}
             className="mt-6 inline-flex w-full items-center justify-center gap-2 rounded-full bg-[#3f8c33] py-3.5 text-sm font-semibold text-white shadow-md transition hover:bg-[#2c6e2a]"
           >
@@ -328,29 +311,6 @@ export default function ExperienceLandingTemplate({ config }: { config: LandingP
             Quay lại trang sản phẩm
           </button>
 
-          <div className="mt-6 border-t border-[#15251a]/10 pt-5">
-            <button
-              type="button"
-              onClick={() => setShowPayloadPreview(!showPayloadPreview)}
-              className="flex w-full items-center justify-between rounded-2xl border border-[#15251a]/10 bg-[#eef5e2]/70 px-4 py-3 text-xs font-semibold text-[#15251a] transition hover:bg-[#eef5e2]"
-            >
-              <span className="inline-flex items-center gap-2">
-                <Code2 className="h-4 w-4 text-[#2c6e2a]" />
-                Payload gửi về /api/order (Google Sheet + Meta CAPI)
-              </span>
-              {showPayloadPreview ? (
-                <ChevronUp className="h-4 w-4" />
-              ) : (
-                <ChevronDown className="h-4 w-4" />
-              )}
-            </button>
-
-            {showPayloadPreview && (
-              <div className="mt-3 overflow-x-auto rounded-2xl bg-[#173e1b] p-4 text-[11px] leading-relaxed text-[#cfe88a]">
-                <pre>{JSON.stringify(orderResult.payload, null, 2)}</pre>
-              </div>
-            )}
-          </div>
         </div>
       </div>
     );
@@ -358,37 +318,32 @@ export default function ExperienceLandingTemplate({ config }: { config: LandingP
 
   const uspIcons = [ShoppingBag, Sprout, ShieldCheck, FileCheck2];
   const uspStats = [
-    { title: '6.893+', desc: 'Đơn hàng giao thành công mỗi tháng trên toàn quốc' },
+    ...(config.salesStats ?? []).map((u) => ({ title: u.value, desc: u.desc })),
     { title: 'Hơn 20', desc: 'Vùng trồng liên kết đạt chuẩn VietGAP tại Thái Nguyên' },
-    { title: 'ISO 22000:2018', desc: 'Xưởng sản xuất khép kín, kiểm nghiệm định kỳ nghiêm ngặt' },
-    { title: 'VAT 0đ & 48h', desc: 'Xuất hóa đơn VAT miễn phí & hỗ trợ đổi trả trong 48 giờ' },
-  ];
+    { title: 'ISO 22000:2018', desc: 'Xưởng sản xuất khép kín, kiểm nghiệm định kỳ' },
+    { title: 'Từ 1990', desc: 'Hơn 30 năm gắn bó với nghề làm trà Thái Nguyên' },
+    { title: '7 ngày', desc: 'Đổi trả nếu sản phẩm lỗi hoặc bao bì hư hỏng' },
+  ].slice(0, 4);
 
   return (
-    <div className="min-h-screen bg-[#fbfaf3] pb-20 text-[#15251a] md:pb-0">
+    <div className="min-h-screen w-full max-w-full overflow-x-hidden bg-[#fbfaf3] pb-24 text-[#15251a] md:pb-0">
       <TrackingScripts
         fbPixelId={config.tracking.fbPixelId}
         tiktokPixelId={config.tracking.tiktokPixelId}
       />
 
-      {trackingToast && (
-        <div className="fixed left-1/2 top-20 z-50 -translate-x-1/2 rounded-full bg-[#1e4d22] px-5 py-2.5 text-xs font-medium text-[#f3f8ea] shadow-xl">
-          {trackingToast}
-        </div>
-      )}
-
-      {/* 1. HEADER */}
-      <header className="sticky top-0 z-40 border-b border-[#15251a]/10 bg-white/90 backdrop-blur-md">
-        <div className="mx-auto flex max-w-6xl items-center justify-between px-4 py-3">
-          <div className="flex items-center gap-3">
-            <div className="flex h-10 w-10 items-center justify-center rounded-full border-2 border-[#d6b86a] bg-[#fbfaf3] font-serif text-sm font-bold text-[#2c6e2a]">
+      {/* 1. HEADER (gọn ~56px trên mobile) */}
+      <header className="sticky top-0 z-40 border-b border-[#15251a]/10 bg-white/95 backdrop-blur-md">
+        <div className="mx-auto flex h-14 max-w-6xl items-center justify-between gap-2 px-3 sm:h-16 sm:px-4">
+          <div className="flex min-w-0 items-center gap-2.5">
+            <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border-2 border-[#d6b86a] bg-[#fbfaf3] font-serif text-xs font-bold text-[#2c6e2a]">
               TD
             </div>
-            <div>
-              <p className="font-serif text-base font-semibold leading-tight text-[#2c6e2a]">
+            <div className="min-w-0">
+              <p className="truncate font-serif text-[15px] font-semibold leading-tight text-[#2c6e2a] sm:text-base">
                 Trà Dược Việt Nam
               </p>
-              <p className="text-[11px] tracking-wide text-[#4b5b4d]">Trà sạch cho người sành</p>
+              <p className="hidden text-[11px] tracking-wide text-[#4b5b4d] sm:block">Trà sạch cho người sành</p>
             </div>
           </div>
 
@@ -402,44 +357,51 @@ export default function ExperienceLandingTemplate({ config }: { config: LandingP
             <button onClick={() => scrollToSection('huong-vi')} className="hover:text-[#3f8c33]">
               Hương vị &amp; Pha trà
             </button>
-            <button onClick={() => scrollToSection('danh-gia')} className="hover:text-[#3f8c33]">
-              Đánh giá
-            </button>
+            {config.reviews.length > 0 && (
+              <button onClick={() => scrollToSection('danh-gia')} className="hover:text-[#3f8c33]">
+                Đánh giá
+              </button>
+            )}
           </nav>
 
           <a
             href={`tel:${config.businessInfo.hotline.replace(/\s+/g, '')}`}
             onClick={() => triggerContactEvent('Hotline Header')}
-            className="inline-flex items-center gap-1.5 rounded-full bg-[#3f8c33] px-4 py-2 text-xs font-semibold text-white shadow-sm transition hover:bg-[#2c6e2a]"
+            className="inline-flex min-h-[44px] shrink-0 items-center gap-1.5 rounded-full bg-[#3f8c33] px-3.5 text-xs font-semibold text-white shadow-sm transition hover:bg-[#2c6e2a]"
           >
-            <Phone className="h-3.5 w-3.5" />
-            <span>Hotline: {config.businessInfo.hotline}</span>
+            <Phone className="h-4 w-4" />
+            <span>
+              <span className="hidden sm:inline">Hotline: </span>
+              {config.businessInfo.hotline}
+            </span>
           </a>
         </div>
       </header>
 
-      {/* 2. HERO TRẢI NGHIỆM ĐA ẢNH */}
+      {/* 2. HERO: ảnh sản phẩm ngay màn đầu, 1 bộ chọn quy cách duy nhất dưới giá */}
       <section
-        className="border-b border-[#15251a]/10 py-10 md:py-16"
+        className="border-b border-[#15251a]/10 py-4 md:py-16"
         style={{
           background: 'radial-gradient(ellipse at 50% 35%, #ffffff 0%, #fbf8f1 55%, #eef5e2 100%)',
         }}
       >
-        <div className="mx-auto grid max-w-6xl gap-10 px-4 md:grid-cols-12 md:items-center">
-          <div className="space-y-5 md:col-span-6">
-            <div className="inline-flex items-center gap-2.5 text-[11px] font-bold uppercase tracking-[0.14em] text-[#2c6e2a]">
+        <div className="mx-auto grid max-w-6xl gap-4 px-4 md:grid-cols-12 md:items-center md:gap-10">
+          <div className="order-2 space-y-3.5 md:order-1 md:col-span-6 md:space-y-5">
+            <div className="hidden items-center gap-2.5 text-[11px] font-bold uppercase tracking-[0.14em] text-[#2c6e2a] sm:inline-flex">
               <span className="h-[2px] w-7 rounded-full bg-[#7cbd3d]" />
               <span>{config.eyebrow}</span>
             </div>
 
-            <h1 className="font-serif text-4xl font-semibold leading-[1.08] text-[#15251a] sm:text-5xl">
+            <h1 className="font-serif text-[28px] font-semibold leading-[1.1] text-[#15251a] sm:text-5xl">
               {config.productName}
             </h1>
 
-            <p className="text-sm leading-relaxed text-[#4b5b4d] sm:text-base">{config.tagline}</p>
+            <p className="line-clamp-3 text-sm leading-relaxed text-[#4b5b4d] sm:line-clamp-none sm:text-base">
+              {config.tagline}
+            </p>
 
-            <div className="flex flex-wrap items-baseline gap-3 pt-1">
-              <span className="font-serif text-4xl font-bold text-[#2c6e2a]">
+            <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
+              <span className="font-serif text-3xl font-bold text-[#2c6e2a] sm:text-4xl">
                 {formatVND(selectedVariant.price)}
               </span>
               {selectedVariant.originalPrice && (
@@ -447,16 +409,63 @@ export default function ExperienceLandingTemplate({ config }: { config: LandingP
                   {formatVND(selectedVariant.originalPrice)}
                 </span>
               )}
-              <span className="rounded-full bg-[#eef5e2] px-3 py-1 text-xs font-semibold text-[#2c6e2a]">
-                {selectedVariant.label}
-              </span>
-              <span className="inline-flex items-center gap-1 text-xs font-bold text-[#15251a]">
-                <Star className="h-3.5 w-3.5 fill-[#f2b632] text-[#f2b632]" />
-                {config.rating}
-              </span>
+              {config.rating && (
+                <span className="inline-flex items-center gap-1 text-xs font-bold text-[#15251a]">
+                  <Star className="h-3.5 w-3.5 fill-[#f2b632] text-[#f2b632]" />
+                  {config.rating}
+                </span>
+              )}
             </div>
 
-            <ul className="space-y-2.5 rounded-2xl border border-[#15251a]/10 bg-white p-5 text-sm text-[#15251a] shadow-[0_18px_40px_-30px_rgba(21,37,26,0.35)]">
+            {/* Bộ chọn quy cách DUY NHẤT (form phía dưới chỉ hiển thị lại lựa chọn này) */}
+            <div
+              id="chon-quy-cach"
+              role="radiogroup"
+              aria-label="Chọn quy cách"
+              className="flex scroll-mt-20 flex-wrap gap-2"
+            >
+              {config.variants.map((v) => {
+                const active = v.id === selectedVariant.id;
+                return (
+                  <button
+                    key={v.id}
+                    type="button"
+                    role="radio"
+                    aria-checked={active}
+                    onClick={() => handleSelectVariant(v)}
+                    className={`min-h-[44px] rounded-full px-4 text-[13px] font-semibold transition ${
+                      active
+                        ? 'bg-[#3f8c33] text-white shadow-sm'
+                        : 'border border-[#15251a]/20 bg-white text-[#15251a] hover:border-[#3f8c33] hover:text-[#2c6e2a]'
+                    }`}
+                  >
+                    {v.label}
+                  </button>
+                );
+              })}
+            </div>
+
+            <div className="flex flex-col gap-2.5 sm:flex-row sm:flex-wrap sm:items-center">
+              <button
+                type="button"
+                onClick={() => scrollToSection('order-form', true)}
+                className="inline-flex min-h-[48px] w-full items-center justify-center gap-2 rounded-full bg-[#3f8c33] px-7 py-3 text-sm font-semibold text-white shadow-[0_14px_30px_-12px_rgba(63,140,51,0.75)] transition hover:bg-[#2c6e2a] sm:w-auto"
+              >
+                <span>Đặt mua ngay — COD toàn quốc</span>
+                <ArrowRight className="h-4 w-4" />
+              </button>
+
+              <button
+                type="button"
+                onClick={() => scrollToSection('nguon-goc')}
+                className="inline-flex min-h-[48px] w-full items-center justify-center gap-2 rounded-full border border-[#3f8c33] bg-transparent px-6 py-3 text-sm font-semibold text-[#2c6e2a] transition hover:bg-[#3f8c33] hover:text-white sm:w-auto"
+              >
+                <QrCode className="h-4 w-4" />
+                <span>Xem lý lịch lô {config.lotCode}</span>
+              </button>
+            </div>
+
+            <ul className="space-y-2.5 rounded-2xl border border-[#15251a]/10 bg-white p-4 text-[13px] text-[#15251a] shadow-[0_18px_40px_-30px_rgba(21,37,26,0.35)] sm:p-5 sm:text-sm">
               {config.highlights.map((item, idx) => (
                 <li key={idx} className="flex items-start gap-2.5">
                   <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[#eef5e2] text-[#3f8c33]">
@@ -466,167 +475,100 @@ export default function ExperienceLandingTemplate({ config }: { config: LandingP
                 </li>
               ))}
             </ul>
-
-            <div className="flex flex-wrap items-center gap-3 pt-1">
-              <button
-                type="button"
-                onClick={() => scrollToSection('order-form', true)}
-                className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-[#3f8c33] px-7 py-3.5 text-sm font-semibold text-white shadow-[0_14px_30px_-12px_rgba(63,140,51,0.75)] transition hover:-translate-y-0.5 hover:bg-[#2c6e2a] sm:w-auto"
-              >
-                <span>Đặt mua ngay — COD toàn quốc</span>
-                <ArrowRight className="h-4 w-4" />
-              </button>
-
-              <button
-                type="button"
-                onClick={() => scrollToSection('nguon-goc')}
-                className="inline-flex w-full items-center justify-center gap-2 rounded-full border border-[#3f8c33] bg-transparent px-6 py-3.5 text-sm font-semibold text-[#2c6e2a] transition hover:bg-[#3f8c33] hover:text-white sm:w-auto"
-              >
-                <QrCode className="h-4 w-4" />
-                <span>Xem lý lịch lô {config.lotCode}</span>
-              </button>
-            </div>
           </div>
 
-          {/* Cột phải: Gallery trải nghiệm sản phẩm nhiều góc chụp + Phóng to */}
-          <div className="md:col-span-6">
-            <div className="relative rounded-3xl border border-[#15251a]/10 bg-white p-5 shadow-[0_24px_50px_-32px_rgba(21,37,26,0.4)] sm:p-6">
-              <div className="absolute -right-2 -top-4 z-20 sm:-right-4 sm:-top-5">
-                <SpinningIsoSeal />
-              </div>
-
-              <div className="relative flex min-h-[300px] flex-col items-center justify-between rounded-2xl bg-[#f7f2e5] p-5 sm:min-h-[340px]">
-                <div className="flex w-full items-center justify-between gap-2 text-[11px] text-[#4b5b4d]">
-                  <span className="inline-flex items-center gap-1 rounded-full bg-white/90 px-2.5 py-1 font-semibold text-[#2c6e2a]">
-                    <Images className="h-3.5 w-3.5" />
-                    {activePhoto.label}
-                  </span>
-
-                  <div className="flex items-center gap-1.5 pr-20 sm:pr-24">
-                    <button
-                      type="button"
-                      onClick={() =>
-                        setLightboxData({
-                          title: activePhoto.label,
-                          caption: activePhoto.caption,
-                          imageUrl: currentHeroImg,
-                          visualType: activePhoto.visualType,
-                        })
-                      }
-                      className="inline-flex items-center gap-1 rounded-full border border-[#15251a]/15 bg-white/95 px-2.5 py-1 font-semibold text-[#15251a] transition hover:border-[#3f8c33] hover:text-[#2c6e2a]"
-                    >
-                      <Maximize2 className="h-3 w-3" />
-                      <span>Phóng to</span>
-                    </button>
-
-                    <label className="inline-flex cursor-pointer items-center gap-1 rounded-full border border-[#15251a]/15 bg-white/95 px-2.5 py-1 font-semibold text-[#2c6e2a] transition hover:bg-[#3f8c33] hover:text-white">
-                      <Upload className="h-3 w-3" />
-                      <span>Đổi ảnh</span>
-                      <input
-                        type="file"
-                        accept="image/*"
-                        onChange={handleHeroImageUpload}
-                        className="hidden"
-                      />
-                    </label>
-                  </div>
+          {/* Ảnh sản phẩm: lên trên cùng trên mobile */}
+          {activePhoto && currentHeroImg && (
+            <div className="order-1 md:order-2 md:col-span-6">
+              <div className="relative rounded-3xl border border-[#15251a]/10 bg-white p-2.5 shadow-[0_24px_50px_-32px_rgba(21,37,26,0.4)] sm:p-6">
+                <div className="absolute -right-4 -top-5 z-20 hidden md:block">
+                  <SpinningIsoSeal />
                 </div>
 
-                <div className="my-3 w-full flex-1">
+                <div className="relative overflow-hidden rounded-2xl bg-[#f7f2e5]">
                   <RealPhotoSlot
                     src={currentHeroImg}
                     alt={activePhoto.label}
                     label={activePhoto.label}
                     aspectClass="aspect-[4/3]"
                   />
+                  <span className="absolute left-2.5 top-2.5 inline-flex items-center gap-1 rounded-full bg-white/90 px-2.5 py-1 text-[11px] font-semibold text-[#2c6e2a]">
+                    <Images className="h-3.5 w-3.5" />
+                    {activePhoto.label}
+                  </span>
+                  <button
+                    type="button"
+                    aria-label="Phóng to ảnh"
+                    onClick={() =>
+                      setLightboxData({
+                        title: activePhoto.label,
+                        caption: activePhoto.caption,
+                        imageUrl: currentHeroImg,
+                        visualType: activePhoto.visualType,
+                      })
+                    }
+                    className="absolute bottom-2 right-2 flex h-11 w-11 items-center justify-center rounded-full border border-[#15251a]/15 bg-white/95 text-[#15251a] transition hover:border-[#3f8c33] hover:text-[#2c6e2a]"
+                  >
+                    <Maximize2 className="h-4 w-4" />
+                  </button>
                 </div>
 
-                <p className="text-center text-xs text-[#4b5b4d]">{activePhoto.caption}</p>
-              </div>
+                <p className="mt-3 hidden text-center text-xs text-[#4b5b4d] sm:block">{activePhoto.caption}</p>
 
-              {/* Strip ảnh nhỏ để khách bấm chuyển trải nghiệm */}
-              <div className="mt-3.5 grid grid-cols-2 gap-2 sm:grid-cols-4">
-                {config.heroPhotos.map((ph) => {
-                  const isSelected = ph.id === activePhoto.id;
-                  const thumbUrl = customHeroImages[ph.id] || ph.imageUrl;
-                  return (
-                    <button
-                      key={ph.id}
-                      type="button"
-                      onClick={() => setActivePhotoId(ph.id)}
-                      className={`group flex flex-col items-center rounded-xl border p-2 text-center transition ${
-                        isSelected
-                          ? 'border-[#3f8c33] bg-[#eef5e2]/80 ring-1 ring-[#3f8c33]'
-                          : 'border-[#15251a]/10 bg-[#fbfaf3] hover:border-[#7cbd3d]'
-                      }`}
-                    >
-                      <div className="flex h-12 w-full items-center justify-center overflow-hidden rounded-lg bg-white/80">
-                        {thumbUrl ? (
-                          <img
-                            src={thumbUrl}
-                            alt={ph.label}
-                            className="h-full w-full object-cover"
-                          />
-                        ) : (
-                          <span className="font-serif text-[11px] font-bold text-[#2c6e2a]">
-                            {ph.label.split(' ')[0]}
+                {/* Dải ảnh nhỏ chỉ hiện từ tablet trở lên (mobile đổi ảnh theo quy cách) */}
+                {config.heroPhotos.length > 1 && (
+                  <div className="mt-3.5 hidden grid-cols-4 gap-2 md:grid">
+                    {config.heroPhotos.map((ph) => {
+                      const isSelected = ph.id === activePhoto.id;
+                      return (
+                        <button
+                          key={ph.id}
+                          type="button"
+                          onClick={() => setActivePhotoId(ph.id)}
+                          className={`group flex flex-col items-center rounded-xl border p-2 text-center transition ${
+                            isSelected
+                              ? 'border-[#3f8c33] bg-[#eef5e2]/80 ring-1 ring-[#3f8c33]'
+                              : 'border-[#15251a]/10 bg-[#fbfaf3] hover:border-[#7cbd3d]'
+                          }`}
+                        >
+                          <div className="flex h-12 w-full items-center justify-center overflow-hidden rounded-lg bg-white/80">
+                            <img src={ph.imageUrl} alt={ph.label} className="h-full w-full object-cover" />
+                          </div>
+                          <span className="mt-1 line-clamp-1 text-[11px] font-semibold text-[#15251a]">
+                            {ph.label}
                           </span>
-                        )}
-                      </div>
-                      <span className="mt-1 line-clamp-1 text-[10px] font-semibold text-[#15251a]">
-                        {ph.label}
-                      </span>
-                    </button>
-                  );
-                })}
-              </div>
-
-              {/* Chuyển quy cách nhanh */}
-              <div className="mt-4 flex flex-wrap justify-center gap-2 border-t border-[#15251a]/10 pt-4">
-                {config.variants.map((v) => {
-                  const active = v.id === selectedVariant.id;
-                  return (
-                    <button
-                      key={v.id}
-                      type="button"
-                      onClick={() => handleSelectVariant(v)}
-                      className={`rounded-full px-4 py-1.5 text-xs font-semibold transition ${
-                        active
-                          ? 'bg-[#3f8c33] text-white shadow-sm'
-                          : 'border border-[#15251a]/15 bg-[#fbfaf3] text-[#4b5b4d] hover:border-[#3f8c33] hover:text-[#2c6e2a]'
-                      }`}
-                    >
-                      {v.label}
-                    </button>
-                  );
-                })}
+                        </button>
+                      );
+                    })}
+                  </div>
+                )}
               </div>
             </div>
-          </div>
+          )}
         </div>
       </section>
 
       {/* 3. DẢI USP (#1e4d22) */}
-      <section className="bg-[#1e4d22] py-12 text-[#f3f8ea]">
-        <div className="mx-auto grid max-w-6xl gap-4 px-4 sm:grid-cols-2 lg:grid-cols-4">
+      <section className="bg-[#1e4d22] py-8 text-[#f3f8ea] md:py-12">
+        <div className="mx-auto grid max-w-6xl grid-cols-2 gap-3 px-4 md:gap-4 lg:grid-cols-4">
           {uspStats.map((u, i) => {
             const Icon = uspIcons[i % uspIcons.length];
             return (
               <div
                 key={i}
-                className="flex flex-col items-center rounded-3xl border border-[#f3f8ea]/15 bg-white/[0.06] p-6 text-center transition hover:-translate-y-1 hover:bg-white/[0.1]"
+                className="flex flex-col items-center rounded-3xl border border-[#f3f8ea]/15 bg-white/[0.06] p-4 text-center transition hover:-translate-y-1 hover:bg-white/[0.1] sm:p-6"
               >
                 <div className="flex h-12 w-12 items-center justify-center rounded-full bg-[#7cbd3d] text-[#10260f]">
                   <Icon className="h-5 w-5" />
                 </div>
                 <p
-                  className={`font-serif mt-3.5 text-2xl font-semibold ${
+                  className={`font-serif mt-3 text-lg font-semibold sm:text-2xl ${
                     i % 2 === 0 ? 'text-[#cfe88a]' : 'text-white'
                   }`}
                 >
                   {u.title}
                 </p>
-                <p className="mt-1.5 text-xs leading-relaxed text-[#f3f8ea]/80">{u.desc}</p>
+                <p className="mt-1.5 text-[12px] leading-relaxed text-[#f3f8ea]/80">{u.desc}</p>
               </div>
             );
           })}
@@ -652,14 +594,14 @@ export default function ExperienceLandingTemplate({ config }: { config: LandingP
               </p>
               <p className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#2c6e2a]">
                 <Sparkles className="h-3.5 w-3.5" />
-                Hỗ trợ xuất hóa đơn VAT miễn phí cho cá nhân &amp; doanh nghiệp.
+                Hỗ trợ xuất hóa đơn VAT cho cá nhân &amp; doanh nghiệp theo yêu cầu.
               </p>
             </div>
           </div>
 
           <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
             {config.companyGallery.map((card) => {
-              const imgSrc = companyImages[card.id] || card.imageUrl;
+              const imgSrc = card.imageUrl;
               return (
                 <div
                   key={card.id}
@@ -671,8 +613,6 @@ export default function ExperienceLandingTemplate({ config }: { config: LandingP
                       alt={card.title}
                       label={card.title}
                       aspectClass="aspect-[4/3]"
-                      onUpload={(e) => handleCompanyImageUpload(card.id, e)}
-                      uploadText="Ảnh thật"
                     />
                     <button
                       type="button"
@@ -684,9 +624,10 @@ export default function ExperienceLandingTemplate({ config }: { config: LandingP
                         })
                       }
                       title="Phóng to ảnh"
-                      className="absolute right-2.5 top-2.5 rounded-full bg-white/95 p-1.5 text-[#15251a] shadow-sm transition hover:bg-[#eef5e2]"
+                      aria-label="Phóng to ảnh"
+                      className="absolute right-2 top-2 flex h-11 w-11 items-center justify-center rounded-full bg-white/95 text-[#15251a] shadow-sm transition hover:bg-[#eef5e2]"
                     >
-                      <Maximize2 className="h-3 w-3" />
+                      <Maximize2 className="h-4 w-4" />
                     </button>
                   </div>
 
@@ -922,7 +863,7 @@ export default function ExperienceLandingTemplate({ config }: { config: LandingP
                     <button
                       type="button"
                       onClick={handleQrScan}
-                      className="inline-flex items-center gap-1.5 rounded-full border border-[#3f8c33] px-4 py-2 text-xs font-semibold text-[#2c6e2a] transition hover:bg-[#3f8c33] hover:text-white"
+                      className="inline-flex min-h-[44px] items-center gap-1.5 rounded-full border border-[#3f8c33] px-4 text-xs font-semibold text-[#2c6e2a] transition hover:bg-[#3f8c33] hover:text-white"
                     >
                       <QrCode className="h-3.5 w-3.5" />
                       <span>{scanning ? 'Đang quét mã...' : 'Quét thử mã QR'}</span>
@@ -932,7 +873,7 @@ export default function ExperienceLandingTemplate({ config }: { config: LandingP
                       href={config.verifyUrl}
                       target="_blank"
                       rel="noreferrer"
-                      className="inline-flex items-center gap-1 text-xs font-semibold text-[#2c6e2a] underline underline-offset-4 hover:text-[#3f8c33]"
+                      className="inline-flex min-h-[44px] items-center gap-1 text-xs font-semibold text-[#2c6e2a] underline underline-offset-4 hover:text-[#3f8c33]"
                     >
                       <span>Xem lô thật</span>
                       <ExternalLink className="h-3.5 w-3.5" />
@@ -966,21 +907,17 @@ export default function ExperienceLandingTemplate({ config }: { config: LandingP
           <div className="mt-10 grid gap-5 md:grid-cols-3">
             {config.flavorOrigin.map((item, idx) => {
               const linkedPhoto = config.heroPhotos.find((p) => p.id === item.photoId);
-              const imgUrl = linkedPhoto
-                ? customHeroImages[linkedPhoto.id] || linkedPhoto.imageUrl
-                : undefined;
+              const imgUrl = linkedPhoto?.imageUrl;
               return (
                 <div
                   key={idx}
                   className="overflow-hidden rounded-3xl border border-[#15251a]/10 bg-white shadow-[0_18px_40px_-30px_rgba(21,37,26,0.3)]"
                 >
-                  <div className="p-3 pb-0">
-                    <SectionVisualCard
-                      imageUrl={imgUrl}
-                      alt={item.title}
-                      badgeText={item.label}
-                    />
-                  </div>
+                  {imgUrl && (
+                    <div className="p-3 pb-0">
+                      <SectionVisualCard imageUrl={imgUrl} alt={item.title} badgeText={item.label} />
+                    </div>
+                  )}
                   <div className="p-6">
                     <span className="text-[11px] font-bold tracking-widest text-[#3f8c33]">
                       {item.label}
@@ -1042,154 +979,10 @@ export default function ExperienceLandingTemplate({ config }: { config: LandingP
         </div>
       </section>
 
-      {/* 7. FORM ĐẶT HÀNG RÚT GỌN 2 TRƯỜNG */}
-      <section id="order-form" className="scroll-mt-20 bg-[#eef5e2] py-16 md:py-24">
-        <div className="mx-auto max-w-5xl px-4">
-          <div className="rounded-3xl border border-[#15251a]/10 bg-white p-6 shadow-[0_28px_60px_-34px_rgba(21,37,26,0.4)] sm:p-10">
-            <div className="text-center">
-              <div className="inline-flex items-center gap-2.5 text-[11px] font-bold uppercase tracking-[0.14em] text-[#2c6e2a]">
-                <span className="h-[2px] w-7 rounded-full bg-[#7cbd3d]" />
-                <span>Đặt hàng trực tiếp từ {config.businessInfo.companyName}</span>
-              </div>
-              <h2 className="font-serif mt-2 text-3xl font-semibold text-[#15251a] sm:text-4xl">
-                Chọn Quy Cách &amp; <em className="italic text-[#3f8c33]">Đặt Hàng Nhanh</em>
-              </h2>
-            </div>
-
-            <div className="mt-8 grid gap-8 md:grid-cols-2">
-              <div className="space-y-3">
-                <p className="text-xs font-bold uppercase tracking-wider text-[#4b5b4d]">
-                  1. Chọn quy cách đóng gói
-                </p>
-
-                {config.variants.map((v) => {
-                  const active = v.id === selectedVariant.id;
-                  return (
-                    <button
-                      key={v.id}
-                      type="button"
-                      onClick={() => handleSelectVariant(v)}
-                      className={`flex w-full items-center justify-between rounded-2xl border p-4 text-left transition ${
-                        active
-                          ? 'border-[#3f8c33] bg-[#eef5e2]/65 ring-1 ring-[#3f8c33]'
-                          : 'border-[#15251a]/15 bg-[#fbfaf3] hover:border-[#7cbd3d]'
-                      }`}
-                    >
-                      <div>
-                        <div className="flex items-center gap-2">
-                          <span className="text-sm font-bold text-[#15251a]">{v.label}</span>
-                          {v.badge && (
-                            <span className="rounded-full bg-[#3f8c33] px-2.5 py-0.5 text-[10px] font-bold text-white">
-                              {v.badge}
-                            </span>
-                          )}
-                        </div>
-                        <p className="mt-0.5 text-xs text-[#4b5b4d]">{v.sublabel}</p>
-                      </div>
-                      <span className="font-serif text-lg font-bold text-[#2c6e2a]">
-                        {formatVND(v.price)}
-                      </span>
-                    </button>
-                  );
-                })}
-
-                <div className="flex items-center justify-between rounded-2xl border border-[#15251a]/10 bg-[#fbfaf3] px-4 py-3">
-                  <span className="text-sm font-semibold text-[#15251a]">Số lượng</span>
-                  <div className="flex items-center gap-3">
-                    <button
-                      type="button"
-                      onClick={() => setQuantity((q) => Math.max(1, q - 1))}
-                      className="flex h-8 w-8 items-center justify-center rounded-full border border-[#15251a]/20 bg-white font-bold hover:border-[#3f8c33]"
-                    >
-                      −
-                    </button>
-                    <span className="w-6 text-center text-sm font-bold">{quantity}</span>
-                    <button
-                      type="button"
-                      onClick={() => setQuantity((q) => q + 1)}
-                      className="flex h-8 w-8 items-center justify-center rounded-full border border-[#15251a]/20 bg-white font-bold hover:border-[#3f8c33]"
-                    >
-                      +
-                    </button>
-                  </div>
-                </div>
-              </div>
-
-              <form onSubmit={handleOrderSubmit} className="flex flex-col justify-between space-y-4">
-                <div className="space-y-3.5">
-                  <p className="text-xs font-bold uppercase tracking-wider text-[#4b5b4d]">
-                    2. Thông tin nhận hàng (rút gọn)
-                  </p>
-                  <p className="text-xs text-[#4b5b4d]">
-                    Chỉ cần để lại tên và số điện thoại, nhân viên sẽ gọi xác nhận địa chỉ giao hàng &amp; hỗ trợ xuất VAT nếu cần.
-                  </p>
-
-                  <div>
-                    <label htmlFor="order-name" className="mb-1 block text-xs font-semibold text-[#15251a]">
-                      Họ và tên *
-                    </label>
-                    <input
-                      id="order-name"
-                      type="text"
-                      required
-                      placeholder="Ví dụ: Nguyễn Văn An"
-                      value={name}
-                      onChange={(e) => setName(e.target.value)}
-                      className="w-full rounded-xl border border-[#15251a]/20 bg-[#fbfaf3] px-4 py-3.5 text-sm focus:border-[#3f8c33] focus:bg-white focus:outline-none"
-                    />
-                  </div>
-
-                  <div>
-                    <label htmlFor="order-phone" className="mb-1 block text-xs font-semibold text-[#15251a]">
-                      Số điện thoại *
-                    </label>
-                    <input
-                      id="order-phone"
-                      type="tel"
-                      required
-                      placeholder="Ví dụ: 0912 345 678"
-                      value={phone}
-                      onChange={(e) => setPhone(e.target.value)}
-                      className="w-full rounded-xl border border-[#15251a]/20 bg-[#fbfaf3] px-4 py-3.5 text-sm focus:border-[#3f8c33] focus:bg-white focus:outline-none"
-                    />
-                  </div>
-
-                  {formError && (
-                    <p className="rounded-xl bg-red-50 px-3.5 py-2.5 text-xs font-semibold text-red-700">
-                      {formError}
-                    </p>
-                  )}
-                </div>
-
-                <div className="space-y-3 border-t border-[#15251a]/10 pt-4">
-                  <div className="flex items-center justify-between">
-                    <span className="text-sm font-medium text-[#4b5b4d]">Tạm tính (COD)</span>
-                    <span className="font-serif text-3xl font-bold text-[#2c6e2a]">
-                      {formatVND(totalPrice)}
-                    </span>
-                  </div>
-
-                  <button
-                    type="submit"
-                    disabled={submitting}
-                    className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-[#3f8c33] py-4 text-sm font-semibold text-white shadow-[0_14px_30px_-12px_rgba(63,140,51,0.75)] transition hover:bg-[#2c6e2a] disabled:opacity-60"
-                  >
-                    <span>
-                      {submitting ? 'Đang gửi đơn hàng...' : `Hoàn Tất Đặt Hàng (${formatVND(totalPrice)})`}
-                    </span>
-                    <ArrowRight className="h-4 w-4" />
-                  </button>
-                </div>
-              </form>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* 8. ĐÁNH GIÁ, CHÍNH SÁCH & FAQ */}
-      <section id="danh-gia" className="scroll-mt-16 py-16 md:py-24">
-        <div className="mx-auto max-w-6xl space-y-14 px-4">
-          {config.reviews.length > 0 && (
+      {/* 6b. ĐÁNH GIÁ — đặt TRƯỚC form; chỉ hiện đánh giá có nguồn kiểm chứng */}
+      {config.reviews.length > 0 && (
+        <section id="danh-gia" className="scroll-mt-16 py-10 md:py-20">
+          <div className="mx-auto max-w-6xl px-4">
             <div>
               <div className="text-center">
                 <div className="inline-flex items-center gap-2.5 text-[11px] font-bold uppercase tracking-[0.14em] text-[#2c6e2a]">
@@ -1228,6 +1021,7 @@ export default function ExperienceLandingTemplate({ config }: { config: LandingP
                         </div>
                       )}
                       <p className="mt-4 text-sm leading-relaxed text-[#4b5b4d]">“{r.comment}”</p>
+                      {r.source && <p className="mt-2 text-[11px] text-[#4b5b4d]/80">Nguồn: {r.source}</p>}
                     </div>
                     <div className="mt-5 flex items-center gap-3 border-t border-[#15251a]/10 pt-3 text-xs">
                       <div className="flex h-9 w-9 items-center justify-center rounded-full bg-[#eef5e2] font-serif text-sm font-bold text-[#2c6e2a]">
@@ -1242,9 +1036,145 @@ export default function ExperienceLandingTemplate({ config }: { config: LandingP
                 ))}
               </div>
             </div>
-          )}
+          </div>
+        </section>
+      )}
 
-          <div className="grid gap-4 rounded-3xl border border-[#15251a]/10 bg-white p-6 shadow-sm md:grid-cols-3 md:p-8">
+      {/* 7. FORM ĐẶT HÀNG RÚT GỌN 2 TRƯỜNG */}
+      <section id="order-form" className="scroll-mt-20 bg-[#eef5e2] py-10 md:py-24">
+        <div className="mx-auto max-w-5xl px-4">
+          <div className="rounded-3xl border border-[#15251a]/10 bg-white p-6 shadow-[0_28px_60px_-34px_rgba(21,37,26,0.4)] sm:p-10">
+            <div className="text-center">
+              <div className="inline-flex items-center gap-2.5 text-[11px] font-bold uppercase tracking-[0.14em] text-[#2c6e2a]">
+                <span className="h-[2px] w-7 rounded-full bg-[#7cbd3d]" />
+                <span>Đặt hàng trực tiếp từ {config.businessInfo.companyName}</span>
+              </div>
+              <h2 className="font-serif mt-2 text-3xl font-semibold text-[#15251a] sm:text-4xl">
+                Chọn Quy Cách &amp; <em className="italic text-[#3f8c33]">Đặt Hàng Nhanh</em>
+              </h2>
+            </div>
+
+            <div className="mt-8 grid gap-8 md:grid-cols-2">
+              <div className="space-y-3">
+                <p className="text-xs font-bold uppercase tracking-wider text-[#4b5b4d]">
+                  1. Quy cách đã chọn
+                </p>
+
+                <div className="flex items-center justify-between gap-3 rounded-2xl border border-[#3f8c33] bg-[#eef5e2]/65 p-4 ring-1 ring-[#3f8c33]">
+                  <div className="min-w-0">
+                    <p className="text-sm font-bold text-[#15251a]">{selectedVariant.label}</p>
+                    <p className="mt-0.5 text-xs text-[#4b5b4d]">{selectedVariant.sublabel}</p>
+                    <button
+                      type="button"
+                      onClick={() => scrollToSection('chon-quy-cach')}
+                      className="mt-1 inline-flex min-h-[44px] items-center text-xs font-semibold text-[#2c6e2a] underline underline-offset-4"
+                    >
+                      Đổi quy cách
+                    </button>
+                  </div>
+                  <span className="font-serif shrink-0 text-lg font-bold text-[#2c6e2a]">
+                    {formatVND(selectedVariant.price)}
+                  </span>
+                </div>
+
+                <div className="flex items-center justify-between rounded-2xl border border-[#15251a]/10 bg-[#fbfaf3] px-4 py-3">
+                  <span className="text-sm font-semibold text-[#15251a]">Số lượng</span>
+                  <div className="flex items-center gap-3">
+                    <button
+                      type="button"
+                      onClick={() => setQuantity((q) => Math.max(1, q - 1))}
+                      className="flex h-11 w-11 items-center justify-center rounded-full border border-[#15251a]/20 bg-white text-lg font-bold hover:border-[#3f8c33]"
+                    >
+                      −
+                    </button>
+                    <span className="w-6 text-center text-sm font-bold">{quantity}</span>
+                    <button
+                      type="button"
+                      onClick={() => setQuantity((q) => q + 1)}
+                      className="flex h-11 w-11 items-center justify-center rounded-full border border-[#15251a]/20 bg-white text-lg font-bold hover:border-[#3f8c33]"
+                    >
+                      +
+                    </button>
+                  </div>
+                </div>
+              </div>
+
+              <form onSubmit={handleOrderSubmit} className="flex flex-col justify-between space-y-4">
+                <div className="space-y-3.5">
+                  <p className="text-xs font-bold uppercase tracking-wider text-[#4b5b4d]">
+                    2. Thông tin nhận hàng (rút gọn)
+                  </p>
+                  <p className="text-xs text-[#4b5b4d]">
+                    Chỉ cần để lại tên và số điện thoại, nhân viên sẽ gọi xác nhận địa chỉ giao hàng &amp; hỗ trợ xuất VAT nếu cần.
+                  </p>
+
+                  <div>
+                    <label htmlFor="order-name" className="mb-1.5 block text-sm font-semibold text-[#15251a]">
+                      Họ và tên *
+                    </label>
+                    <input
+                      id="order-name"
+                      type="text"
+                      required
+                      placeholder="Ví dụ: Nguyễn Văn An"
+                      value={name}
+                      onChange={(e) => setName(e.target.value)}
+                      className="w-full rounded-xl border border-[#15251a]/20 bg-[#fbfaf3] min-h-[48px] px-4 py-3 text-base focus:border-[#3f8c33] focus:bg-white focus:outline-none"
+                    />
+                  </div>
+
+                  <div>
+                    <label htmlFor="order-phone" className="mb-1.5 block text-sm font-semibold text-[#15251a]">
+                      Số điện thoại *
+                    </label>
+                    <input
+                      id="order-phone"
+                      type="tel"
+                      required
+                      placeholder="Ví dụ: 0912 345 678"
+                      value={phone}
+                      onChange={(e) => setPhone(e.target.value)}
+                      className="w-full rounded-xl border border-[#15251a]/20 bg-[#fbfaf3] min-h-[48px] px-4 py-3 text-base focus:border-[#3f8c33] focus:bg-white focus:outline-none"
+                    />
+                  </div>
+
+                  {formError && (
+                    <p className="rounded-xl bg-red-50 px-3.5 py-2.5 text-xs font-semibold text-red-700">
+                      {formError}
+                    </p>
+                  )}
+                </div>
+
+                <div className="space-y-3 border-t border-[#15251a]/10 pt-4">
+                  <div className="flex items-center justify-between">
+                    <span className="text-sm font-medium text-[#4b5b4d]">Tạm tính (COD)</span>
+                    <span className="font-serif text-3xl font-bold text-[#2c6e2a]">
+                      {formatVND(totalPrice)}
+                    </span>
+                  </div>
+
+                  <button
+                    type="submit"
+                    disabled={submitting}
+                    className="inline-flex min-h-[52px] w-full items-center justify-center gap-2 rounded-full bg-[#3f8c33] py-4 text-sm font-semibold text-white shadow-[0_14px_30px_-12px_rgba(63,140,51,0.75)] transition hover:bg-[#2c6e2a] disabled:opacity-60"
+                  >
+                    <span>
+                      {submitting ? 'Đang gửi đơn hàng...' : `Hoàn Tất Đặt Hàng (${formatVND(totalPrice)})`}
+                    </span>
+                    <ArrowRight className="h-4 w-4" />
+                  </button>
+                  <p className="text-center text-xs leading-relaxed text-[#4b5b4d]">{VAT_TEXT}</p>
+                </div>
+              </form>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* 8. ĐÁNH GIÁ, CHÍNH SÁCH & FAQ */}
+      <section id="chinh-sach" className="scroll-mt-16 py-10 md:py-24">
+        <div className="mx-auto max-w-6xl space-y-14 px-4">
+          <div className="grid gap-4 rounded-3xl border border-[#15251a]/10 bg-white p-6 shadow-sm md:grid-cols-2 md:p-8 lg:grid-cols-4">
             <div className="flex items-start gap-3.5">
               <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#eef5e2] text-[#2c6e2a]">
                 <Truck className="h-5 w-5" />
@@ -1274,10 +1204,20 @@ export default function ExperienceLandingTemplate({ config }: { config: LandingP
                 <RefreshCw className="h-5 w-5" />
               </div>
               <div>
-                <h3 className="text-sm font-bold text-[#15251a]">Đổi trả 48 giờ &amp; VAT 0đ</h3>
+                <h3 className="text-sm font-bold text-[#15251a]">{RETURN_POLICY_TITLE}</h3>
                 <p className="mt-1 text-xs leading-relaxed text-[#4b5b4d]">
-                  Đổi trả trong 48h bất kể lý do &amp; xuất hóa đơn VAT miễn phí.
+                  {RETURN_POLICY_TEXT}
                 </p>
+              </div>
+            </div>
+
+            <div className="flex items-start gap-3.5">
+              <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#eef5e2] text-[#2c6e2a]">
+                <FileCheck2 className="h-5 w-5" />
+              </div>
+              <div>
+                <h3 className="text-sm font-bold text-[#15251a]">{VAT_TITLE}</h3>
+                <p className="mt-1 text-xs leading-relaxed text-[#4b5b4d]">{VAT_TEXT}</p>
               </div>
             </div>
           </div>
@@ -1294,7 +1234,7 @@ export default function ExperienceLandingTemplate({ config }: { config: LandingP
                     <button
                       type="button"
                       onClick={() => setOpenFaq(isOpen ? null : idx)}
-                      className="flex w-full items-center justify-between gap-4 text-left text-sm font-semibold text-[#15251a]"
+                      className="flex min-h-[44px] w-full items-center justify-between gap-4 text-left text-sm font-semibold text-[#15251a]"
                     >
                       <span>{faq.question}</span>
                       {isOpen ? (
@@ -1334,14 +1274,14 @@ export default function ExperienceLandingTemplate({ config }: { config: LandingP
                 <a
                   href={`tel:${config.businessInfo.hotline.replace(/\s+/g, '')}`}
                   onClick={() => triggerContactEvent('Hotline Footer')}
-                  className="font-bold text-white underline"
+                  className="inline-flex min-h-[44px] items-center font-bold text-white underline"
                 >
                   {config.businessInfo.hotline}
                 </a>
               </span>
               <span className="inline-flex items-center gap-1">
                 <Mail className="h-3.5 w-3.5 text-[#cfe88a]" />
-                <a href={`mailto:${config.businessInfo.email}`} className="text-white underline">
+                <a href={`mailto:${config.businessInfo.email}`} className="inline-flex min-h-[44px] items-center text-white underline">
                   {config.businessInfo.email}
                 </a>
               </span>
@@ -1351,7 +1291,7 @@ export default function ExperienceLandingTemplate({ config }: { config: LandingP
                   href={`https://${config.businessInfo.website}`}
                   target="_blank"
                   rel="noreferrer"
-                  className="font-semibold text-white underline"
+                  className="inline-flex min-h-[44px] items-center font-semibold text-white underline"
                 >
                   {config.businessInfo.website}
                 </a>
@@ -1367,7 +1307,7 @@ export default function ExperienceLandingTemplate({ config }: { config: LandingP
             <button
               type="button"
               onClick={() => setShowPrivacyModal(true)}
-              className="w-fit font-semibold text-white underline underline-offset-4 hover:text-[#cfe88a]"
+              className="inline-flex min-h-[44px] w-fit items-center font-semibold text-white underline underline-offset-4 hover:text-[#cfe88a]"
             >
               Chính sách bảo mật thông tin
             </button>
@@ -1405,64 +1345,28 @@ export default function ExperienceLandingTemplate({ config }: { config: LandingP
         </a>
       </div>
 
-      <div className="fixed bottom-6 left-6 z-40 hidden md:block">
-        {showTrackingLog && (
-          <div className="mb-2 w-80 rounded-2xl border border-[#15251a]/15 bg-white p-3.5 text-[11px] text-[#15251a] shadow-2xl">
-            <div className="mb-2 flex items-center justify-between border-b border-[#15251a]/10 pb-2">
-              <span className="font-bold text-[#2c6e2a]">Tracking Log (Meta + TikTok)</span>
-              <button
-                type="button"
-                onClick={() => setShowTrackingLog(false)}
-                className="text-[#4b5b4d] hover:text-[#15251a]"
-              >
-                <X className="h-3.5 w-3.5" />
-              </button>
-            </div>
-            <div className="max-h-40 space-y-1.5 overflow-y-auto">
-              {trackingEvents.map((ev, i) => (
-                <div key={i} className="rounded-lg bg-[#eef5e2]/70 p-2">
-                  <div className="flex items-center justify-between">
-                    <span className="font-bold text-[#2c6e2a]">{ev.event}</span>
-                    <span className="text-[10px] text-[#4b5b4d]">{ev.time}</span>
-                  </div>
-                  <p className="mt-0.5 text-[10px] text-[#15251a]/80">{ev.detail}</p>
-                </div>
-              ))}
-            </div>
-          </div>
-        )}
-        <button
-          type="button"
-          onClick={() => setShowTrackingLog(!showTrackingLog)}
-          className="inline-flex items-center gap-1.5 rounded-full border border-[#15251a]/15 bg-white/95 px-3.5 py-2 text-[11px] font-semibold text-[#2c6e2a] shadow-md backdrop-blur transition hover:border-[#3f8c33]"
-        >
-          <Activity className="h-3.5 w-3.5" />
-          <span>Tracking Log ({trackingEvents.length})</span>
-        </button>
-      </div>
-
-      <div className="fixed inset-x-0 bottom-0 z-50 flex items-center gap-2 border-t border-[#15251a]/10 bg-white p-2.5 shadow-xl md:hidden">
+      <div className="fixed inset-x-0 bottom-0 z-50 flex w-full max-w-full items-center gap-2 overflow-hidden border-t border-[#15251a]/10 bg-white px-2.5 pt-2.5 shadow-xl md:hidden" style={{ paddingBottom: 'calc(0.625rem + env(safe-area-inset-bottom))' }}>
         <a
           href={`tel:${config.businessInfo.hotline.replace(/\s+/g, '')}`}
           onClick={() => triggerContactEvent('Gọi ngay Mobile')}
-          className="flex flex-1 items-center justify-center gap-1 rounded-full border border-[#3f8c33] py-2.5 text-xs font-bold text-[#2c6e2a]"
+          className="flex min-h-[48px] min-w-0 flex-1 items-center justify-center gap-1 rounded-full border border-[#3f8c33] text-xs font-bold text-[#2c6e2a]"
         >
-          <Phone className="h-3.5 w-3.5" />
-          <span>Gọi ngay</span>
+          <Phone className="h-4 w-4" />
+          <span>Gọi</span>
         </a>
         <a
           href={config.businessInfo.zaloUrl}
           target="_blank"
           rel="noreferrer"
           onClick={() => triggerContactEvent('Zalo Mobile')}
-          className="flex flex-1 items-center justify-center rounded-full bg-blue-600 py-2.5 text-xs font-bold text-white"
+          className="flex min-h-[48px] min-w-0 flex-1 items-center justify-center rounded-full bg-blue-600 text-xs font-bold text-white"
         >
           Zalo
         </a>
         <button
           type="button"
           onClick={() => scrollToSection('order-form', true)}
-          className="flex-[2] rounded-full bg-[#3f8c33] py-2.5 text-center text-xs font-bold text-white"
+          className="min-h-[48px] min-w-0 flex-[2] truncate rounded-full bg-[#3f8c33] px-2 text-center text-xs font-bold text-white"
         >
           Đặt ngay ({formatVND(selectedVariant.price)})
         </button>
@@ -1483,7 +1387,7 @@ export default function ExperienceLandingTemplate({ config }: { config: LandingP
               <button
                 type="button"
                 onClick={() => setLightboxData(null)}
-                className="rounded-full p-1 hover:bg-[#eef5e2]"
+                className="flex h-11 w-11 items-center justify-center rounded-full hover:bg-[#eef5e2]"
               >
                 <X className="h-5 w-5" />
               </button>
@@ -1524,7 +1428,7 @@ export default function ExperienceLandingTemplate({ config }: { config: LandingP
               <button
                 type="button"
                 onClick={() => setShowPrivacyModal(false)}
-                className="rounded-full p-1 hover:bg-[#eef5e2]"
+                className="flex h-11 w-11 items-center justify-center rounded-full hover:bg-[#eef5e2]"
               >
                 <X className="h-5 w-5" />
               </button>
@@ -1543,7 +1447,7 @@ export default function ExperienceLandingTemplate({ config }: { config: LandingP
             <button
               type="button"
               onClick={() => setShowPrivacyModal(false)}
-              className="mt-5 w-full rounded-full bg-[#3f8c33] py-3 text-sm font-semibold text-white hover:bg-[#2c6e2a]"
+              className="mt-5 min-h-[48px] w-full rounded-full bg-[#3f8c33] py-3 text-sm font-semibold text-white hover:bg-[#2c6e2a]"
             >
               Đã hiểu
             </button>

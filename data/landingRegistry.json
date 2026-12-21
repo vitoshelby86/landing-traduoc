@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-21T02:36:00.803Z",
+  "generatedAt": "2026-12-21T03:43:08.812Z",
   "pages": [
     {
       "slug": "van-hy-tra-mau-2",
@@ -14,7 +14,7 @@
         "Chưa có phiếu lô truy xuất"
       ],
       "createdAt": "2026-12-15T13:39:47+07:00",
-      "updatedAt": "2026-12-15T10:39:21+00:00"
+      "updatedAt": "2026-12-15T10:39:21Z"
     },
     {
       "slug": "van-hy-tra",
@@ -29,7 +29,7 @@
         "Chưa có phiếu lô truy xuất"
       ],
       "createdAt": "2026-12-13T21:20:58+07:00",
-      "updatedAt": "2026-12-15T10:39:21+00:00"
+      "updatedAt": "2026-12-15T10:39:21Z"
     }
   ]
 }
