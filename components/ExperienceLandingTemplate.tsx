@@ -37,6 +37,8 @@ import { RealPhotoSlot, SpinningIsoSeal } from './VisualArtwork';
 import SectionVisualCard from './SectionVisualCard';
 import { LandingPageConfig } from '@/types/landing';
 import ChapterImage from './ChapterImage';
+import BrandLogo from './BrandLogo';
+import { SKU_PHOTO_IDS } from '@/lib/saleKit';
 import { prepareLandingConfig } from '@/lib/prepareLandingConfig';
 import { RETURN_POLICY_TEXT, RETURN_POLICY_TITLE, VAT_TEXT, VAT_TITLE } from '@/lib/adsCompliance';
 
@@ -74,9 +76,11 @@ export default function ExperienceLandingTemplate({ config: rawConfig }: { confi
   // Mọi trang đi qua 1 bước chuẩn hoá: ảnh sale-kit, thông tin chung, tuân thủ ads.
   const config = useMemo(() => prepareLandingConfig(rawConfig), [rawConfig]);
   const [selectedVariant, setSelectedVariant] = useState(config.variants[0]);
-  const [activePhotoId, setActivePhotoId] = useState(
-    config.heroPhotos.find((p) => p.id === config.variants[0]?.photoId)?.id || config.heroPhotos[0]?.id || 'tin100g',
-  );
+  // Ảnh đại diện theo SKU: đúng ảnh của quy cách; thiếu thì chỉ lùi về ảnh SẢN PHẨM khác, không bao giờ sang ảnh tư liệu.
+  const skuPhotos = config.heroPhotos.filter((p) => SKU_PHOTO_IDS.has(p.id));
+  const photoFor = (v?: (typeof config.variants)[number]) =>
+    config.heroPhotos.find((p) => p.id === v?.photoId) ?? skuPhotos[0];
+  const [activePhotoId, setActivePhotoId] = useState<string | undefined>(photoFor(config.variants[0])?.id);
   const [quantity, setQuantity] = useState(1);
   const [activeStep, setActiveStep] = useState(1);
   const [openFaq, setOpenFaq] = useState<number | null>(0);
@@ -175,9 +179,7 @@ export default function ExperienceLandingTemplate({ config: rawConfig }: { confi
 
   const handleSelectVariant = (variant: (typeof config.variants)[number]) => {
     setSelectedVariant(variant);
-    if (variant.photoId) {
-      setActivePhotoId(variant.photoId);
-    }
+    setActivePhotoId(photoFor(variant)?.id);
   };
 
   const handleQrScan = () => {
@@ -186,7 +188,7 @@ export default function ExperienceLandingTemplate({ config: rawConfig }: { confi
   };
 
   const activePhoto: (typeof config.heroPhotos)[number] | undefined =
-    config.heroPhotos.find((p) => p.id === activePhotoId) || config.heroPhotos[0];
+    config.heroPhotos.find((p) => p.id === activePhotoId) ?? photoFor(selectedVariant);
   const currentHeroImg = activePhoto?.imageUrl;
   const totalPrice = selectedVariant.price * quantity;
   const activeStepData =
@@ -337,9 +339,7 @@ export default function ExperienceLandingTemplate({ config: rawConfig }: { confi
       <header className="sticky top-0 z-40 border-b border-[#15251a]/10 bg-white/95 backdrop-blur-md">
         <div className="mx-auto flex h-14 max-w-6xl items-center justify-between gap-2 px-3 sm:h-16 sm:px-4">
           <div className="flex min-w-0 items-center gap-2.5">
-            <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border-2 border-[#d6b86a] bg-[#f6f1e6] font-serif text-xs font-bold text-[#244a28]">
-              TD
-            </div>
+            <BrandLogo mark variant={config.logoVariant ?? 'color'} className="h-9 shrink-0" />
             <div className="min-w-0">
               <p className="truncate font-serif text-[15px] font-semibold leading-tight text-[#244a28] sm:text-base">
                 Trà Dược Việt Nam
@@ -1062,7 +1062,14 @@ export default function ExperienceLandingTemplate({ config: rawConfig }: { confi
                 </p>
 
                 <div className="flex items-center justify-between gap-3 rounded-2xl border border-[#2f5d34] bg-[#ece3cd]/65 p-4 ring-1 ring-[#2f5d34]">
-                  <div className="min-w-0">
+                  {photoFor(selectedVariant)?.imageUrl && (
+                    <img
+                      src={photoFor(selectedVariant)?.imageUrl}
+                      alt={selectedVariant.label}
+                      className="h-16 w-16 shrink-0 rounded-md object-cover"
+                    />
+                  )}
+                  <div className="min-w-0 flex-1">
                     <p className="text-sm font-bold text-[#15251a]">{selectedVariant.label}</p>
                     <p className="mt-0.5 text-xs text-[#4b5b4d]">{selectedVariant.sublabel}</p>
                     <button
@@ -1258,9 +1265,10 @@ export default function ExperienceLandingTemplate({ config: rawConfig }: { confi
       </section>
 
       {/* 9. FOOTER */}
-      <footer className="overflow-hidden bg-[#173e1b] pt-14 text-xs text-[#f6f1e6]/80">
+      <footer className="overflow-hidden bg-[#1b3322] pt-14 text-xs text-[#f6f1e6]/80">
         <div className="mx-auto grid max-w-6xl gap-8 px-4 md:grid-cols-2">
           <div className="space-y-2.5">
+            <BrandLogo variant="white" className="mb-3 h-16" />
             <p className="font-serif flex items-center gap-2 text-lg font-semibold text-white">
               <Building2 className="h-4 w-4 text-[#e3cf93]" />
               <span>{config.businessInfo.companyName}</span>

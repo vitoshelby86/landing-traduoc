@@ -1,6 +1,15 @@
-import { CompanyProfile } from '@/types/landingLegacy';
+import { BrandLogoAssets, CompanyProfile } from '@/types/landingLegacy';
+
+// Logo chính thức lấy từ traduoc.vn, lưu local (không hotlink). Tạo lại bằng scripts/make-brand-logos.mjs.
+export const SHARED_BRAND_LOGO: BrandLogoAssets = {
+  color: '/images/brand/logo-traduoc-color.png',
+  white: '/images/brand/logo-traduoc-white.png',
+  markColor: '/images/brand/logo-traduoc-mark-color.png',
+  markWhite: '/images/brand/logo-traduoc-mark-white.png',
+};
 
 export const SHARED_COMPANY_PROFILE: CompanyProfile = {
+  logo: SHARED_BRAND_LOGO,
   headline: 'Năng lực sản xuất & Vùng nguyên liệu thực tế',
   summary:
     'Công ty TNHH Trà Dược Việt Nam sở hữu xưởng sản xuất đạt chuẩn ISO 22000:2018 và hợp tác chiến lược với hơn 20 đơn vị vùng trồng VietGAP tại Thái Nguyên, định hướng ổn định giá — ổn định chất lượng.',

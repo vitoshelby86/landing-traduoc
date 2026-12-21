@@ -35,14 +35,20 @@ export function giftImage(slot: string, index = 0): string | undefined {
   return arr?.length ? arr[Math.min(index, arr.length - 1)] : undefined;
 }
 
-// id khung ảnh trong config → slot trong kho
+// id khung ảnh trong config → slot trong kho.
+// KHOÁ THEO SKU: mỗi mã/quy cách chỉ lấy đúng slot của nó (cùng họ hộp thiếc được phép thay nhau),
+// KHÔNG fallback chéo sang ảnh tư liệu (leaf/liquor/spent/cert/farm/factory) hay sang quy cách khác.
 export const PHOTO_SLOTS: Record<string, string[]> = {
+  pouch100g: ['pouch100g'],
+  pouch500g: ['pouch500g'],
   tin100g: ['tin100g', 'tinRed', 'tinBlue'],
-  pouch500g: ['pouch500g', 'clean'],
-  pouch100g: ['pouch100g', 'clean'],
-  brewCup: ['liquor'],
-  giftSet: ['giftBox', 'gift200', 'tinRed', 'tinBlue'],
+  gift200: ['gift200'],
+  giftSet: ['giftBox', 'tinRed', 'tinBlue'], // hộp biếu / hộp quà (hero Mẫu 2)
+  brewCup: ['liquor'], // ảnh tư liệu riêng, không dùng làm ảnh SKU
 };
+
+/** Các id ảnh là ẢNH SẢN PHẨM theo SKU (được phép làm ảnh đại diện cho quy cách). */
+export const SKU_PHOTO_IDS = new Set(['pouch100g', 'pouch500g', 'tin100g', 'gift200', 'giftSet']);
 
 export const COMPANY_SLOTS: Record<string, string> = {
   farm: 'farm',

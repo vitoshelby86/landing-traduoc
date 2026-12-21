@@ -55,6 +55,28 @@ Mục tiêu: giống lookbook trà cao cấp (Kettl, Song Tea, Ippodo, TWG), kh�
 - **Mẫu 2 — khung & hoạ tiết:** ảnh xưởng/nhân viên viền vàng 1px, không viền trắng trong, không đổ bóng nặng; họa tiết lưới chỉ ở đầu hero (mờ dần), cấm ở vùng đọc chữ dài; dấu ISO không xoay và không đè lên QR.
 - Mọi chỉnh thẩm mỹ phải giữ chuẩn mục 2 (≥44px, input ≥16px, không cuộn ngang) và chụp lại ở 375×812 trước khi báo xong.
 
+## 2c. Khoá ảnh theo SKU / quy cách (chốt 21/12/2026)
+
+- Ảnh Hero và ảnh đầu khối Quy cách/Form PHẢI đi theo `selectedVariant` (hàm `photoFor(variant)` trong 2 template): lấy hero photo trùng `variant.photoId`, nếu không có thì ảnh SKU đầu tiên có sẵn.
+- `lib/saleKit.ts` → `PHOTO_SLOTS` map chặt theo SKU: `pouch100g`→`pouch100g`; `pouch500g`→`pouch500g`; `tin100g`→`tin100g|tinRed|tinBlue`; `gift200`→`gift200`; `giftSet`→`giftBox|tinRed|tinBlue`; `brewCup`→`liquor`. `SKU_PHOTO_IDS` = tập id được coi là ảnh SKU.
+- CẤM fallback chéo sang ảnh tư liệu (`leaf`, `liquor` cho SKU, `spent`, `cert`, vùng trồng, xưởng, pha trà) cho Hero/Quy cách. Ảnh tư liệu chỉ dùng ở khối chapter/câu chuyện.
+- Thiếu ảnh SKU: ẩn khung (không vẽ khung rỗng), hoặc dùng URL traduoc.vn cố định của đúng SKU đó trong `heroPhotos` — không mượn ảnh SKU khác.
+- Mỗi variant trong data khai `photoId` riêng (VD `hop-200g` → `gift200`). Thêm SKU mới: thêm slot trong `PHOTO_SLOTS` + `SKU_PHOTO_IDS` + `photoId` ở data.
+- Kiểm tra: bấm lần lượt từng quy cách, ảnh hero đổi đúng file `/images/salekit/<slug>/<slot>.webp`.
+
+## 2d. Logo thương hiệu (chốt 21/12/2026)
+
+- File ở `public/images/brand/`: `logo-traduoc-color.png`, `logo-traduoc-white.png`, `logo-traduoc-mark-color.png`, `logo-traduoc-mark-white.png`. Nguồn traduoc.vn chỉ có PNG (không có SVG). Tạo lại bằng `node scripts/make-brand-logos.mjs <full.png> <mark.png>` (sharp). KHÔNG hotlink logo từ traduoc.vn.
+- Khai báo ở `data/companyAssets.ts` (`SHARED_BRAND_LOGO`, nằm trong `SHARED_COMPANY_PROFILE.logo`). Render bằng `components/BrandLogo.tsx` (`variant: 'color'|'white'`, `mark?`).
+- `LandingPageConfig.logoVariant?: 'color' | 'white'` chỉ đổi logo ở header. Mặc định Mẫu 1: header sáng → `color`, vùng tối (footer) → `white`. Mặc định Mẫu 2: header/hero xanh đậm → `white`, vùng sáng → `color`.
+- Không dùng vòng tròn chữ "TD" thay logo.
+
+## 2e. Desktop (1280×720 / 1440×900) — không "mobile phóng to"
+
+- Hero: 2 cột (nội dung + giá + quy cách + CTA | ảnh sản phẩm + dải thumbnail). Mẫu 2: tiêu đề giữa, dưới là ảnh | bảng quy cách 2 cột.
+- Form đặt đơn: thẻ rộng tối đa ~720px, căn giữa, có thumbnail quy cách đã chọn; không kéo giãn full-width.
+- Luôn kiểm tra `scrollWidth === clientWidth` ở 375, 1280 và 1440.
+
 ## 3. Chuẩn quảng cáo (`lib/adsCompliance.ts`)
 - Không nhãn y tế ("Bác sĩ", "BS", chữa/điều trị/hạ đường huyết…): `verifiedReviews()` tự loại.
 - Đánh giá cần `source`; điểm sao cần `ratingSource`; số liệu bán hàng cần `salesStats[].source`. Không có nguồn → ẩn, không bịa.

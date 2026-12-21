@@ -38,10 +38,16 @@ export const vanHyTraExperienceConfig: LandingPageConfig = {
       imageUrl: 'https://traduoc.vn/wp-content/uploads/2026/06/cam-quan-khi-pha-nuoc.jpg',
     },
     {
-      id: 'giftSet',
-      label: 'Combo dùng & biếu tặng',
-      caption: 'Dễ phối bộ biếu đối tác, người thân hoặc dùng song song tại nhà và phòng làm việc.',
+      id: 'gift200',
+      label: 'Hộp đóng ấm 200g',
+      caption: 'Hộp đóng ấm 200g, dễ phối bộ biếu đối tác, người thân hoặc dùng tại nhà và phòng làm việc.',
       imageUrl: 'https://traduoc.vn/wp-content/uploads/2025/06/01_56e2d845.jpg',
+    },
+    {
+      id: 'giftSet',
+      label: 'Hộp biếu Vạn Hỷ',
+      caption: 'Hộp biếu Vạn Hỷ cho dịp tiếp khách, biếu người thân.',
+      imageUrl: '', // chỉ dùng ảnh hộp biếu thật từ sale-kit; thiếu thì ẩn
     },
     {
       id: 'pouch100g',
@@ -127,7 +133,7 @@ export const vanHyTraExperienceConfig: LandingPageConfig = {
   variants: [
     { id: 'tui-100g', label: 'Túi 100g', sublabel: 'Gọn nhẹ, dùng thử hoặc dùng hằng ngày', price: 117000, photoId: 'pouch100g' },
     { id: 'hop-100g', label: 'Hộp 100g', sublabel: 'Hộp thiếc đặt bàn trà hoặc làm quà tặng nhỏ', price: 160000, photoId: 'tin100g' },
-    { id: 'hop-200g', label: 'Hộp đóng ấm 200g', sublabel: 'Phù hợp dùng đều cho gia đình, văn phòng hoặc biếu tặng', price: 234000, badge: 'Phổ biến', photoId: 'giftSet' },
+    { id: 'hop-200g', label: 'Hộp đóng ấm 200g', sublabel: 'Phù hợp dùng đều cho gia đình, văn phòng hoặc biếu tặng', price: 234000, badge: 'Phổ biến', photoId: 'gift200' },
     { id: 'tui-500g', label: 'Túi 500g', sublabel: 'Tiết kiệm cho nhu cầu dùng đều', price: 585000, badge: 'Tiết kiệm', photoId: 'pouch500g' },
   ],
   reviews: [

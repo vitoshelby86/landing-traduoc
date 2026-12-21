@@ -76,6 +76,8 @@ export interface LandingPageConfig {
   rating?: string;
   /** Nguồn của điểm đánh giá (VD: 'Shopee 4.9/5 — 1.200 đánh giá'). Không có → ẩn điểm sao. */
   ratingSource?: string;
+  /** Ghi đè logo ở header: 'color' (nền sáng) hoặc 'white' (nền tối). Mặc định theo từng template. */
+  logoVariant?: 'color' | 'white';
   /** Số liệu bán hàng hiển thị ở dải USP; chỉ hiện khi có `source`. */
   salesStats?: Array<{ value: string; desc: string; source: string }>;
   eyebrow: string;

@@ -23,6 +23,8 @@ import {
 import TrackingScripts from './TrackingScripts';
 import { LandingPageConfig } from '@/types/landing';
 import ChapterImage from './ChapterImage';
+import BrandLogo from './BrandLogo';
+import { SKU_PHOTO_IDS } from '@/lib/saleKit';
 import { prepareLandingConfig } from '@/lib/prepareLandingConfig';
 import { RETURN_POLICY_TEXT, VAT_TEXT } from '@/lib/adsCompliance';
 
@@ -72,6 +74,7 @@ interface OrderResult {
 export default function GiftLandingTemplate({ config: rawConfig }: { config: LandingPageConfig }) {
   const config = useMemo(() => prepareLandingConfig(rawConfig), [rawConfig]);
   const [showVat, setShowVat] = useState(false);
+  const [picked, setPicked] = useState(false); // khách đã chủ động chọn quy cách → hero đổi theo SKU
   const [selected, setSelected] = useState(config.variants[0]);
   const [quantity, setQuantity] = useState(1);
   const [activeStep, setActiveStep] = useState(1);
@@ -109,8 +112,14 @@ export default function GiftLandingTemplate({ config: rawConfig }: { config: Lan
   }, []);
 
   const photo = (id: string) => config.heroPhotos.find((p) => p.id === id)?.imageUrl;
-  // Ảnh hero phải là hộp quà / hộp thiếc; không có thì ẩn khung.
-  const heroImg = photo('giftSet') || photo('tin100g') || config.heroPhotos[0]?.imageUrl;
+  // Ảnh theo SKU: đúng ảnh của quy cách; thiếu thì chỉ lùi về ảnh SẢN PHẨM khác, không sang ảnh tư liệu.
+  const skuPhotos = config.heroPhotos.filter((p) => SKU_PHOTO_IDS.has(p.id));
+  const photoFor = (v?: (typeof config.variants)[number]) =>
+    config.heroPhotos.find((p) => p.id === v?.photoId) ?? skuPhotos[0];
+  // Mặc định hero là hộp quà/hộp thiếc; sau khi khách chọn quy cách thì theo quy cách đó.
+  const heroImg = picked
+    ? photoFor(selected)?.imageUrl
+    : photo('giftSet') || photo('tin100g') || skuPhotos[0]?.imageUrl;
   const total = selected.price * quantity;
   const step = config.traceabilitySteps.find((s) => s.step === activeStep) || config.traceabilitySteps[0];
   const tel = `tel:${config.businessInfo.hotline.replace(/\s+/g, '')}`;
@@ -228,12 +237,7 @@ export default function GiftLandingTemplate({ config: rawConfig }: { config: Lan
       <header className="sticky top-0 z-50 border-b" style={{ background: C.green, borderColor: C.gold }}>
         <div className="mx-auto flex h-14 max-w-6xl items-center justify-between gap-2 px-3 md:h-16 md:px-6">
           <div className="flex min-w-0 items-center gap-2.5">
-            <div
-              className="font-serif flex h-9 w-9 shrink-0 items-center justify-center rounded-full border-2 text-xs font-bold"
-              style={{ borderColor: C.gold, color: C.goldL }}
-            >
-              TD
-            </div>
+            <BrandLogo mark variant={config.logoVariant ?? 'white'} className="h-9 shrink-0" />
             <div>
               <span className="font-serif block truncate text-sm font-bold leading-none tracking-wide md:text-lg" style={{ color: C.goldL }}>
                 TRÀ DƯỢC VIỆT NAM
@@ -304,7 +308,10 @@ export default function GiftLandingTemplate({ config: rawConfig }: { config: Lan
                         type="button"
                         role="radio"
                         aria-checked={on}
-                        onClick={() => setSelected(v)}
+                        onClick={() => {
+                          setSelected(v);
+                          setPicked(true);
+                        }}
                         className="flex min-h-[44px] w-full items-center justify-between gap-3 rounded-md border px-3 py-2 text-left text-sm"
                         style={{ borderColor: on ? C.gold : C.goldL, background: on ? C.cream2 : '#fff', boxShadow: on ? `0 0 0 1px ${C.gold}` : 'none' }}
                       >
@@ -553,7 +560,10 @@ export default function GiftLandingTemplate({ config: rawConfig }: { config: Lan
               </h2>
 
               <div className="flex items-center justify-between gap-3 rounded-md border p-3 text-sm" style={{ borderColor: C.gold, background: C.cream2 }}>
-                <div className="min-w-0">
+                {photoFor(selected)?.imageUrl && (
+                  <img src={photoFor(selected)?.imageUrl} alt={selected.label} className="h-14 w-14 shrink-0 rounded-sm object-cover" />
+                )}
+                <div className="min-w-0 flex-1">
                   <b className="block" style={{ color: C.ink }}>{selected.label}</b>
                   <span className="font-bold" style={{ color: C.crimson }}>{formatVND(selected.price)}</span>
                 </div>
@@ -668,6 +678,7 @@ export default function GiftLandingTemplate({ config: rawConfig }: { config: Lan
 
       {/* FOOTER */}
       <footer className="px-4 py-8 text-center text-[11px] text-white/80" style={{ background: C.green, borderTop: `2px solid ${C.gold}` }}>
+        <BrandLogo variant="white" className="mx-auto mb-3 h-16" />
         <p className="font-bold" style={{ color: C.goldL }}>{config.businessInfo.companyName}</p>
         <p className="mt-2 flex flex-wrap items-center justify-center gap-x-4 gap-y-1">
           <span className="inline-flex items-center gap-1"><MapPin className="h-3 w-3" />{config.businessInfo.address}</span>

@@ -92,7 +92,17 @@ export interface CompanyCertification {
   description: string;
 }
 
+export interface BrandLogoAssets {
+  /** Logo đầy đủ (biểu tượng + chữ) */
+  color: string;
+  white: string;
+  /** Chỉ biểu tượng (dùng cho header gọn) */
+  markColor: string;
+  markWhite: string;
+}
+
 export interface CompanyProfile {
+  logo?: BrandLogoAssets;
   headline: string;
   summary: string;
   gallery: CompanyGalleryItem[];

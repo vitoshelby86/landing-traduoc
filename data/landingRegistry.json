@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-21T04:37:37.201Z",
+  "generatedAt": "2026-12-21T04:53:37.824Z",
   "pages": [
     {
       "slug": "van-hy-tra-mau-2",
@@ -8,7 +8,7 @@
       "filePath": "app/van-hy-tra-mau-2/page.tsx",
       "heroImage": "",
       "minPrice": 117000,
-      "variantCount": 5,
+      "variantCount": 6,
       "warnings": [
         "Chưa có ảnh hero",
         "Chưa có phiếu lô truy xuất"
@@ -23,7 +23,7 @@
       "filePath": "app/van-hy-tra/page.tsx",
       "heroImage": "",
       "minPrice": 117000,
-      "variantCount": 5,
+      "variantCount": 6,
       "warnings": [
         "Chưa có ảnh hero",
         "Chưa có phiếu lô truy xuất"
