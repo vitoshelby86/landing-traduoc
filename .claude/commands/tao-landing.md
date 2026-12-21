@@ -20,6 +20,14 @@ Domain live: `https://landing-traduoc.vercel.app/<slug>` (KHÔNG dùng landing.t
 5. **Cấm lộ công cụ nội bộ ra bản khách xem**: nút/label upload ảnh, "Đổi ảnh", payload/tracking log, toast debug, placeholder "Chờ gắn link…".
 6. Thiếu ảnh khớp slot → **ẩn khung** (`RealPhotoSlot`/`SectionVisualCard` trả `null`), không để ô trống.
 
+## Bước 0 — Đồng bộ `origin/main` trước mọi thao tác
+Làm TRƯỚC khi tạo, sửa hoặc xoá landing page (web có thể đã xoá/cập nhật trang bằng commit riêng; không đồng bộ sẽ đè lại trang đã xoá).
+1. `git status` ở local.
+2. **Working tree sạch** → `git pull origin main` (nhận `app/<slug>/` và `data/landingRegistry.json` mới), rồi `git status` kiểm tra lại.
+3. **Có sửa dở chưa commit** → DỪNG: báo người dùng, hoặc `git stash` rồi pull, sau đó `git stash pop` và xử lý xung đột. Không tự ý bỏ thay đổi.
+4. **Tuyệt đối không `git push --force`** (kể cả `--force-with-lease`). Push bị từ chối → pull/rebase rồi push lại.
+5. File không liên quan (`Media/`, `.claude/backup-*`, `.claude/manager-prev-version.patch`, `.claude/settings.local.json`) luôn để ngoài commit.
+
 ## 1. Ảnh từ sale-kit
 - Nguồn: `E:\Downloads\01_SALE-KIT_2026` (hoặc `SALEKIT_DIR`, hoặc `--src`).
 - Chạy: `npm run sync:salekit` (thêm `-- --dry` để xem trước). Script quét đệ quy .webp/.jpg/.jpeg/.png, bỏ thư mục "CŨ", file " copy", ảnh quá nhỏ, infographic chữ (Mô tả/@2x), ảnh trùng; nén webp (cạnh ≤1200) vào `public/images/salekit/<nhóm>/` và ghi `data/saleKitManifest.json`.
@@ -52,17 +60,20 @@ Domain live: `https://landing-traduoc.vercel.app/<slug>` (KHÔNG dùng landing.t
 4. `npm run sync:salekit` nếu có ảnh mới; `npm run dev` (tự sinh `data/landingRegistry.json`).
 5. Kiểm tra mobile 375×812 theo mục 2.
 
-## 5. Xoá trang landing
-- Qua trang quản lý `/` (nút "Xoá", chỉ hiện khi `getDeleteMode()` ≠ `off`) hoặc `DELETE /api/landing/<slug>` với header `x-confirm-slug: <slug>` (+ `x-admin-password` nếu đã đặt `ADMIN_PASSWORD`).
-- Ràng buộc: slug khớp `^[a-z0-9]+(-[a-z0-9]+)*$`, phải có `app/<slug>/page.tsx`; chặn `api`, `chinh-sach-bao-mat`, `cam-on`, `[slug]`, `public`, `_next` và trang gốc. Bắt buộc bước xác nhận: người dùng gõ lại đúng slug.
-- Local (`npm run dev`): xoá `app/<slug>/` rồi chạy lại `scripts/generate-registry.mjs`. Live: tạo commit xoá `app/<slug>/` + cập nhật `data/landingRegistry.json` qua GitHub API (cần `GITHUB_TOKEN` + `ADMIN_PASSWORD` trên Vercel; thiếu thì nút ẩn).
-- Chỉ xoá trang. KHÔNG xoá `data/<tên>Data.ts` (có thể dùng chung, vd Mẫu 1 & 2 cùng dùng `vanHyTraExperienceData.ts`), `public/images/salekit/**` hay `data/saleKitManifest.json` (dùng chung theo dòng trà). Dọn file data mồ côi thủ công sau khi grep chắc chắn không còn nơi import.
-- Công cụ quản trị chỉ ở trang `/`; không đưa nút/công cụ xoá vào `ExperienceLandingTemplate` / `GiftLandingTemplate`.
-- Sau khi xoá: `npm run build`, rồi commit/push nếu xoá local.
+## 5. Xoá trang landing & giữ tài nguyên dùng chung
+- Chạy Bước 0 trước.
+- Cách xoá: trang quản lý `/` (nút "Xoá") hoặc `DELETE /api/landing/<slug>` với header `x-confirm-slug: <slug>` (+ `x-admin-password` nếu đã đặt `ADMIN_PASSWORD`). Nút luôn hiện; bị khoá khi `getDeleteMode()` = `off`.
+- Ràng buộc: slug khớp `^[a-z0-9]+(-[a-z0-9]+)*$` và có `app/<slug>/page.tsx`; chặn `api`, `chinh-sach-bao-mat`, `cam-on`, `[slug]`, `public`, `_next` và trang gốc; bắt buộc xác nhận bằng cách gõ lại đúng slug.
+- **Xoá trên live** (GitHub API, cần `GITHUB_TOKEN` + `ADMIN_PASSWORD` trong Vercel): tạo 1 commit trên `main` chỉ gỡ `app/<slug>/` và entry trong `data/landingRegistry.json`. **Giữ nguyên** `data/*Data.ts` (có thể dùng chung, vd Mẫu 1 & 2 cùng dùng `vanHyTraExperienceData.ts`) và `public/images/salekit/**` + `data/saleKitManifest.json` (dùng chung theo dòng trà).
+- **Sau khi xoá trên web, BẮT BUỘC `git pull origin main` ở local** trước khi làm tiếp hoặc push mới (nếu không, push sau sẽ khôi phục trang đã xoá).
+- **Xoá local** (`npm run dev`): xoá `app/<slug>/` rồi chạy lại `scripts/generate-registry.mjs`; sau đó build, commit, push.
+- Dọn file data mồ côi thủ công, chỉ khi `grep` chắc chắn không còn nơi nào import.
+- Công cụ quản trị chỉ nằm ở trang `/`; không đưa nút/công cụ xoá hay upload vào `ExperienceLandingTemplate` / `GiftLandingTemplate`.
 
 ## 6. Build & Deploy
-1. **Bắt buộc `npm run build` pass** trước khi báo xong.
-2. Chỉ `git add` file liên quan (không `.env*`, `.claude/settings.local.json`, `Media/`). Chỉ push khi người dùng yêu cầu.
+1. **Bắt buộc cả hai pass** trước khi commit/push: `npx tsc --noEmit` và `npm run build`.
+2. Chỉ `git add` đúng file liên quan; không `.env*`, `Media/`, `.claude/backup-*`, `.claude/manager-prev-version.patch`, `.claude/settings.local.json`.
+3. Chỉ push khi người dùng yêu cầu: `git push origin main` (không `--force`).
 
 ## 7. Báo cáo cuối
-Liệt kê: file đã chạm; ảnh đã quét/map theo từng template; kết quả `npm run build`; link `https://landing-traduoc.vercel.app/<slug>`.
+Liệt kê: file đã chạm; ảnh đã quét/map theo từng template; kết quả `tsc --noEmit` và `npm run build`; hash commit + trạng thái push; link `https://landing-traduoc.vercel.app/<slug>`.
