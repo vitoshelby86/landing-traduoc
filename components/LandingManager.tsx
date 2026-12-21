@@ -131,6 +131,12 @@ export default function LandingManager({
         </section>
 
         <section className="overflow-hidden rounded-2xl border border-slate-200 bg-white">
+          {deleteMode === 'off' && (
+            <p className="border-b border-amber-200 bg-amber-50 px-5 py-2.5 text-xs text-amber-800">
+              Nút Xoá đang khoá trên bản live. Để bật: đặt <code>GITHUB_TOKEN</code> và <code>ADMIN_PASSWORD</code> trong Vercel
+              (Environment Variables) rồi deploy lại. Chạy <code>npm run dev</code> trên máy thì xoá được ngay.
+            </p>
+          )}
           <div className="overflow-x-auto">
             <table className="w-full text-left text-sm">
               <thead className="border-b border-slate-200 bg-slate-50 text-xs font-semibold text-slate-500 uppercase">
@@ -172,15 +178,15 @@ export default function LandingManager({
                       >
                         Mở trang ↗
                       </Link>
-                      {deleteMode !== 'off' && (
-                        <button
-                          type="button"
-                          onClick={() => setTarget(page)}
-                          className="ml-2 inline-flex rounded-lg border border-red-200 bg-white px-3 py-1.5 text-xs font-semibold text-red-600 hover:bg-red-50"
-                        >
-                          Xoá
-                        </button>
-                      )}
+                      <button
+                        type="button"
+                        disabled={deleteMode === 'off'}
+                        title={deleteMode === 'off' ? 'Chưa bật xoá trên bản live: cần GITHUB_TOKEN và ADMIN_PASSWORD trong Vercel' : 'Xoá trang này'}
+                        onClick={() => setTarget(page)}
+                        className="ml-2 inline-flex rounded-lg border border-red-200 bg-white px-3 py-1.5 text-xs font-semibold text-red-600 hover:bg-red-50 disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:bg-white"
+                      >
+                        Xoá
+                      </button>
                     </td>
                   </tr>
                 ))}
