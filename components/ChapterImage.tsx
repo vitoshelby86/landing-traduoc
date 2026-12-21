@@ -1,7 +1,7 @@
 import React from 'react';
 
 /**
- * Ảnh ngắt chương (lookbook): full-bleed, không chữ, không khung.
+ * Ảnh ngắt chương (lookbook): mobile full-bleed; desktop thu gọn trong khung max-w-5xl, tỉ lệ 21:9, cao tối đa 380px, viền mảnh.
  * Không có ảnh → không render gì (không để ô trống).
  */
 export default function ChapterImage({
@@ -17,8 +17,8 @@ export default function ChapterImage({
 }) {
   if (!src) return null;
   return (
-    <figure className="w-full">
-      <div className="relative aspect-[4/5] w-full overflow-hidden md:aspect-[16/9]">
+    <figure className="w-full md:mx-auto md:max-w-5xl md:px-8 md:py-6">
+      <div className="relative aspect-[4/5] w-full overflow-hidden md:aspect-[21/9] md:max-h-[380px] md:border md:border-[#b08d3c]/40">
         <img src={src} alt={alt} loading="lazy" className="h-full w-full object-cover" />
       </div>
       {caption && (

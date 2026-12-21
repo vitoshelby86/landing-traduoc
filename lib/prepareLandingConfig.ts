@@ -1,7 +1,7 @@
 import { LandingPageConfig, TimelineMilestone } from '@/types/landing';
 import { SHARED_BUSINESS_INFO, SHARED_TIMELINE } from '@/data/companyAssets';
 import { adsSafeText, verifiedReviews } from './adsCompliance';
-import { COMPANY_SLOTS, PHOTO_SLOTS, companyImage, giftImage, productImage } from './saleKit';
+import { COMPANY_SLOTS, PHOTO_SLOTS, companyImage, productImage } from './saleKit';
 
 export interface ChapterImages {
   farmA?: string;
@@ -74,8 +74,8 @@ export function prepareLandingConfig(raw: LandingPageConfig): PreparedLandingCon
     chapters: {
       farmA: companyImage('farm', 3),
       farmB: companyImage('farm', 4),
-      lifestyleA: giftImage('concept', 0),
-      lifestyleB: giftImage('concept', 1),
+      lifestyleA: productImage(slug, ['giftBox'], 2),
+      lifestyleB: productImage(slug, ['tinRed', 'tinBlue'], 0),
     } as ChapterImages,
     businessInfo: { ...raw.businessInfo, ...SHARED_BUSINESS_INFO },
   };
