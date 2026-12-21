@@ -52,9 +52,17 @@ Domain live: `https://landing-traduoc.vercel.app/<slug>` (KHÔNG dùng landing.t
 4. `npm run sync:salekit` nếu có ảnh mới; `npm run dev` (tự sinh `data/landingRegistry.json`).
 5. Kiểm tra mobile 375×812 theo mục 2.
 
-## 5. Build & Deploy
+## 5. Xoá trang landing
+- Qua trang quản lý `/` (nút "Xoá", chỉ hiện khi `getDeleteMode()` ≠ `off`) hoặc `DELETE /api/landing/<slug>` với header `x-confirm-slug: <slug>` (+ `x-admin-password` nếu đã đặt `ADMIN_PASSWORD`).
+- Ràng buộc: slug khớp `^[a-z0-9]+(-[a-z0-9]+)*$`, phải có `app/<slug>/page.tsx`; chặn `api`, `chinh-sach-bao-mat`, `cam-on`, `[slug]`, `public`, `_next` và trang gốc. Bắt buộc bước xác nhận: người dùng gõ lại đúng slug.
+- Local (`npm run dev`): xoá `app/<slug>/` rồi chạy lại `scripts/generate-registry.mjs`. Live: tạo commit xoá `app/<slug>/` + cập nhật `data/landingRegistry.json` qua GitHub API (cần `GITHUB_TOKEN` + `ADMIN_PASSWORD` trên Vercel; thiếu thì nút ẩn).
+- Chỉ xoá trang. KHÔNG xoá `data/<tên>Data.ts` (có thể dùng chung, vd Mẫu 1 & 2 cùng dùng `vanHyTraExperienceData.ts`), `public/images/salekit/**` hay `data/saleKitManifest.json` (dùng chung theo dòng trà). Dọn file data mồ côi thủ công sau khi grep chắc chắn không còn nơi import.
+- Công cụ quản trị chỉ ở trang `/`; không đưa nút/công cụ xoá vào `ExperienceLandingTemplate` / `GiftLandingTemplate`.
+- Sau khi xoá: `npm run build`, rồi commit/push nếu xoá local.
+
+## 6. Build & Deploy
 1. **Bắt buộc `npm run build` pass** trước khi báo xong.
 2. Chỉ `git add` file liên quan (không `.env*`, `.claude/settings.local.json`, `Media/`). Chỉ push khi người dùng yêu cầu.
 
-## 6. Báo cáo cuối
+## 7. Báo cáo cuối
 Liệt kê: file đã chạm; ảnh đã quét/map theo từng template; kết quả `npm run build`; link `https://landing-traduoc.vercel.app/<slug>`.

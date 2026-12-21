@@ -2,9 +2,55 @@
 
 import React, { useMemo, useState } from 'react';
 import Link from 'next/link';
+import { useRouter } from 'next/navigation';
+import type { DeleteMode } from '@/lib/deleteMode';
 import { LandingPageItem } from '@/lib/getLandingPages';
 
-export default function LandingManager({ pages }: { pages: LandingPageItem[] }) {
+export default function LandingManager({
+  pages: initialPages,
+  deleteMode = 'off',
+  needsPassword = false,
+}: {
+  pages: LandingPageItem[];
+  deleteMode?: DeleteMode;
+  needsPassword?: boolean;
+}) {
+  const router = useRouter();
+  const [pages, setPages] = useState(initialPages);
+  const [target, setTarget] = useState<LandingPageItem | null>(null);
+  const [confirmSlug, setConfirmSlug] = useState('');
+  const [adminPassword, setAdminPassword] = useState('');
+  const [deleting, setDeleting] = useState(false);
+  const [deleteError, setDeleteError] = useState('');
+
+  const closeDelete = () => {
+    setTarget(null);
+    setConfirmSlug('');
+    setAdminPassword('');
+    setDeleteError('');
+  };
+
+  const doDelete = async () => {
+    if (!target || confirmSlug !== target.slug) return;
+    setDeleting(true);
+    setDeleteError('');
+    try {
+      const res = await fetch(`/api/landing/${encodeURIComponent(target.slug)}`, {
+        method: 'DELETE',
+        headers: { 'x-confirm-slug': target.slug, 'x-admin-password': adminPassword },
+      });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok) throw new Error(data.error || `Lỗi ${res.status}`);
+      setPages((prev) => prev.filter((p) => p.slug !== target.slug));
+      closeDelete();
+      router.refresh();
+    } catch (e) {
+      setDeleteError(e instanceof Error ? e.message : 'Không xoá được.');
+    } finally {
+      setDeleting(false);
+    }
+  };
+
   const [search, setSearch] = useState('');
   const [utmCampaign, setUtmCampaign] = useState('van_hy_tra_2026');
   const [copiedKey, setCopiedKey] = useState<string | null>(null);
@@ -126,6 +172,15 @@ export default function LandingManager({ pages }: { pages: LandingPageItem[] }) 
                       >
                         Mở trang ↗
                       </Link>
+                      {deleteMode !== 'off' && (
+                        <button
+                          type="button"
+                          onClick={() => setTarget(page)}
+                          className="ml-2 inline-flex rounded-lg border border-red-200 bg-white px-3 py-1.5 text-xs font-semibold text-red-600 hover:bg-red-50"
+                        >
+                          Xoá
+                        </button>
+                      )}
                     </td>
                   </tr>
                 ))}
@@ -134,6 +189,52 @@ export default function LandingManager({ pages }: { pages: LandingPageItem[] }) 
           </div>
         </section>
       </main>
+
+      {target && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 p-4" role="dialog" aria-modal="true">
+          <div className="w-full max-w-md rounded-2xl bg-white p-6 shadow-xl">
+            <h3 className="text-lg font-bold text-slate-900">Xoá trang /{target.slug}?</h3>
+            <p className="mt-2 text-sm text-slate-600">
+              Sẽ xoá thư mục <code className="rounded bg-slate-100 px-1">app/{target.slug}</code> và gỡ khỏi danh sách trang.
+              {deleteMode === 'github' ? ' Thao tác tạo commit xoá trên GitHub và Vercel sẽ deploy lại.' : ' Thao tác xoá file trên máy, không hoàn tác được.'}
+            </p>
+            <label className="mt-4 block text-xs font-semibold text-slate-700">
+              Gõ lại <b>{target.slug}</b> để xác nhận
+              <input
+                value={confirmSlug}
+                onChange={(e) => setConfirmSlug(e.target.value)}
+                className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-sm"
+                autoFocus
+              />
+            </label>
+            {needsPassword && (
+              <label className="mt-3 block text-xs font-semibold text-slate-700">
+                Mật khẩu quản trị
+                <input
+                  type="password"
+                  value={adminPassword}
+                  onChange={(e) => setAdminPassword(e.target.value)}
+                  className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-sm"
+                />
+              </label>
+            )}
+            {deleteError && <p className="mt-3 text-sm font-semibold text-red-600">{deleteError}</p>}
+            <div className="mt-5 flex justify-end gap-2">
+              <button type="button" onClick={closeDelete} className="rounded-lg border border-slate-200 px-4 py-2 text-sm font-semibold text-slate-700">
+                Huỷ
+              </button>
+              <button
+                type="button"
+                disabled={deleting || confirmSlug !== target.slug}
+                onClick={doDelete}
+                className="rounded-lg bg-red-600 px-4 py-2 text-sm font-semibold text-white disabled:opacity-50"
+              >
+                {deleting ? 'Đang xoá...' : 'Xoá trang'}
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   );
 }

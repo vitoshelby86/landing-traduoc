@@ -153,7 +153,7 @@ export default function EditorialTemplate(props: LandingPageProps) {
                   <defs>
                     <path id="sealPath" d="M60 60 m-46 0 a46 46 0 1 1 92 0 a46 46 0 1 1 -92 0" />
                   </defs>
-                  <text className="fill-td-leaf text-[9px] font-bold tracking-[0.22em]">
+                  <text className="fill-td-leaf text-[11px] font-bold tracking-[0.22em]">
                     <textPath href="#sealPath">
                       TRÀ SẠCH CHO NGƯỜI SÀNH • TỪ ĐỒI CHÈ THÁI NGUYÊN •
                     </textPath>
@@ -289,7 +289,7 @@ export default function EditorialTemplate(props: LandingPageProps) {
                   </div>
 
                   <div className="border-b-2 border-td-text pb-3 pr-20">
-                    <small className="block text-[10px] font-bold tracking-[0.16em] text-td-leaf-d uppercase">
+                    <small className="block text-[11px] font-bold tracking-[0.16em] text-td-leaf-d uppercase">
                       Hồ sơ lô thành phẩm
                     </small>
                     <b className="font-serif text-xl font-semibold text-td-text">{productName}</b>
@@ -417,7 +417,7 @@ export default function EditorialTemplate(props: LandingPageProps) {
                         </span>
                       </div>
                     )}
-                    <span className="absolute left-3 top-3 rounded-full bg-td-deep/85 px-2.5 py-1 text-[10px] font-bold tracking-wider text-td-lime uppercase backdrop-blur-sm">
+                    <span className="absolute left-3 top-3 rounded-full bg-td-deep/85 px-2.5 py-1 text-[11px] font-bold tracking-wider text-td-lime uppercase backdrop-blur-sm">
                       {g.tag}
                     </span>
                   </div>
@@ -592,7 +592,7 @@ export default function EditorialTemplate(props: LandingPageProps) {
                       <div>
                         <span className="block text-sm font-bold text-td-text">{v.label}</span>
                         {v.badge && (
-                          <span className="mt-1 inline-block rounded-full bg-td-leaf px-2.5 py-0.5 text-[10px] font-bold text-white">
+                          <span className="mt-1 inline-block rounded-full bg-td-leaf px-2.5 py-0.5 text-[11px] font-bold text-white">
                             {v.badge}
                           </span>
                         )}

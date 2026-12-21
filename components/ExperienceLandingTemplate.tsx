@@ -632,7 +632,7 @@ export default function ExperienceLandingTemplate({ config: rawConfig }: { confi
                   </div>
 
                   <div className="flex flex-1 flex-col p-4">
-                    <span className="text-[10px] font-bold tracking-widest text-[#3f8c33]">
+                    <span className="text-[11px] font-bold tracking-widest text-[#3f8c33]">
                       {card.tag}
                     </span>
                     <h3 className="font-serif mt-1 text-lg font-semibold leading-snug text-[#15251a]">
@@ -697,7 +697,7 @@ export default function ExperienceLandingTemplate({ config: rawConfig }: { confi
                 <Sprout className="h-6 w-6" />
               </div>
               <div>
-                <span className="rounded-full bg-[#eef5e2] px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider text-[#2c6e2a]">
+                <span className="rounded-full bg-[#eef5e2] px-2.5 py-0.5 text-[11px] font-bold uppercase tracking-wider text-[#2c6e2a]">
                   Chứng nhận vùng trồng
                 </span>
                 <h3 className="font-serif mt-2 text-xl font-semibold text-[#15251a]">
@@ -714,7 +714,7 @@ export default function ExperienceLandingTemplate({ config: rawConfig }: { confi
                 <Award className="h-6 w-6" />
               </div>
               <div>
-                <span className="rounded-full bg-[#eef5e2] px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider text-[#2c6e2a]">
+                <span className="rounded-full bg-[#eef5e2] px-2.5 py-0.5 text-[11px] font-bold uppercase tracking-wider text-[#2c6e2a]">
                   Chứng nhận nhà xưởng
                 </span>
                 <h3 className="font-serif mt-2 text-xl font-semibold text-[#15251a]">
@@ -776,7 +776,7 @@ export default function ExperienceLandingTemplate({ config: rawConfig }: { confi
                     <div>
                       <div className="flex items-center gap-2">
                         <p className="text-sm font-bold text-[#15251a]">{s.title}</p>
-                        <span className="rounded bg-[#eef5e2] px-1.5 py-0.5 font-mono text-[10px] text-[#2c6e2a]">
+                        <span className="rounded bg-[#eef5e2] px-1.5 py-0.5 font-mono text-[11px] text-[#2c6e2a]">
                           {s.metaTag}
                         </span>
                       </div>
@@ -794,14 +794,14 @@ export default function ExperienceLandingTemplate({ config: rawConfig }: { confi
                 badgeText={`0${activeStepData.step} • ${activeStepData.metaTag}`}
               />
               <div className="relative -rotate-1 rounded-2xl border border-[#15251a]/15 bg-[#fffdf6] p-6 shadow-[0_28px_45px_-28px_rgba(21,37,26,0.38)] transition-transform duration-500 hover:rotate-0">
-                <div className="pointer-events-none absolute right-5 top-5 flex h-20 w-20 -rotate-12 flex-col items-center justify-center rounded-full border-[3px] border-double border-[#b3342b]/80 text-center text-[#b3342b]/85">
-                  <span className="text-[8px] font-bold uppercase tracking-wider">ĐẠT CHUẨN</span>
+                <div className="pointer-events-none absolute right-5 top-5 flex h-24 w-24 -rotate-12 flex-col items-center justify-center rounded-full border-[3px] border-double border-[#b3342b]/80 text-center text-[#b3342b]/85">
+                  <span className="text-[11px] font-bold uppercase tracking-tight">ĐẠT CHUẨN</span>
                   <span className="font-serif text-base font-bold leading-none">ISO</span>
-                  <span className="text-[7px] font-bold uppercase tracking-wider">22000:2018</span>
+                  <span className="text-[11px] font-bold tracking-tight">22000:2018</span>
                 </div>
 
-                <div className="border-b-2 border-[#15251a] pb-3.5 pr-20">
-                  <p className="text-[10px] font-bold uppercase tracking-[0.16em] text-[#2c6e2a]">
+                <div className="border-b-2 border-[#15251a] pb-3.5 pr-24">
+                  <p className="text-[11px] font-bold uppercase tracking-[0.16em] text-[#2c6e2a]">
                     Phiếu Lý Lịch Lô Trà
                   </p>
                   <p className="font-serif mt-0.5 text-xl font-semibold text-[#15251a]">
@@ -1007,7 +1007,7 @@ export default function ExperienceLandingTemplate({ config: rawConfig }: { confi
                             <Star key={idx} className="h-4 w-4 fill-current" />
                           ))}
                         </div>
-                        <span className="rounded-full bg-[#eef5e2] px-2.5 py-0.5 text-[10px] font-semibold text-[#2c6e2a]">
+                        <span className="rounded-full bg-[#eef5e2] px-2.5 py-0.5 text-[11px] font-semibold text-[#2c6e2a]">
                           {r.tag}
                         </span>
                       </div>

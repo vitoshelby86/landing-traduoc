@@ -9,7 +9,8 @@ export const dynamic = 'force-dynamic';
 export const runtime = 'nodejs';
 
 const SLUG_RE = /^[a-z0-9]+(-[a-z0-9]+)*$/;
-const PROTECTED = new Set(['api', 'chinh-sach-bao-mat', 'cam-on']);
+// Route hệ thống: không bao giờ được xoá.
+const PROTECTED = new Set(['api', 'chinh-sach-bao-mat', 'cam-on', '[slug]', 'public', '_next']);
 const REGISTRY_PATH = 'data/landingRegistry.json';
 
 function passwordOk(req: NextRequest): boolean {
@@ -96,6 +97,10 @@ export async function DELETE(req: NextRequest, { params }: { params: Promise<{ s
   const { slug } = await params;
   if (!SLUG_RE.test(slug) || PROTECTED.has(slug)) {
     return NextResponse.json({ error: 'Slug không hợp lệ.' }, { status: 400 });
+  }
+  // Bước xác nhận: client phải gửi lại đúng slug (người dùng đã gõ lại slug trong hộp thoại).
+  if (req.headers.get('x-confirm-slug') !== slug) {
+    return NextResponse.json({ error: 'Thiếu xác nhận xoá (gõ lại đúng slug).' }, { status: 400 });
   }
   const mode = getDeleteMode();
   if (mode === 'off') {

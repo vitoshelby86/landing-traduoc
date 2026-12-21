@@ -237,7 +237,7 @@ export default function GiftLandingTemplate({ config: rawConfig }: { config: Lan
               <span className="font-serif block truncate text-sm font-bold leading-none tracking-wide md:text-lg" style={{ color: C.goldL }}>
                 TRÀ DƯỢC VIỆT NAM
               </span>
-              <span className="hidden text-[10px] sm:block" style={{ color: C.gold }}>
+              <span className="hidden text-[11px] sm:block" style={{ color: C.gold }}>
                 Quà Tặng Tinh Hoa Việt — Đạt Chuẩn ISO 22000
               </span>
             </div>
@@ -253,7 +253,7 @@ export default function GiftLandingTemplate({ config: rawConfig }: { config: Lan
             <a href={tel} onClick={() => contact('Header Phone')} className="hidden min-h-[44px] items-center gap-2 sm:flex" style={{ color: C.goldL }}>
               <Phone className="h-4 w-4" />
               <span className="text-left leading-tight">
-                <span className="block text-[9px] opacity-80">Hotline</span>
+                <span className="block text-[11px] opacity-80">Hotline</span>
                 <b className="text-sm">{config.businessInfo.hotline}</b>
               </span>
             </a>
@@ -367,12 +367,12 @@ export default function GiftLandingTemplate({ config: rawConfig }: { config: Lan
                 </div>
                 <div className="flex items-center gap-3">
                   <div
-                    className="flex h-16 w-16 -rotate-12 flex-col items-center justify-center rounded-full border-2 border-double text-center"
+                    className="flex h-[76px] w-[76px] -rotate-12 flex-col items-center justify-center rounded-full border-2 border-double text-center"
                     style={{ borderColor: C.crimson, color: C.crimson }}
                   >
-                    <span className="text-[7px] font-bold uppercase">Đạt chuẩn</span>
-                    <b className="font-serif text-[11px] leading-tight">ISO 22000</b>
-                    <span className="text-[7px] font-semibold uppercase">2018</span>
+                    <span className="text-[11px] font-bold uppercase leading-tight">Đạt chuẩn</span>
+                    <b className="font-serif text-xs leading-tight">ISO 22000</b>
+                    <span className="text-[11px] font-semibold leading-tight">2018</span>
                   </div>
                   <a
                     href={config.verifyUrl}
@@ -479,7 +479,7 @@ export default function GiftLandingTemplate({ config: rawConfig }: { config: Lan
                 <div key={f.label} className="overflow-hidden rounded-lg border bg-white" style={{ borderColor: C.goldL }}>
                   {img && <img src={img} alt={f.title} loading="lazy" className="aspect-[16/10] w-full object-cover" />}
                   <div className="p-4">
-                    <span className="text-[10px] font-bold uppercase tracking-[0.16em]" style={{ color: C.gold }}>{f.label}</span>
+                    <span className="text-[11px] font-bold uppercase tracking-[0.16em]" style={{ color: C.gold }}>{f.label}</span>
                     <h3 className="font-serif mt-1 text-lg font-bold" style={{ color: C.green }}>{f.title}</h3>
                     <p className="mt-1.5 text-xs leading-relaxed" style={{ color: C.muted }}>{f.description}</p>
                   </div>

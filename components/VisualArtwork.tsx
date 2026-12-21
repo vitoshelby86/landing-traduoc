@@ -22,9 +22,9 @@ export function SpinningIsoSeal() {
           </textPath>
         </text>
       </svg>
-      <div className="flex h-14 w-14 flex-col items-center justify-center rounded-full border border-[#d6b86a] bg-[#eef5e2] text-center shadow-sm sm:h-16 sm:w-16">
+      <div className="flex h-[68px] w-[68px] flex-col items-center justify-center rounded-full border border-[#d6b86a] bg-[#eef5e2] text-center shadow-sm sm:h-[76px] sm:w-[76px]">
         <span className="font-serif text-sm font-bold leading-none text-[#2c6e2a]">ISO</span>
-        <span className="mt-0.5 text-[7.5px] font-bold tracking-wider text-[#3f8c33]">
+        <span className="mt-0.5 text-[11px] font-bold tracking-tight text-[#3f8c33]">
           22000:2018
         </span>
       </div>
