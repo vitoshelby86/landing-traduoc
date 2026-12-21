@@ -44,6 +44,17 @@ Làm TRƯỚC khi tạo, sửa hoặc xoá landing page (web có thể đã xoá
 - Khối đánh giá đặt TRƯỚC form đặt hàng; chỉ hiển thị khi có đánh giá có nguồn.
 - Mẫu 2: VAT thu gọn thành link "Cần xuất hóa đơn VAT?"; ảnh hero phải là hộp quà/hộp thiếc.
 
+## 2b. Chuẩn thẩm mỹ lookbook (chốt 21/12/2026) — áp ở template
+Mục tiêu: giống lookbook trà cao cấp (Kettl, Song Tea, Ippodo, TWG), không giống web bán lẻ. Chỉ sửa ở `ExperienceLandingTemplate.tsx` / `GiftLandingTemplate.tsx` (+ component dùng chung), không override ở `page.tsx`.
+- **Mẫu 1 — bảng màu:** nền ấm `#f6f1e6`; nhấn/CTA rêu trầm `#2f5d34` (hover/chữ nhấn `#244a28`); mảng tối `#243a2a`; nền tint `#ece3cd`; nhấn vàng chè `#b08d3c` cho divider, nhãn phụ, caption. Cấm quay lại xanh cỏ `#3f8c33`/lime `#7cbd3d`. Zalo không dùng xanh dương mặc định (dùng mực `#15251a`).
+- **Mẫu 2 — bảng màu:** xanh thẫm + vàng đồng + **một sắc đỏ đô duy nhất** (`#9e1f1b`) cho CTA/dấu; cấm đỏ coral `#e2564f`. Dòng phụ trên nền xanh thẫm dùng vàng nhạt `#e8d59b`.
+- **Ảnh hero Mẫu 1:** không bọc thẻ trắng bo lớn; mobile ảnh full-bleed (`-mx-4`), ít overlay: không chip nổi, nút phóng to chỉ ở desktop; nhãn/meta là chú thích mảnh (11px, hoa, tracking rộng, vàng chè) dưới ảnh.
+- **Nhịp:** `padding-block` section ≥72–80px mobile (96–112px desktop); quanh giá có vạch vàng mảnh và khoảng thở; thẻ truy xuất giãn (`gap-4`, `p-5`), metaTag là chữ mono vàng, không dùng chip nền.
+- **Tiêu đề:** tối đa 2 dòng, luôn `[text-wrap:balance]`; mã lô không được ngắt giữa chừng (`whitespace-nowrap`); tiêu đề dài chuyển một phần sang eyebrow.
+- **Ảnh ngắt chương:** `components/ChapterImage.tsx` (full-bleed, 4:5 mobile / 16:9 desktop, không chữ, chỉ caption mảnh); nguồn `config.chapters` từ `prepareLandingConfig` (ảnh sale-kit). Chèn giữa các cụm nội dung; không có ảnh thì không render.
+- **Mẫu 2 — khung & hoạ tiết:** ảnh xưởng/nhân viên viền vàng 1px, không viền trắng trong, không đổ bóng nặng; họa tiết lưới chỉ ở đầu hero (mờ dần), cấm ở vùng đọc chữ dài; dấu ISO không xoay và không đè lên QR.
+- Mọi chỉnh thẩm mỹ phải giữ chuẩn mục 2 (≥44px, input ≥16px, không cuộn ngang) và chụp lại ở 375×812 trước khi báo xong.
+
 ## 3. Chuẩn quảng cáo (`lib/adsCompliance.ts`)
 - Không nhãn y tế ("Bác sĩ", "BS", chữa/điều trị/hạ đường huyết…): `verifiedReviews()` tự loại.
 - Đánh giá cần `source`; điểm sao cần `ratingSource`; số liệu bán hàng cần `salesStats[].source`. Không có nguồn → ẩn, không bịa.

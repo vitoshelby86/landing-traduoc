@@ -22,8 +22,9 @@ import {
 } from 'lucide-react';
 import TrackingScripts from './TrackingScripts';
 import { LandingPageConfig } from '@/types/landing';
+import ChapterImage from './ChapterImage';
 import { prepareLandingConfig } from '@/lib/prepareLandingConfig';
-import { RETURN_POLICY_TEXT, RETURN_POLICY_TITLE, VAT_TEXT } from '@/lib/adsCompliance';
+import { RETURN_POLICY_TEXT, VAT_TEXT } from '@/lib/adsCompliance';
 
 declare global {
   interface Window {
@@ -212,7 +213,7 @@ export default function GiftLandingTemplate({ config: rawConfig }: { config: Lan
       <span className="text-[11px] font-bold uppercase tracking-[0.2em]" style={{ color: light ? C.goldL : C.gold }}>
         {eyebrow}
       </span>
-      <h2 className="font-serif mt-1 text-2xl font-bold uppercase leading-tight md:text-3xl" style={{ color: light ? C.goldL : C.green }}>
+      <h2 className="font-serif mt-1 text-2xl font-bold uppercase leading-tight [text-wrap:balance] md:text-3xl" style={{ color: light ? C.goldL : C.green }}>
         {title}
       </h2>
       <div className="mx-auto mt-3 h-px w-28" style={{ background: `linear-gradient(90deg, transparent, ${C.gold}, transparent)` }} />
@@ -271,7 +272,7 @@ export default function GiftLandingTemplate({ config: rawConfig }: { config: Lan
 
       {/* HERO */}
       <section id="qua-tang" className="relative overflow-hidden" style={{ background: `radial-gradient(ellipse at 50% 30%, ${C.green2} 0%, ${C.green} 70%)` }}>
-        <div className="pointer-events-none absolute inset-0 opacity-70" style={{ backgroundImage: LATTICE }} />
+        <div className="pointer-events-none absolute inset-0 opacity-60" style={{ backgroundImage: LATTICE, WebkitMaskImage: 'linear-gradient(to bottom, #000 0%, transparent 42%)', maskImage: 'linear-gradient(to bottom, #000 0%, transparent 42%)' }} />
         <div className="pointer-events-none absolute inset-y-0 right-0 hidden w-24 md:block" style={{ background: `linear-gradient(270deg, ${C.crimson}, transparent)`, opacity: 0.55 }} />
         <div className="relative mx-auto max-w-6xl px-4 py-6 md:px-6 md:py-14">
           <div className="mx-auto max-w-3xl text-center">
@@ -280,7 +281,7 @@ export default function GiftLandingTemplate({ config: rawConfig }: { config: Lan
             </p>
             <h1 className="font-serif text-[26px] font-bold uppercase leading-tight sm:mt-3 sm:text-4xl md:text-5xl" style={{ color: C.goldL }}>
               {config.productName.split('—')[0].trim()}
-              <span className="block text-lg sm:text-2xl" style={{ color: '#e2564f' }}>Quà biếu Tân Cương, mở hộp thơm cốm</span>
+              <span className="block text-lg sm:text-2xl" style={{ color: C.goldL }}>Quà biếu Tân Cương, mở hộp thơm cốm</span>
             </h1>
             <p className="mx-auto mt-3 line-clamp-3 max-w-2xl text-sm leading-relaxed text-white/85 sm:line-clamp-none md:text-base">{config.tagline}</p>
           </div>
@@ -350,24 +351,23 @@ export default function GiftLandingTemplate({ config: rawConfig }: { config: Lan
       </section>
 
       {/* CHỨNG THƯ TRUY XUẤT */}
-      <section id="truy-xuat" className="relative py-12 md:py-16" style={{ background: C.green }}>
-        <div className="pointer-events-none absolute inset-0 opacity-50" style={{ backgroundImage: LATTICE }} />
+      <section id="truy-xuat" className="relative py-[72px] md:py-24" style={{ background: C.green }}>
         <div className="relative mx-auto max-w-5xl px-4 md:px-6">
           <div className="rounded-sm border-[3px] p-1.5 shadow-2xl" style={{ background: C.cream, borderColor: C.gold }}>
             <div className="border p-5 md:p-8" style={{ borderColor: C.gold }}>
               <div className="flex flex-col items-center justify-between gap-4 md:flex-row">
                 <div className="text-center md:text-left">
-                  <h2 className="font-serif text-2xl font-bold uppercase leading-tight md:text-3xl" style={{ color: C.crimson }}>
-                    Chứng thư truy xuất 8 bước
-                    <span className="block" style={{ color: C.green }}>Lô quà tặng {config.lotCode}</span>
+                  <h2 className="font-serif text-2xl font-bold uppercase leading-tight [text-wrap:balance] md:text-3xl" style={{ color: C.crimson }}>
+                    Chứng thư truy xuất
+                    <span className="block whitespace-nowrap text-xl md:text-2xl" style={{ color: C.green }}>Lô {config.lotCode}</span>
                   </h2>
                   <p className="mt-1 text-xs" style={{ color: C.muted }}>
                     {config.originShort} • Thu hái {config.harvestSummary}
                   </p>
                 </div>
-                <div className="flex items-center gap-3">
+                <div className="flex items-center gap-4">
                   <div
-                    className="flex h-[76px] w-[76px] -rotate-12 flex-col items-center justify-center rounded-full border-2 border-double text-center"
+                    className="flex h-[76px] w-[76px] flex-col items-center justify-center rounded-full border-2 border-double text-center"
                     style={{ borderColor: C.crimson, color: C.crimson }}
                   >
                     <span className="text-[11px] font-bold uppercase leading-tight">Đạt chuẩn</span>
@@ -439,14 +439,16 @@ export default function GiftLandingTemplate({ config: rawConfig }: { config: Lan
         </div>
       </section>
 
+      <ChapterImage src={config.chapters.lifestyleA} alt="Bộ quà trà" caption="Quà biếu • Tân Cương" />
+
       {/* NĂNG LỰC DOANH NGHIỆP */}
-      <section id="nang-luc" className="py-12 md:py-16">
+      <section id="nang-luc" className="py-[72px] md:py-24">
         <div className="mx-auto max-w-6xl px-4 md:px-6">
-          {sectionTitle('Trà Dược Việt Nam', 'Năng lực doanh nghiệp — chuẩn mực quà tặng cao cấp')}
+          {sectionTitle('Trà Dược Việt Nam • Chuẩn mực quà tặng', 'Năng lực doanh nghiệp')}
           <div className="grid grid-cols-2 gap-4 lg:grid-cols-4">
             {config.companyGallery.filter((g) => g.imageUrl).map((g) => (
               <figure key={g.id} className="text-center">
-                <div className="overflow-hidden rounded-sm border-[3px] p-1 shadow-md" style={{ borderColor: C.gold, background: '#fff' }}>
+                <div className="overflow-hidden rounded-sm border" style={{ borderColor: C.gold }}>
                   <img src={g.imageUrl} alt={g.title} loading="lazy" className="aspect-[4/3] w-full object-cover" />
                 </div>
                 <figcaption className="mt-2 text-xs font-bold" style={{ color: C.green }}>{g.title}</figcaption>
@@ -468,8 +470,10 @@ export default function GiftLandingTemplate({ config: rawConfig }: { config: Lan
         </div>
       </section>
 
+      <ChapterImage src={config.chapters.farmA} alt="Vùng nguyên liệu Thái Nguyên" caption="Vùng nguyên liệu • Thái Nguyên" />
+
       {/* HƯƠNG VỊ & CÁCH PHA */}
-      <section id="huong-vi" className="py-12 md:py-16" style={{ background: C.cream2 }}>
+      <section id="huong-vi" className="py-[72px] md:py-24" style={{ background: C.cream2 }}>
         <div className="mx-auto max-w-6xl px-4 md:px-6">
           {sectionTitle('Tinh hoa vị trà', 'Hương vị & nguồn gốc')}
           <div className="grid gap-4 md:grid-cols-3">
@@ -506,7 +510,7 @@ export default function GiftLandingTemplate({ config: rawConfig }: { config: Lan
 
       {/* ĐÁNH GIÁ — trước form; chỉ hiện đánh giá có nguồn */}
       {config.reviews.length > 0 && (
-        <section id="danh-gia" className="py-10 md:py-14" style={{ background: C.cream2 }}>
+        <section id="danh-gia" className="py-[72px] md:py-24" style={{ background: C.cream2 }}>
           <div className="mx-auto max-w-5xl px-4 md:px-6">
             {sectionTitle('Khách hàng nói gì', 'Đánh giá từ khách hàng')}
           <div className="grid gap-3 md:grid-cols-3">
@@ -540,8 +544,7 @@ export default function GiftLandingTemplate({ config: rawConfig }: { config: Lan
       )}
 
       {/* ĐẶT HÀNG */}
-      <section id="dat-hang" className="relative py-12 md:py-16" style={{ background: C.green }}>
-        <div className="pointer-events-none absolute inset-0 opacity-50" style={{ backgroundImage: LATTICE }} />
+      <section id="dat-hang" className="relative py-[72px] md:py-24" style={{ background: C.green }}>
         <div className="relative mx-auto max-w-3xl px-4 md:px-6">
           <form onSubmit={submit} className="rounded-sm border-[3px] p-1.5 shadow-2xl" style={{ background: C.cream, borderColor: C.gold }}>
             <div className="space-y-4 border p-5 md:p-8" style={{ borderColor: C.gold }}>
@@ -625,7 +628,7 @@ export default function GiftLandingTemplate({ config: rawConfig }: { config: Lan
                 {submitting ? 'Đang gửi đơn...' : `Đặt mua — ${formatVND(total)}`}
               </button>
               <p className="text-center text-xs" style={{ color: C.muted }}>
-                Kiểm tra hàng rồi thanh toán (COD). {RETURN_POLICY_TITLE}: {RETURN_POLICY_TEXT}
+                Kiểm tra hàng rồi thanh toán (COD). {RETURN_POLICY_TEXT}
               </p>
               <div className="flex items-center justify-center gap-6 text-sm">
                 <a href={tel} className="inline-flex min-h-[44px] items-center font-bold underline" onClick={() => contact('Form Phone')}>Hotline {config.businessInfo.hotline}</a>
@@ -638,7 +641,7 @@ export default function GiftLandingTemplate({ config: rawConfig }: { config: Lan
       </section>
 
       {/* FAQ */}
-      <section className="py-12 md:py-16">
+      <section className="py-[72px] md:py-24">
         <div className="mx-auto max-w-3xl px-4 md:px-6">
           {sectionTitle('Giải đáp nhanh', 'Câu hỏi thường gặp')}
           <div className="space-y-2.5">

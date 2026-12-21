@@ -36,6 +36,7 @@ import TrackingScripts from './TrackingScripts';
 import { RealPhotoSlot, SpinningIsoSeal } from './VisualArtwork';
 import SectionVisualCard from './SectionVisualCard';
 import { LandingPageConfig } from '@/types/landing';
+import ChapterImage from './ChapterImage';
 import { prepareLandingConfig } from '@/lib/prepareLandingConfig';
 import { RETURN_POLICY_TEXT, RETURN_POLICY_TITLE, VAT_TEXT, VAT_TITLE } from '@/lib/adsCompliance';
 
@@ -264,9 +265,9 @@ export default function ExperienceLandingTemplate({ config: rawConfig }: { confi
 
   if (orderResult) {
     return (
-      <div className="min-h-screen bg-[#fbfaf3] px-4 py-14 text-[#15251a]">
+      <div className="min-h-screen bg-[#f6f1e6] px-4 py-14 text-[#15251a]">
         <div className="mx-auto max-w-xl rounded-3xl border border-[#15251a]/10 bg-white p-7 shadow-[0_24px_50px_-30px_rgba(21,37,26,0.3)] sm:p-10">
-          <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-[#eef5e2] text-[#3f8c33]">
+          <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-[#ece3cd] text-[#2f5d34]">
             <CheckCircle2 className="h-9 w-9" />
           </div>
 
@@ -277,13 +278,13 @@ export default function ExperienceLandingTemplate({ config: rawConfig }: { confi
             Cảm ơn <strong className="text-[#15251a]">{orderResult.customerName}</strong> đã đặt{' '}
             <strong className="text-[#15251a]">{orderResult.productSummary}</strong>. Nhân viên{' '}
             {config.businessInfo.companyName} sẽ gọi tới số{' '}
-            <strong className="text-[#2c6e2a]">{orderResult.customerPhone}</strong> để xác nhận địa chỉ giao hàng.
+            <strong className="text-[#244a28]">{orderResult.customerPhone}</strong> để xác nhận địa chỉ giao hàng.
           </p>
 
-          <div className="mt-6 rounded-2xl border border-[#15251a]/10 bg-[#fbfaf3] p-5 text-sm">
+          <div className="mt-6 rounded-2xl border border-[#15251a]/10 bg-[#f6f1e6] p-5 text-sm">
             <div className="flex items-center justify-between border-b border-[#15251a]/10 pb-3">
               <span className="text-[#4b5b4d]">Tổng thanh toán (COD)</span>
-              <span className="font-serif text-2xl font-bold text-[#2c6e2a]">
+              <span className="font-serif text-2xl font-bold text-[#244a28]">
                 {formatVND(orderResult.totalPrice)}
               </span>
             </div>
@@ -291,7 +292,7 @@ export default function ExperienceLandingTemplate({ config: rawConfig }: { confi
               <span>Cần hỗ trợ gấp hoặc xuất VAT</span>
               <a
                 href={`tel:${config.businessInfo.hotline.replace(/\s+/g, '')}`}
-                className="font-bold text-[#2c6e2a] underline"
+                className="font-bold text-[#244a28] underline"
               >
                 Hotline {config.businessInfo.hotline}
               </a>
@@ -305,7 +306,7 @@ export default function ExperienceLandingTemplate({ config: rawConfig }: { confi
               setName('');
               setPhone('');
             }}
-            className="mt-6 inline-flex w-full items-center justify-center gap-2 rounded-full bg-[#3f8c33] py-3.5 text-sm font-semibold text-white shadow-md transition hover:bg-[#2c6e2a]"
+            className="mt-6 inline-flex w-full items-center justify-center gap-2 rounded-full bg-[#2f5d34] py-3.5 text-sm font-semibold text-white shadow-md transition hover:bg-[#244a28]"
           >
             <ArrowLeft className="h-4 w-4" />
             Quay lại trang sản phẩm
@@ -326,7 +327,7 @@ export default function ExperienceLandingTemplate({ config: rawConfig }: { confi
   ].slice(0, 4);
 
   return (
-    <div className="min-h-screen w-full max-w-full overflow-x-hidden bg-[#fbfaf3] pb-24 text-[#15251a] md:pb-0">
+    <div className="min-h-screen w-full max-w-full overflow-x-hidden bg-[#f6f1e6] pb-24 text-[#15251a] md:pb-0">
       <TrackingScripts
         fbPixelId={config.tracking.fbPixelId}
         tiktokPixelId={config.tracking.tiktokPixelId}
@@ -336,11 +337,11 @@ export default function ExperienceLandingTemplate({ config: rawConfig }: { confi
       <header className="sticky top-0 z-40 border-b border-[#15251a]/10 bg-white/95 backdrop-blur-md">
         <div className="mx-auto flex h-14 max-w-6xl items-center justify-between gap-2 px-3 sm:h-16 sm:px-4">
           <div className="flex min-w-0 items-center gap-2.5">
-            <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border-2 border-[#d6b86a] bg-[#fbfaf3] font-serif text-xs font-bold text-[#2c6e2a]">
+            <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border-2 border-[#d6b86a] bg-[#f6f1e6] font-serif text-xs font-bold text-[#244a28]">
               TD
             </div>
             <div className="min-w-0">
-              <p className="truncate font-serif text-[15px] font-semibold leading-tight text-[#2c6e2a] sm:text-base">
+              <p className="truncate font-serif text-[15px] font-semibold leading-tight text-[#244a28] sm:text-base">
                 Trà Dược Việt Nam
               </p>
               <p className="hidden text-[11px] tracking-wide text-[#4b5b4d] sm:block">Trà sạch cho người sành</p>
@@ -348,17 +349,17 @@ export default function ExperienceLandingTemplate({ config: rawConfig }: { confi
           </div>
 
           <nav className="hidden items-center gap-7 text-sm font-medium text-[#15251a] md:flex">
-            <button onClick={() => scrollToSection('doanh-nghiep')} className="hover:text-[#3f8c33]">
+            <button onClick={() => scrollToSection('doanh-nghiep')} className="hover:text-[#2f5d34]">
               Doanh nghiệp
             </button>
-            <button onClick={() => scrollToSection('nguon-goc')} className="hover:text-[#3f8c33]">
+            <button onClick={() => scrollToSection('nguon-goc')} className="hover:text-[#2f5d34]">
               Truy xuất 8 bước
             </button>
-            <button onClick={() => scrollToSection('huong-vi')} className="hover:text-[#3f8c33]">
+            <button onClick={() => scrollToSection('huong-vi')} className="hover:text-[#2f5d34]">
               Hương vị &amp; Pha trà
             </button>
             {config.reviews.length > 0 && (
-              <button onClick={() => scrollToSection('danh-gia')} className="hover:text-[#3f8c33]">
+              <button onClick={() => scrollToSection('danh-gia')} className="hover:text-[#2f5d34]">
                 Đánh giá
               </button>
             )}
@@ -367,7 +368,7 @@ export default function ExperienceLandingTemplate({ config: rawConfig }: { confi
           <a
             href={`tel:${config.businessInfo.hotline.replace(/\s+/g, '')}`}
             onClick={() => triggerContactEvent('Hotline Header')}
-            className="inline-flex min-h-[44px] shrink-0 items-center gap-1.5 rounded-full bg-[#3f8c33] px-3.5 text-xs font-semibold text-white shadow-sm transition hover:bg-[#2c6e2a]"
+            className="inline-flex min-h-[44px] shrink-0 items-center gap-1.5 rounded-full bg-[#2f5d34] px-3.5 text-xs font-semibold text-white shadow-sm transition hover:bg-[#244a28]"
           >
             <Phone className="h-4 w-4" />
             <span>
@@ -382,13 +383,13 @@ export default function ExperienceLandingTemplate({ config: rawConfig }: { confi
       <section
         className="border-b border-[#15251a]/10 py-4 md:py-16"
         style={{
-          background: 'radial-gradient(ellipse at 50% 35%, #ffffff 0%, #fbf8f1 55%, #eef5e2 100%)',
+          background: 'radial-gradient(ellipse at 50% 35%, #ffffff 0%, #fbf8f1 55%, #ece3cd 100%)',
         }}
       >
-        <div className="mx-auto grid max-w-6xl gap-4 px-4 md:grid-cols-12 md:items-center md:gap-10">
-          <div className="order-2 space-y-3.5 md:order-1 md:col-span-6 md:space-y-5">
-            <div className="hidden items-center gap-2.5 text-[11px] font-bold uppercase tracking-[0.14em] text-[#2c6e2a] sm:inline-flex">
-              <span className="h-[2px] w-7 rounded-full bg-[#7cbd3d]" />
+        <div className="mx-auto grid max-w-6xl gap-5 px-4 md:grid-cols-12 md:items-center md:gap-10">
+          <div className="order-2 space-y-5 md:order-1 md:col-span-6 md:space-y-6">
+            <div className="hidden items-center gap-2.5 text-[11px] font-bold uppercase tracking-[0.14em] text-[#244a28] sm:inline-flex">
+              <span className="h-[2px] w-7 rounded-full bg-[#b08d3c]" />
               <span>{config.eyebrow}</span>
             </div>
 
@@ -400,8 +401,8 @@ export default function ExperienceLandingTemplate({ config: rawConfig }: { confi
               {config.tagline}
             </p>
 
-            <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
-              <span className="font-serif text-3xl font-bold text-[#2c6e2a] sm:text-4xl">
+            <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1 border-t border-[#b08d3c]/40 pt-5">
+              <span className="font-serif text-3xl font-bold text-[#244a28] sm:text-4xl">
                 {formatVND(selectedVariant.price)}
               </span>
               {selectedVariant.originalPrice && (
@@ -435,8 +436,8 @@ export default function ExperienceLandingTemplate({ config: rawConfig }: { confi
                     onClick={() => handleSelectVariant(v)}
                     className={`min-h-[44px] rounded-full px-4 text-[13px] font-semibold transition ${
                       active
-                        ? 'bg-[#3f8c33] text-white shadow-sm'
-                        : 'border border-[#15251a]/20 bg-white text-[#15251a] hover:border-[#3f8c33] hover:text-[#2c6e2a]'
+                        ? 'bg-[#2f5d34] text-white shadow-sm'
+                        : 'border border-[#15251a]/20 bg-white text-[#15251a] hover:border-[#2f5d34] hover:text-[#244a28]'
                     }`}
                   >
                     {v.label}
@@ -449,7 +450,7 @@ export default function ExperienceLandingTemplate({ config: rawConfig }: { confi
               <button
                 type="button"
                 onClick={() => scrollToSection('order-form', true)}
-                className="inline-flex min-h-[48px] w-full items-center justify-center gap-2 rounded-full bg-[#3f8c33] px-7 py-3 text-sm font-semibold text-white shadow-[0_14px_30px_-12px_rgba(63,140,51,0.75)] transition hover:bg-[#2c6e2a] sm:w-auto"
+                className="inline-flex min-h-[48px] w-full items-center justify-center gap-2 rounded-full bg-[#2f5d34] px-7 py-3 text-sm font-semibold text-white shadow-[0_14px_30px_-12px_rgba(47,93,52,0.7)] transition hover:bg-[#244a28] sm:w-auto"
               >
                 <span>Đặt mua ngay — COD toàn quốc</span>
                 <ArrowRight className="h-4 w-4" />
@@ -458,7 +459,7 @@ export default function ExperienceLandingTemplate({ config: rawConfig }: { confi
               <button
                 type="button"
                 onClick={() => scrollToSection('nguon-goc')}
-                className="inline-flex min-h-[48px] w-full items-center justify-center gap-2 rounded-full border border-[#3f8c33] bg-transparent px-6 py-3 text-sm font-semibold text-[#2c6e2a] transition hover:bg-[#3f8c33] hover:text-white sm:w-auto"
+                className="inline-flex min-h-[48px] w-full items-center justify-center gap-2 rounded-full border border-[#2f5d34] bg-transparent px-6 py-3 text-sm font-semibold text-[#244a28] transition hover:bg-[#2f5d34] hover:text-white sm:w-auto"
               >
                 <QrCode className="h-4 w-4" />
                 <span>Xem lý lịch lô {config.lotCode}</span>
@@ -468,7 +469,7 @@ export default function ExperienceLandingTemplate({ config: rawConfig }: { confi
             <ul className="space-y-2.5 rounded-2xl border border-[#15251a]/10 bg-white p-4 text-[13px] text-[#15251a] shadow-[0_18px_40px_-30px_rgba(21,37,26,0.35)] sm:p-5 sm:text-sm">
               {config.highlights.map((item, idx) => (
                 <li key={idx} className="flex items-start gap-2.5">
-                  <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[#eef5e2] text-[#3f8c33]">
+                  <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[#ece3cd] text-[#2f5d34]">
                     <Check className="h-3.5 w-3.5" />
                   </span>
                   <span>{item}</span>
@@ -480,22 +481,18 @@ export default function ExperienceLandingTemplate({ config: rawConfig }: { confi
           {/* Ảnh sản phẩm: lên trên cùng trên mobile */}
           {activePhoto && currentHeroImg && (
             <div className="order-1 md:order-2 md:col-span-6">
-              <div className="relative rounded-3xl border border-[#15251a]/10 bg-white p-2.5 shadow-[0_24px_50px_-32px_rgba(21,37,26,0.4)] sm:p-6">
+              <div className="relative -mx-4 md:mx-0">
                 <div className="absolute -right-4 -top-5 z-20 hidden md:block">
                   <SpinningIsoSeal />
                 </div>
 
-                <div className="relative overflow-hidden rounded-2xl bg-[#f7f2e5]">
+                <div className="relative overflow-hidden bg-[#f7f2e5] md:rounded-sm">
                   <RealPhotoSlot
                     src={currentHeroImg}
                     alt={activePhoto.label}
                     label={activePhoto.label}
                     aspectClass="aspect-[4/3]"
                   />
-                  <span className="absolute left-2.5 top-2.5 inline-flex items-center gap-1 rounded-full bg-white/90 px-2.5 py-1 text-[11px] font-semibold text-[#2c6e2a]">
-                    <Images className="h-3.5 w-3.5" />
-                    {activePhoto.label}
-                  </span>
                   <button
                     type="button"
                     aria-label="Phóng to ảnh"
@@ -507,13 +504,13 @@ export default function ExperienceLandingTemplate({ config: rawConfig }: { confi
                         visualType: activePhoto.visualType,
                       })
                     }
-                    className="absolute bottom-2 right-2 flex h-11 w-11 items-center justify-center rounded-full border border-[#15251a]/15 bg-white/95 text-[#15251a] transition hover:border-[#3f8c33] hover:text-[#2c6e2a]"
+                    className="absolute bottom-2 right-2 hidden h-11 w-11 items-center justify-center rounded-full border border-[#15251a]/15 bg-white/95 md:flex text-[#15251a] transition hover:border-[#2f5d34] hover:text-[#244a28]"
                   >
                     <Maximize2 className="h-4 w-4" />
                   </button>
                 </div>
 
-                <p className="mt-3 hidden text-center text-xs text-[#4b5b4d] sm:block">{activePhoto.caption}</p>
+                <p className="mt-3 px-4 text-[11px] uppercase tracking-[0.16em] text-[#b08d3c] md:px-0 md:text-center">{activePhoto.label}</p>
 
                 {/* Dải ảnh nhỏ chỉ hiện từ tablet trở lên (mobile đổi ảnh theo quy cách) */}
                 {config.heroPhotos.length > 1 && (
@@ -527,8 +524,8 @@ export default function ExperienceLandingTemplate({ config: rawConfig }: { confi
                           onClick={() => setActivePhotoId(ph.id)}
                           className={`group flex flex-col items-center rounded-xl border p-2 text-center transition ${
                             isSelected
-                              ? 'border-[#3f8c33] bg-[#eef5e2]/80 ring-1 ring-[#3f8c33]'
-                              : 'border-[#15251a]/10 bg-[#fbfaf3] hover:border-[#7cbd3d]'
+                              ? 'border-[#2f5d34] bg-[#ece3cd]/80 ring-1 ring-[#2f5d34]'
+                              : 'border-[#15251a]/10 bg-[#f6f1e6] hover:border-[#b08d3c]'
                           }`}
                         >
                           <div className="flex h-12 w-full items-center justify-center overflow-hidden rounded-lg bg-white/80">
@@ -548,27 +545,27 @@ export default function ExperienceLandingTemplate({ config: rawConfig }: { confi
         </div>
       </section>
 
-      {/* 3. DẢI USP (#1e4d22) */}
-      <section className="bg-[#1e4d22] py-8 text-[#f3f8ea] md:py-12">
+      {/* 3. DẢI USP (#243a2a) */}
+      <section className="bg-[#243a2a] py-8 text-[#f6f1e6] md:py-12">
         <div className="mx-auto grid max-w-6xl grid-cols-2 gap-3 px-4 md:gap-4 lg:grid-cols-4">
           {uspStats.map((u, i) => {
             const Icon = uspIcons[i % uspIcons.length];
             return (
               <div
                 key={i}
-                className="flex flex-col items-center rounded-3xl border border-[#f3f8ea]/15 bg-white/[0.06] p-4 text-center transition hover:-translate-y-1 hover:bg-white/[0.1] sm:p-6"
+                className="flex flex-col items-center rounded-3xl border border-[#f6f1e6]/15 bg-white/[0.06] p-4 text-center transition hover:-translate-y-1 hover:bg-white/[0.1] sm:p-6"
               >
-                <div className="flex h-12 w-12 items-center justify-center rounded-full bg-[#7cbd3d] text-[#10260f]">
+                <div className="flex h-12 w-12 items-center justify-center rounded-full bg-[#b08d3c] text-[#10260f]">
                   <Icon className="h-5 w-5" />
                 </div>
                 <p
                   className={`font-serif mt-3 text-lg font-semibold sm:text-2xl ${
-                    i % 2 === 0 ? 'text-[#cfe88a]' : 'text-white'
+                    i % 2 === 0 ? 'text-[#e3cf93]' : 'text-white'
                   }`}
                 >
                   {u.title}
                 </p>
-                <p className="mt-1.5 text-[12px] leading-relaxed text-[#f3f8ea]/80">{u.desc}</p>
+                <p className="mt-1.5 text-[12px] leading-relaxed text-[#f6f1e6]/80">{u.desc}</p>
               </div>
             );
           })}
@@ -576,23 +573,23 @@ export default function ExperienceLandingTemplate({ config: rawConfig }: { confi
       </section>
 
       {/* 4. DOANH NGHIỆP, GALLERY ẢNH & TIMELINE 1990–2025 */}
-      <section id="doanh-nghiep" className="scroll-mt-16 py-16 md:py-24">
+      <section id="doanh-nghiep" className="scroll-mt-16 py-20 md:py-28">
         <div className="mx-auto max-w-6xl px-4">
           <div className="grid gap-8 md:grid-cols-12 md:items-end">
             <div className="md:col-span-7">
-              <div className="inline-flex items-center gap-2.5 text-[11px] font-bold uppercase tracking-[0.14em] text-[#2c6e2a]">
-                <span className="h-[2px] w-7 rounded-full bg-[#7cbd3d]" />
+              <div className="inline-flex items-center gap-2.5 text-[11px] font-bold uppercase tracking-[0.14em] text-[#244a28]">
+                <span className="h-[2px] w-7 rounded-full bg-[#b08d3c]" />
                 <span>Về doanh nghiệp • {config.businessInfo.website}</span>
               </div>
-              <h2 className="font-serif mt-3 text-4xl font-semibold leading-tight text-[#15251a] sm:text-5xl">
-                Hơn 30 năm gìn giữ <em className="italic text-[#3f8c33]">trà sạch Thái Nguyên</em>
+              <h2 className="[text-wrap:balance] font-serif mt-3 text-4xl font-semibold leading-tight text-[#15251a] sm:text-5xl">
+                Hơn 30 năm gìn giữ <em className="italic text-[#2f5d34]">trà sạch Thái Nguyên</em>
               </h2>
             </div>
             <div className="space-y-2 text-sm leading-relaxed text-[#4b5b4d] md:col-span-5">
               <p>
                 <strong className="text-[#15251a]">{config.businessInfo.companyName}</strong> vận hành chuỗi giá trị khép kín từ hơn 20 vùng trồng VietGAP đến xưởng đạt chuẩn ISO 22000:2018.
               </p>
-              <p className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#2c6e2a]">
+              <p className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#244a28]">
                 <Sparkles className="h-3.5 w-3.5" />
                 Hỗ trợ xuất hóa đơn VAT cho cá nhân &amp; doanh nghiệp theo yêu cầu.
               </p>
@@ -625,14 +622,14 @@ export default function ExperienceLandingTemplate({ config: rawConfig }: { confi
                       }
                       title="Phóng to ảnh"
                       aria-label="Phóng to ảnh"
-                      className="absolute right-2 top-2 flex h-11 w-11 items-center justify-center rounded-full bg-white/95 text-[#15251a] shadow-sm transition hover:bg-[#eef5e2]"
+                      className="absolute right-2 top-2 flex h-11 w-11 items-center justify-center rounded-full bg-white/95 text-[#15251a] shadow-sm transition hover:bg-[#ece3cd]"
                     >
                       <Maximize2 className="h-4 w-4" />
                     </button>
                   </div>
 
                   <div className="flex flex-1 flex-col p-4">
-                    <span className="text-[11px] font-bold tracking-widest text-[#3f8c33]">
+                    <span className="text-[11px] font-bold tracking-widest text-[#2f5d34]">
                       {card.tag}
                     </span>
                     <h3 className="font-serif mt-1 text-lg font-semibold leading-snug text-[#15251a]">
@@ -646,44 +643,44 @@ export default function ExperienceLandingTemplate({ config: rawConfig }: { confi
           </div>
 
           {/* Hành trình 1990 – 2025 */}
-          <div className="mt-12 overflow-hidden rounded-3xl bg-[#1e4d22] p-6 text-[#f3f8ea] shadow-lg sm:p-10">
+          <div className="mt-12 overflow-hidden rounded-3xl bg-[#243a2a] p-6 text-[#f6f1e6] shadow-lg sm:p-10">
             <div className="flex flex-col justify-between gap-2 sm:flex-row sm:items-end">
               <div>
-                <div className="inline-flex items-center gap-2.5 text-[11px] font-bold uppercase tracking-[0.14em] text-[#cfe88a]">
-                  <span className="h-[2px] w-7 rounded-full bg-[#cfe88a]" />
+                <div className="inline-flex items-center gap-2.5 text-[11px] font-bold uppercase tracking-[0.14em] text-[#e3cf93]">
+                  <span className="h-[2px] w-7 rounded-full bg-[#e3cf93]" />
                   <span>Hành trình phát triển</span>
                 </div>
                 <h3 className="font-serif mt-2 text-3xl font-semibold text-white">
-                  Dấu mốc <em className="italic text-[#cfe88a]">1990 – 2025</em>
+                  Dấu mốc <em className="italic text-[#e3cf93]">1990 – 2025</em>
                 </h3>
               </div>
-              <p className="text-xs text-[#f3f8ea]/75">
+              <p className="text-xs text-[#f6f1e6]/75">
                 Lướt ngang để xem trọn 7 cột mốc phát triển
               </p>
             </div>
 
             <div className="mt-8 overflow-x-auto pb-2">
-              <div className="grid min-w-[860px] grid-cols-7 gap-4 border-t border-[#f3f8ea]/20 pt-6">
+              <div className="grid min-w-[860px] grid-cols-7 gap-4 border-t border-[#f6f1e6]/20 pt-6">
                 {config.timeline.map((m, idx) => (
                   <div key={idx} className="relative">
                     <span
                       className={`absolute -top-[33px] left-0 h-3.5 w-3.5 rounded-full border-2 ${
                         m.highlight
-                          ? 'border-white bg-[#cfe88a] shadow-[0_0_0_5px_rgba(207,232,138,0.25)]'
-                          : 'border-[#7cbd3d] bg-[#1e4d22]'
+                          ? 'border-white bg-[#e3cf93] shadow-[0_0_0_5px_rgba(207,232,138,0.25)]'
+                          : 'border-[#b08d3c] bg-[#243a2a]'
                       }`}
                     />
                     <p
                       className={`font-serif text-2xl font-bold ${
-                        m.highlight ? 'text-[#cfe88a]' : 'text-white'
+                        m.highlight ? 'text-[#e3cf93]' : 'text-white'
                       }`}
                     >
                       {m.year}
                     </p>
-                    <p className="mt-1.5 text-xs font-bold uppercase tracking-wide text-[#cfe88a]">
+                    <p className="mt-1.5 text-xs font-bold uppercase tracking-wide text-[#e3cf93]">
                       {m.title}
                     </p>
-                    <p className="mt-1 text-[11px] leading-relaxed text-[#f3f8ea]/80">{m.desc}</p>
+                    <p className="mt-1 text-[11px] leading-relaxed text-[#f6f1e6]/80">{m.desc}</p>
                   </div>
                 ))}
               </div>
@@ -693,11 +690,11 @@ export default function ExperienceLandingTemplate({ config: rawConfig }: { confi
           {/* 2 Chứng nhận VietGAP & ISO 22000:2018 */}
           <div className="mt-8 grid gap-5 md:grid-cols-2">
             <div className="flex items-start gap-4 rounded-3xl border border-[#15251a]/10 bg-white p-6 shadow-sm">
-              <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-[#eef5e2] text-[#2c6e2a]">
+              <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-[#ece3cd] text-[#244a28]">
                 <Sprout className="h-6 w-6" />
               </div>
               <div>
-                <span className="rounded-full bg-[#eef5e2] px-2.5 py-0.5 text-[11px] font-bold uppercase tracking-wider text-[#2c6e2a]">
+                <span className="rounded-full bg-[#ece3cd] px-2.5 py-0.5 text-[11px] font-bold uppercase tracking-wider text-[#244a28]">
                   Chứng nhận vùng trồng
                 </span>
                 <h3 className="font-serif mt-2 text-xl font-semibold text-[#15251a]">
@@ -710,11 +707,11 @@ export default function ExperienceLandingTemplate({ config: rawConfig }: { confi
             </div>
 
             <div className="flex items-start gap-4 rounded-3xl border border-[#15251a]/10 bg-white p-6 shadow-sm">
-              <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-[#eef5e2] text-[#2c6e2a]">
+              <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-[#ece3cd] text-[#244a28]">
                 <Award className="h-6 w-6" />
               </div>
               <div>
-                <span className="rounded-full bg-[#eef5e2] px-2.5 py-0.5 text-[11px] font-bold uppercase tracking-wider text-[#2c6e2a]">
+                <span className="rounded-full bg-[#ece3cd] px-2.5 py-0.5 text-[11px] font-bold uppercase tracking-wider text-[#244a28]">
                   Chứng nhận nhà xưởng
                 </span>
                 <h3 className="font-serif mt-2 text-xl font-semibold text-[#15251a]">
@@ -729,21 +726,23 @@ export default function ExperienceLandingTemplate({ config: rawConfig }: { confi
         </div>
       </section>
 
+      <ChapterImage src={config.chapters.farmA} alt="Vùng nguyên liệu Thái Nguyên" caption="Vùng nguyên liệu • Thái Nguyên" />
+
       {/* 5. TRUY XUẤT NGUỒN GỐC 8 BƯỚC */}
       <section
         id="nguon-goc"
-        className="scroll-mt-16 py-16 md:py-24"
-        style={{ background: 'linear-gradient(180deg, #f2f6e6 0%, #edf3df 100%)' }}
+        className="scroll-mt-16 py-20 md:py-28"
+        style={{ background: 'linear-gradient(180deg, #f1ead9 0%, #ece3cd 100%)' }}
       >
         <div className="mx-auto max-w-6xl px-4">
           <div className="mb-12 grid gap-4 md:grid-cols-12 md:items-end">
             <div className="md:col-span-7">
-              <div className="inline-flex items-center gap-2.5 text-[11px] font-bold uppercase tracking-[0.14em] text-[#2c6e2a]">
-                <span className="h-[2px] w-7 rounded-full bg-[#7cbd3d]" />
+              <div className="inline-flex items-center gap-2.5 text-[11px] font-bold uppercase tracking-[0.14em] text-[#244a28]">
+                <span className="h-[2px] w-7 rounded-full bg-[#b08d3c]" />
                 <span>Truy xuất nguồn gốc 8 bước</span>
               </div>
-              <h2 className="font-serif mt-3 text-4xl font-semibold leading-tight text-[#15251a] sm:text-5xl">
-                Mỗi gói trà có một <em className="italic text-[#3f8c33]">lý lịch.</em>
+              <h2 className="[text-wrap:balance] font-serif mt-3 text-4xl font-semibold leading-tight text-[#15251a] sm:text-5xl">
+                Mỗi gói trà có một <em className="italic text-[#2f5d34]">lý lịch.</em>
               </h2>
             </div>
             <p className="text-sm leading-relaxed text-[#4b5b4d] md:col-span-5">
@@ -752,7 +751,7 @@ export default function ExperienceLandingTemplate({ config: rawConfig }: { confi
           </div>
 
           <div className="grid gap-8 lg:grid-cols-12 lg:items-start">
-            <div className="grid gap-3 sm:grid-cols-2 lg:col-span-7">
+            <div className="grid gap-4 sm:grid-cols-2 lg:col-span-7">
               {config.traceabilitySteps.map((s) => {
                 const isActive = s.step === activeStep;
                 return (
@@ -760,15 +759,15 @@ export default function ExperienceLandingTemplate({ config: rawConfig }: { confi
                     key={s.step}
                     type="button"
                     onClick={() => setActiveStep(s.step)}
-                    className={`flex items-start gap-3.5 rounded-2xl border p-4 text-left transition ${
+                    className={`flex items-start gap-4 rounded-xl border p-5 text-left transition ${
                       isActive
-                        ? 'border-[#3f8c33] bg-white shadow-[0_18px_36px_-24px_rgba(30,77,34,0.45)]'
-                        : 'border-[#15251a]/10 bg-white/65 hover:border-[#7cbd3d] hover:bg-white'
+                        ? 'border-[#2f5d34] bg-white shadow-[0_18px_36px_-24px_rgba(36,58,42,0.35)]'
+                        : 'border-[#15251a]/10 bg-white/65 hover:border-[#b08d3c] hover:bg-white'
                     }`}
                   >
                     <span
                       className={`font-serif flex h-10 w-10 shrink-0 items-center justify-center rounded-full text-sm font-bold transition ${
-                        isActive ? 'bg-[#3f8c33] text-white' : 'bg-[#eef5e2] text-[#2c6e2a]'
+                        isActive ? 'bg-[#2f5d34] text-white' : 'bg-[#ece3cd] text-[#244a28]'
                       }`}
                     >
                       0{s.step}
@@ -776,7 +775,7 @@ export default function ExperienceLandingTemplate({ config: rawConfig }: { confi
                     <div>
                       <div className="flex items-center gap-2">
                         <p className="text-sm font-bold text-[#15251a]">{s.title}</p>
-                        <span className="rounded bg-[#eef5e2] px-1.5 py-0.5 font-mono text-[11px] text-[#2c6e2a]">
+                        <span className="font-mono text-[11px] tracking-wide text-[#b08d3c]">
                           {s.metaTag}
                         </span>
                       </div>
@@ -801,7 +800,7 @@ export default function ExperienceLandingTemplate({ config: rawConfig }: { confi
                 </div>
 
                 <div className="border-b-2 border-[#15251a] pb-3.5 pr-24">
-                  <p className="text-[11px] font-bold uppercase tracking-[0.16em] text-[#2c6e2a]">
+                  <p className="text-[11px] font-bold uppercase tracking-[0.16em] text-[#244a28]">
                     Phiếu Lý Lịch Lô Trà
                   </p>
                   <p className="font-serif mt-0.5 text-xl font-semibold text-[#15251a]">
@@ -824,11 +823,11 @@ export default function ExperienceLandingTemplate({ config: rawConfig }: { confi
                   </div>
                   <div className="flex justify-between py-2.5">
                     <dt className="font-semibold uppercase tracking-wider text-[#4b5b4d]">Kiểm định lô</dt>
-                    <dd className="font-semibold text-[#2c6e2a]">ISO • Tự kiểm 6/6</dd>
+                    <dd className="font-semibold text-[#244a28]">ISO • Tự kiểm 6/6</dd>
                   </div>
                   <div className="flex justify-between py-2.5">
                     <dt className="font-semibold uppercase tracking-wider text-[#4b5b4d]">Bước đang xem</dt>
-                    <dd className="font-bold text-[#3f8c33]">
+                    <dd className="font-bold text-[#2f5d34]">
                       0{activeStepData.step}. {activeStepData.title}
                     </dd>
                   </div>
@@ -847,7 +846,7 @@ export default function ExperienceLandingTemplate({ config: rawConfig }: { confi
                       <rect x="12" y="76" width="12" height="12" fill="#15251a" />
                       <rect x="42" y="8" width="8" height="8" fill="#15251a" />
                       <rect x="54" y="16" width="8" height="16" fill="#15251a" />
-                      <rect x="42" y="38" width="16" height="16" fill="#3f8c33" />
+                      <rect x="42" y="38" width="16" height="16" fill="#2f5d34" />
                       <rect x="12" y="44" width="18" height="8" fill="#15251a" />
                       <rect x="68" y="44" width="24" height="8" fill="#15251a" />
                       <rect x="44" y="66" width="12" height="12" fill="#15251a" />
@@ -855,7 +854,7 @@ export default function ExperienceLandingTemplate({ config: rawConfig }: { confi
                       <rect x="82" y="74" width="12" height="18" fill="#15251a" />
                     </svg>
                     {scanning && (
-                      <div className="animate-scan absolute inset-x-0 h-[3px] bg-[#7cbd3d] shadow-[0_0_14px_4px_rgba(124,189,61,0.75)]" />
+                      <div className="animate-scan absolute inset-x-0 h-[3px] bg-[#b08d3c] shadow-[0_0_14px_4px_rgba(124,189,61,0.75)]" />
                     )}
                   </div>
 
@@ -863,7 +862,7 @@ export default function ExperienceLandingTemplate({ config: rawConfig }: { confi
                     <button
                       type="button"
                       onClick={handleQrScan}
-                      className="inline-flex min-h-[44px] items-center gap-1.5 rounded-full border border-[#3f8c33] px-4 text-xs font-semibold text-[#2c6e2a] transition hover:bg-[#3f8c33] hover:text-white"
+                      className="inline-flex min-h-[44px] items-center gap-1.5 rounded-full border border-[#2f5d34] px-4 text-xs font-semibold text-[#244a28] transition hover:bg-[#2f5d34] hover:text-white"
                     >
                       <QrCode className="h-3.5 w-3.5" />
                       <span>{scanning ? 'Đang quét mã...' : 'Quét thử mã QR'}</span>
@@ -873,7 +872,7 @@ export default function ExperienceLandingTemplate({ config: rawConfig }: { confi
                       href={config.verifyUrl}
                       target="_blank"
                       rel="noreferrer"
-                      className="inline-flex min-h-[44px] items-center gap-1 text-xs font-semibold text-[#2c6e2a] underline underline-offset-4 hover:text-[#3f8c33]"
+                      className="inline-flex min-h-[44px] items-center gap-1 text-xs font-semibold text-[#244a28] underline underline-offset-4 hover:text-[#2f5d34]"
                     >
                       <span>Xem lô thật</span>
                       <ExternalLink className="h-3.5 w-3.5" />
@@ -886,16 +885,18 @@ export default function ExperienceLandingTemplate({ config: rawConfig }: { confi
         </div>
       </section>
 
+      <ChapterImage src={config.chapters.lifestyleA} alt="Không gian thưởng trà" caption="Thưởng trà • Tân Cương" />
+
       {/* 6. HƯƠNG VỊ & CÁCH PHA TRÀ */}
-      <section id="huong-vi" className="scroll-mt-16 py-16 md:py-24">
+      <section id="huong-vi" className="scroll-mt-16 py-20 md:py-28">
         <div className="mx-auto max-w-6xl px-4">
           <div className="mx-auto max-w-2xl text-center">
-            <div className="inline-flex items-center gap-2.5 text-[11px] font-bold uppercase tracking-[0.14em] text-[#2c6e2a]">
-              <span className="h-[2px] w-7 rounded-full bg-[#7cbd3d]" />
+            <div className="inline-flex items-center gap-2.5 text-[11px] font-bold uppercase tracking-[0.14em] text-[#244a28]">
+              <span className="h-[2px] w-7 rounded-full bg-[#b08d3c]" />
               <span>Hương vị nguyên bản</span>
             </div>
-            <h2 className="font-serif mt-3 text-4xl font-semibold text-[#15251a]">
-              Trọn vị <em className="italic text-[#3f8c33]">Tân Cương</em> trong từng tuần trà
+            <h2 className="[text-wrap:balance] font-serif mt-3 text-4xl font-semibold text-[#15251a]">
+              Trọn vị <em className="italic text-[#2f5d34]">Tân Cương</em> trong từng tuần trà
             </h2>
             <div className="mt-4 flex items-center justify-center gap-3 text-xs text-[#d6b86a]">
               <span className="h-px w-16 bg-gradient-to-r from-transparent to-[#d6b86a]" />
@@ -919,7 +920,7 @@ export default function ExperienceLandingTemplate({ config: rawConfig }: { confi
                     </div>
                   )}
                   <div className="p-6">
-                    <span className="text-[11px] font-bold tracking-widest text-[#3f8c33]">
+                    <span className="text-[11px] font-bold tracking-widest text-[#2f5d34]">
                       {item.label}
                     </span>
                     <h3 className="font-serif mt-2 text-2xl font-semibold text-[#15251a]">
@@ -937,12 +938,12 @@ export default function ExperienceLandingTemplate({ config: rawConfig }: { confi
           <div className="mt-14 rounded-3xl border border-[#15251a]/10 bg-white p-6 shadow-[0_20px_45px_-32px_rgba(21,37,26,0.35)] sm:p-8">
             <div className="flex flex-col justify-between gap-2 sm:flex-row sm:items-end">
               <div>
-                <div className="inline-flex items-center gap-2.5 text-[11px] font-bold uppercase tracking-[0.14em] text-[#2c6e2a]">
-                  <span className="h-[2px] w-7 rounded-full bg-[#7cbd3d]" />
+                <div className="inline-flex items-center gap-2.5 text-[11px] font-bold uppercase tracking-[0.14em] text-[#244a28]">
+                  <span className="h-[2px] w-7 rounded-full bg-[#b08d3c]" />
                   <span>Nghệ thuật thưởng trà</span>
                 </div>
                 <h3 className="font-serif mt-2 text-3xl font-semibold text-[#15251a]">
-                  Cách pha chuẩn để giữ trọn <em className="italic text-[#3f8c33]">hương cốm</em>
+                  Cách pha chuẩn để giữ trọn <em className="italic text-[#2f5d34]">hương cốm</em>
                 </h3>
               </div>
               <p className="text-xs text-[#4b5b4d]">3 thông số giúp nước xanh trong, không nồng</p>
@@ -957,16 +958,16 @@ export default function ExperienceLandingTemplate({ config: rawConfig }: { confi
                       ? Clock
                       : Scale;
                 return (
-                  <div key={i} className="overflow-hidden rounded-2xl border border-[#15251a]/10 bg-[#eef5e2]/65 p-4">
+                  <div key={i} className="overflow-hidden rounded-2xl border border-[#15251a]/10 bg-[#ece3cd]/65 p-4">
                     <SectionVisualCard
                       imageUrl={b.imageUrl}
                       alt={`${b.label}: ${b.value}`}
                       badgeText={b.value}
                     />
-                    <div className="mt-3 flex h-9 w-9 items-center justify-center rounded-full bg-[#3f8c33] text-white">
+                    <div className="mt-3 flex h-9 w-9 items-center justify-center rounded-full bg-[#2f5d34] text-white">
                       <Icon className="h-4 w-4" />
                     </div>
-                    <p className="mt-3 text-xs font-bold uppercase tracking-wider text-[#2c6e2a]">
+                    <p className="mt-3 text-xs font-bold uppercase tracking-wider text-[#244a28]">
                       {b.label}
                     </p>
                     <p className="font-serif mt-1 text-2xl font-bold text-[#15251a]">{b.value}</p>
@@ -981,16 +982,16 @@ export default function ExperienceLandingTemplate({ config: rawConfig }: { confi
 
       {/* 6b. ĐÁNH GIÁ — đặt TRƯỚC form; chỉ hiện đánh giá có nguồn kiểm chứng */}
       {config.reviews.length > 0 && (
-        <section id="danh-gia" className="scroll-mt-16 py-10 md:py-20">
+        <section id="danh-gia" className="scroll-mt-16 py-16 md:py-24">
           <div className="mx-auto max-w-6xl px-4">
             <div>
               <div className="text-center">
-                <div className="inline-flex items-center gap-2.5 text-[11px] font-bold uppercase tracking-[0.14em] text-[#2c6e2a]">
-                  <span className="h-[2px] w-7 rounded-full bg-[#7cbd3d]" />
+                <div className="inline-flex items-center gap-2.5 text-[11px] font-bold uppercase tracking-[0.14em] text-[#244a28]">
+                  <span className="h-[2px] w-7 rounded-full bg-[#b08d3c]" />
                   <span>Khách hàng tin dùng</span>
                 </div>
-                <h2 className="font-serif mt-2 text-3xl font-semibold text-[#15251a] sm:text-4xl">
-                  Người sành trà <em className="italic text-[#3f8c33]">nói gì?</em>
+                <h2 className="[text-wrap:balance] font-serif mt-2 text-3xl font-semibold text-[#15251a] sm:text-4xl">
+                  Người sành trà <em className="italic text-[#2f5d34]">nói gì?</em>
                 </h2>
               </div>
 
@@ -1007,12 +1008,12 @@ export default function ExperienceLandingTemplate({ config: rawConfig }: { confi
                             <Star key={idx} className="h-4 w-4 fill-current" />
                           ))}
                         </div>
-                        <span className="rounded-full bg-[#eef5e2] px-2.5 py-0.5 text-[11px] font-semibold text-[#2c6e2a]">
+                        <span className="rounded-full bg-[#ece3cd] px-2.5 py-0.5 text-[11px] font-semibold text-[#244a28]">
                           {r.tag}
                         </span>
                       </div>
                       {r.photoUrl && (
-                        <div className="mt-3 overflow-hidden rounded-2xl bg-[#eef5e2]">
+                        <div className="mt-3 overflow-hidden rounded-2xl bg-[#ece3cd]">
                           <img
                             src={r.photoUrl}
                             alt={r.name}
@@ -1024,7 +1025,7 @@ export default function ExperienceLandingTemplate({ config: rawConfig }: { confi
                       {r.source && <p className="mt-2 text-[11px] text-[#4b5b4d]/80">Nguồn: {r.source}</p>}
                     </div>
                     <div className="mt-5 flex items-center gap-3 border-t border-[#15251a]/10 pt-3 text-xs">
-                      <div className="flex h-9 w-9 items-center justify-center rounded-full bg-[#eef5e2] font-serif text-sm font-bold text-[#2c6e2a]">
+                      <div className="flex h-9 w-9 items-center justify-center rounded-full bg-[#ece3cd] font-serif text-sm font-bold text-[#244a28]">
                         {r.name.charAt(0)}
                       </div>
                       <div>
@@ -1041,16 +1042,16 @@ export default function ExperienceLandingTemplate({ config: rawConfig }: { confi
       )}
 
       {/* 7. FORM ĐẶT HÀNG RÚT GỌN 2 TRƯỜNG */}
-      <section id="order-form" className="scroll-mt-20 bg-[#eef5e2] py-10 md:py-24">
+      <section id="order-form" className="scroll-mt-20 bg-[#ece3cd] py-16 md:py-24">
         <div className="mx-auto max-w-5xl px-4">
           <div className="rounded-3xl border border-[#15251a]/10 bg-white p-6 shadow-[0_28px_60px_-34px_rgba(21,37,26,0.4)] sm:p-10">
             <div className="text-center">
-              <div className="inline-flex items-center gap-2.5 text-[11px] font-bold uppercase tracking-[0.14em] text-[#2c6e2a]">
-                <span className="h-[2px] w-7 rounded-full bg-[#7cbd3d]" />
+              <div className="inline-flex items-center gap-2.5 text-[11px] font-bold uppercase tracking-[0.14em] text-[#244a28]">
+                <span className="h-[2px] w-7 rounded-full bg-[#b08d3c]" />
                 <span>Đặt hàng trực tiếp từ {config.businessInfo.companyName}</span>
               </div>
-              <h2 className="font-serif mt-2 text-3xl font-semibold text-[#15251a] sm:text-4xl">
-                Chọn Quy Cách &amp; <em className="italic text-[#3f8c33]">Đặt Hàng Nhanh</em>
+              <h2 className="[text-wrap:balance] font-serif mt-2 text-3xl font-semibold text-[#15251a] sm:text-4xl">
+                Chọn Quy Cách &amp; <em className="italic text-[#2f5d34]">Đặt Hàng Nhanh</em>
               </h2>
             </div>
 
@@ -1060,30 +1061,30 @@ export default function ExperienceLandingTemplate({ config: rawConfig }: { confi
                   1. Quy cách đã chọn
                 </p>
 
-                <div className="flex items-center justify-between gap-3 rounded-2xl border border-[#3f8c33] bg-[#eef5e2]/65 p-4 ring-1 ring-[#3f8c33]">
+                <div className="flex items-center justify-between gap-3 rounded-2xl border border-[#2f5d34] bg-[#ece3cd]/65 p-4 ring-1 ring-[#2f5d34]">
                   <div className="min-w-0">
                     <p className="text-sm font-bold text-[#15251a]">{selectedVariant.label}</p>
                     <p className="mt-0.5 text-xs text-[#4b5b4d]">{selectedVariant.sublabel}</p>
                     <button
                       type="button"
                       onClick={() => scrollToSection('chon-quy-cach')}
-                      className="mt-1 inline-flex min-h-[44px] items-center text-xs font-semibold text-[#2c6e2a] underline underline-offset-4"
+                      className="mt-1 inline-flex min-h-[44px] items-center text-xs font-semibold text-[#244a28] underline underline-offset-4"
                     >
                       Đổi quy cách
                     </button>
                   </div>
-                  <span className="font-serif shrink-0 text-lg font-bold text-[#2c6e2a]">
+                  <span className="font-serif shrink-0 text-lg font-bold text-[#244a28]">
                     {formatVND(selectedVariant.price)}
                   </span>
                 </div>
 
-                <div className="flex items-center justify-between rounded-2xl border border-[#15251a]/10 bg-[#fbfaf3] px-4 py-3">
+                <div className="flex items-center justify-between rounded-2xl border border-[#15251a]/10 bg-[#f6f1e6] px-4 py-3">
                   <span className="text-sm font-semibold text-[#15251a]">Số lượng</span>
                   <div className="flex items-center gap-3">
                     <button
                       type="button"
                       onClick={() => setQuantity((q) => Math.max(1, q - 1))}
-                      className="flex h-11 w-11 items-center justify-center rounded-full border border-[#15251a]/20 bg-white text-lg font-bold hover:border-[#3f8c33]"
+                      className="flex h-11 w-11 items-center justify-center rounded-full border border-[#15251a]/20 bg-white text-lg font-bold hover:border-[#2f5d34]"
                     >
                       −
                     </button>
@@ -1091,7 +1092,7 @@ export default function ExperienceLandingTemplate({ config: rawConfig }: { confi
                     <button
                       type="button"
                       onClick={() => setQuantity((q) => q + 1)}
-                      className="flex h-11 w-11 items-center justify-center rounded-full border border-[#15251a]/20 bg-white text-lg font-bold hover:border-[#3f8c33]"
+                      className="flex h-11 w-11 items-center justify-center rounded-full border border-[#15251a]/20 bg-white text-lg font-bold hover:border-[#2f5d34]"
                     >
                       +
                     </button>
@@ -1119,7 +1120,7 @@ export default function ExperienceLandingTemplate({ config: rawConfig }: { confi
                       placeholder="Ví dụ: Nguyễn Văn An"
                       value={name}
                       onChange={(e) => setName(e.target.value)}
-                      className="w-full rounded-xl border border-[#15251a]/20 bg-[#fbfaf3] min-h-[48px] px-4 py-3 text-base focus:border-[#3f8c33] focus:bg-white focus:outline-none"
+                      className="w-full rounded-xl border border-[#15251a]/20 bg-[#f6f1e6] min-h-[48px] px-4 py-3 text-base focus:border-[#2f5d34] focus:bg-white focus:outline-none"
                     />
                   </div>
 
@@ -1134,7 +1135,7 @@ export default function ExperienceLandingTemplate({ config: rawConfig }: { confi
                       placeholder="Ví dụ: 0912 345 678"
                       value={phone}
                       onChange={(e) => setPhone(e.target.value)}
-                      className="w-full rounded-xl border border-[#15251a]/20 bg-[#fbfaf3] min-h-[48px] px-4 py-3 text-base focus:border-[#3f8c33] focus:bg-white focus:outline-none"
+                      className="w-full rounded-xl border border-[#15251a]/20 bg-[#f6f1e6] min-h-[48px] px-4 py-3 text-base focus:border-[#2f5d34] focus:bg-white focus:outline-none"
                     />
                   </div>
 
@@ -1148,7 +1149,7 @@ export default function ExperienceLandingTemplate({ config: rawConfig }: { confi
                 <div className="space-y-3 border-t border-[#15251a]/10 pt-4">
                   <div className="flex items-center justify-between">
                     <span className="text-sm font-medium text-[#4b5b4d]">Tạm tính (COD)</span>
-                    <span className="font-serif text-3xl font-bold text-[#2c6e2a]">
+                    <span className="font-serif text-3xl font-bold text-[#244a28]">
                       {formatVND(totalPrice)}
                     </span>
                   </div>
@@ -1156,7 +1157,7 @@ export default function ExperienceLandingTemplate({ config: rawConfig }: { confi
                   <button
                     type="submit"
                     disabled={submitting}
-                    className="inline-flex min-h-[52px] w-full items-center justify-center gap-2 rounded-full bg-[#3f8c33] py-4 text-sm font-semibold text-white shadow-[0_14px_30px_-12px_rgba(63,140,51,0.75)] transition hover:bg-[#2c6e2a] disabled:opacity-60"
+                    className="inline-flex min-h-[52px] w-full items-center justify-center gap-2 rounded-full bg-[#2f5d34] py-4 text-sm font-semibold text-white shadow-[0_14px_30px_-12px_rgba(47,93,52,0.7)] transition hover:bg-[#244a28] disabled:opacity-60"
                   >
                     <span>
                       {submitting ? 'Đang gửi đơn hàng...' : `Hoàn Tất Đặt Hàng (${formatVND(totalPrice)})`}
@@ -1172,11 +1173,11 @@ export default function ExperienceLandingTemplate({ config: rawConfig }: { confi
       </section>
 
       {/* 8. ĐÁNH GIÁ, CHÍNH SÁCH & FAQ */}
-      <section id="chinh-sach" className="scroll-mt-16 py-10 md:py-24">
+      <section id="chinh-sach" className="scroll-mt-16 py-16 md:py-24">
         <div className="mx-auto max-w-6xl space-y-14 px-4">
           <div className="grid gap-4 rounded-3xl border border-[#15251a]/10 bg-white p-6 shadow-sm md:grid-cols-2 md:p-8 lg:grid-cols-4">
             <div className="flex items-start gap-3.5">
-              <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#eef5e2] text-[#2c6e2a]">
+              <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#ece3cd] text-[#244a28]">
                 <Truck className="h-5 w-5" />
               </div>
               <div>
@@ -1188,7 +1189,7 @@ export default function ExperienceLandingTemplate({ config: rawConfig }: { confi
             </div>
 
             <div className="flex items-start gap-3.5">
-              <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#eef5e2] text-[#2c6e2a]">
+              <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#ece3cd] text-[#244a28]">
                 <CreditCard className="h-5 w-5" />
               </div>
               <div>
@@ -1200,7 +1201,7 @@ export default function ExperienceLandingTemplate({ config: rawConfig }: { confi
             </div>
 
             <div className="flex items-start gap-3.5">
-              <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#eef5e2] text-[#2c6e2a]">
+              <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#ece3cd] text-[#244a28]">
                 <RefreshCw className="h-5 w-5" />
               </div>
               <div>
@@ -1212,7 +1213,7 @@ export default function ExperienceLandingTemplate({ config: rawConfig }: { confi
             </div>
 
             <div className="flex items-start gap-3.5">
-              <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#eef5e2] text-[#2c6e2a]">
+              <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#ece3cd] text-[#244a28]">
                 <FileCheck2 className="h-5 w-5" />
               </div>
               <div>
@@ -1238,7 +1239,7 @@ export default function ExperienceLandingTemplate({ config: rawConfig }: { confi
                     >
                       <span>{faq.question}</span>
                       {isOpen ? (
-                        <ChevronUp className="h-4 w-4 shrink-0 text-[#3f8c33]" />
+                        <ChevronUp className="h-4 w-4 shrink-0 text-[#2f5d34]" />
                       ) : (
                         <ChevronDown className="h-4 w-4 shrink-0 text-[#4b5b4d]" />
                       )}
@@ -1257,15 +1258,15 @@ export default function ExperienceLandingTemplate({ config: rawConfig }: { confi
       </section>
 
       {/* 9. FOOTER */}
-      <footer className="overflow-hidden bg-[#173e1b] pt-14 text-xs text-[#f3f8ea]/80">
+      <footer className="overflow-hidden bg-[#173e1b] pt-14 text-xs text-[#f6f1e6]/80">
         <div className="mx-auto grid max-w-6xl gap-8 px-4 md:grid-cols-2">
           <div className="space-y-2.5">
             <p className="font-serif flex items-center gap-2 text-lg font-semibold text-white">
-              <Building2 className="h-4 w-4 text-[#cfe88a]" />
+              <Building2 className="h-4 w-4 text-[#e3cf93]" />
               <span>{config.businessInfo.companyName}</span>
             </p>
             <p className="flex items-start gap-1.5">
-              <MapPin className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#cfe88a]" />
+              <MapPin className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#e3cf93]" />
               <span>{config.businessInfo.address}</span>
             </p>
             <p className="flex flex-wrap items-center gap-x-3 gap-y-1">
@@ -1280,7 +1281,7 @@ export default function ExperienceLandingTemplate({ config: rawConfig }: { confi
                 </a>
               </span>
               <span className="inline-flex items-center gap-1">
-                <Mail className="h-3.5 w-3.5 text-[#cfe88a]" />
+                <Mail className="h-3.5 w-3.5 text-[#e3cf93]" />
                 <a href={`mailto:${config.businessInfo.email}`} className="inline-flex min-h-[44px] items-center text-white underline">
                   {config.businessInfo.email}
                 </a>
@@ -1300,14 +1301,14 @@ export default function ExperienceLandingTemplate({ config: rawConfig }: { confi
           </div>
 
           <div className="flex flex-col justify-between space-y-3 md:items-end md:text-right">
-            <p className="inline-flex items-center gap-1.5 text-[#cfe88a]">
+            <p className="inline-flex items-center gap-1.5 text-[#e3cf93]">
               <Award className="h-4 w-4" />
               {config.businessInfo.isoText}
             </p>
             <button
               type="button"
               onClick={() => setShowPrivacyModal(true)}
-              className="inline-flex min-h-[44px] w-fit items-center font-semibold text-white underline underline-offset-4 hover:text-[#cfe88a]"
+              className="inline-flex min-h-[44px] w-fit items-center font-semibold text-white underline underline-offset-4 hover:text-[#e3cf93]"
             >
               Chính sách bảo mật thông tin
             </button>
@@ -1326,7 +1327,7 @@ export default function ExperienceLandingTemplate({ config: rawConfig }: { confi
           Trà Dược Việt Nam
         </p>
 
-        <div className="border-t border-[#f3f8ea]/15 py-4 text-center text-[11px] text-[#f3f8ea]/60">
+        <div className="border-t border-[#f6f1e6]/15 py-4 text-center text-[11px] text-[#f6f1e6]/60">
           © 2026 {config.businessInfo.companyName} • /{config.slug}
         </div>
       </footer>
@@ -1349,7 +1350,7 @@ export default function ExperienceLandingTemplate({ config: rawConfig }: { confi
         <a
           href={`tel:${config.businessInfo.hotline.replace(/\s+/g, '')}`}
           onClick={() => triggerContactEvent('Gọi ngay Mobile')}
-          className="flex min-h-[48px] min-w-0 flex-1 items-center justify-center gap-1 rounded-full border border-[#3f8c33] text-xs font-bold text-[#2c6e2a]"
+          className="flex min-h-[48px] min-w-0 flex-1 items-center justify-center gap-1 rounded-full border border-[#2f5d34] text-xs font-bold text-[#244a28]"
         >
           <Phone className="h-4 w-4" />
           <span>Gọi</span>
@@ -1359,14 +1360,14 @@ export default function ExperienceLandingTemplate({ config: rawConfig }: { confi
           target="_blank"
           rel="noreferrer"
           onClick={() => triggerContactEvent('Zalo Mobile')}
-          className="flex min-h-[48px] min-w-0 flex-1 items-center justify-center rounded-full bg-blue-600 text-xs font-bold text-white"
+          className="flex min-h-[48px] min-w-0 flex-1 items-center justify-center rounded-full bg-[#15251a] text-xs font-bold text-white"
         >
           Zalo
         </a>
         <button
           type="button"
           onClick={() => scrollToSection('order-form', true)}
-          className="min-h-[48px] min-w-0 flex-[2] truncate rounded-full bg-[#3f8c33] px-2 text-center text-xs font-bold text-white"
+          className="min-h-[48px] min-w-0 flex-[2] truncate rounded-full bg-[#2f5d34] px-2 text-center text-xs font-bold text-white"
         >
           Đặt ngay ({formatVND(selectedVariant.price)})
         </button>
@@ -1387,7 +1388,7 @@ export default function ExperienceLandingTemplate({ config: rawConfig }: { confi
               <button
                 type="button"
                 onClick={() => setLightboxData(null)}
-                className="flex h-11 w-11 items-center justify-center rounded-full hover:bg-[#eef5e2]"
+                className="flex h-11 w-11 items-center justify-center rounded-full hover:bg-[#ece3cd]"
               >
                 <X className="h-5 w-5" />
               </button>
@@ -1422,13 +1423,13 @@ export default function ExperienceLandingTemplate({ config: rawConfig }: { confi
           >
             <div className="flex items-center justify-between border-b border-[#15251a]/10 pb-3">
               <div className="flex items-center gap-2">
-                <ShieldCheck className="h-5 w-5 text-[#3f8c33]" />
+                <ShieldCheck className="h-5 w-5 text-[#2f5d34]" />
                 <h3 className="font-serif text-lg font-semibold">Chính Sách Bảo Mật Thông Tin</h3>
               </div>
               <button
                 type="button"
                 onClick={() => setShowPrivacyModal(false)}
-                className="flex h-11 w-11 items-center justify-center rounded-full hover:bg-[#eef5e2]"
+                className="flex h-11 w-11 items-center justify-center rounded-full hover:bg-[#ece3cd]"
               >
                 <X className="h-5 w-5" />
               </button>
@@ -1447,7 +1448,7 @@ export default function ExperienceLandingTemplate({ config: rawConfig }: { confi
             <button
               type="button"
               onClick={() => setShowPrivacyModal(false)}
-              className="mt-5 min-h-[48px] w-full rounded-full bg-[#3f8c33] py-3 text-sm font-semibold text-white hover:bg-[#2c6e2a]"
+              className="mt-5 min-h-[48px] w-full rounded-full bg-[#2f5d34] py-3 text-sm font-semibold text-white hover:bg-[#244a28]"
             >
               Đã hiểu
             </button>

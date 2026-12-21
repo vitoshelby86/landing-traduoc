@@ -1,9 +1,20 @@
 import { LandingPageConfig, TimelineMilestone } from '@/types/landing';
 import { SHARED_BUSINESS_INFO, SHARED_TIMELINE } from '@/data/companyAssets';
 import { adsSafeText, verifiedReviews } from './adsCompliance';
-import { COMPANY_SLOTS, PHOTO_SLOTS, companyImage, productImage } from './saleKit';
+import { COMPANY_SLOTS, PHOTO_SLOTS, companyImage, giftImage, productImage } from './saleKit';
 
-export type PreparedLandingConfig = Omit<LandingPageConfig, 'timeline'> & { timeline: TimelineMilestone[] };
+export interface ChapterImages {
+  farmA?: string;
+  farmB?: string;
+  lifestyleA?: string;
+  lifestyleB?: string;
+}
+
+export type PreparedLandingConfig = Omit<LandingPageConfig, 'timeline'> & {
+  timeline: TimelineMilestone[];
+  /** Ảnh ngắt chương (không chữ) lấy từ sale-kit; thiếu thì template tự ẩn. */
+  chapters: ChapterImages;
+};
 
 /**
  * Bước chuẩn hoá DUY NHẤT trước khi 2 template render (template-first):
@@ -60,6 +71,12 @@ export function prepareLandingConfig(raw: LandingPageConfig): PreparedLandingCon
     reviews,
     faqs: raw.faqs.map((f) => ({ question: safe(f.question), answer: safe(f.answer) })),
     timeline: raw.timeline?.length ? raw.timeline : SHARED_TIMELINE,
+    chapters: {
+      farmA: companyImage('farm', 3),
+      farmB: companyImage('farm', 4),
+      lifestyleA: giftImage('concept', 0),
+      lifestyleB: giftImage('concept', 1),
+    } as ChapterImages,
     businessInfo: { ...raw.businessInfo, ...SHARED_BUSINESS_INFO },
   };
 }
