@@ -1,22 +1,6 @@
 {
-  "generatedAt": "2026-12-21T04:26:42.968Z",
+  "generatedAt": "2026-12-21T04:34:13.925Z",
   "pages": [
-    {
-      "slug": "van-phuc-tra",
-      "title": "Vạn Phúc Trà — Trà Móc Câu Thái Nguyên",
-      "template": "editorial",
-      "filePath": "app/van-phuc-tra/page.tsx",
-      "heroImage": "",
-      "minPrice": 47000,
-      "variantCount": 4,
-      "warnings": [
-        "Chưa có đánh giá khách hàng",
-        "Chưa có ảnh hero",
-        "Chưa có phiếu lô truy xuất"
-      ],
-      "createdAt": "2026-12-21T11:20:07+07:00",
-      "updatedAt": "2026-12-21T11:20:07+07:00"
-    },
     {
       "slug": "van-hy-tra-mau-2",
       "title": "Vạn Hỷ Trà (Quà Biếu Thượng Hạng)",
