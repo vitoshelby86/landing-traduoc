@@ -87,9 +87,24 @@ for (const entry of fs.readdirSync(appDir, { withFileTypes: true })) {
 }
 
 pages.sort((a, b) => (a.updatedAt < b.updatedAt ? 1 : -1));
+
+// Trang dựng từ section (có mảng `sections`) nằm trong chính file registry, không có app/<slug>/page.tsx.
+// Giữ nguyên chúng để prebuild không ghi đè về []. Trang quét từ app/ luôn thắng khi trùng slug.
+const registryFile = path.join(root, 'data', 'landingRegistry.json');
+const kept = [];
+try {
+  const prev = JSON.parse(fs.readFileSync(registryFile, 'utf-8'));
+  const scanned = new Set(pages.map((p) => p.slug));
+  for (const e of prev.pages ?? []) {
+    if (Array.isArray(e?.sections) && e.slug && !scanned.has(e.slug)) kept.push(e);
+  }
+} catch {
+  /* chưa có registry: không có gì để giữ */
+}
+pages.push(...kept);
 fs.mkdirSync(path.join(root, 'data'), { recursive: true });
 fs.writeFileSync(
   path.join(root, 'data', 'landingRegistry.json'),
   JSON.stringify({ generatedAt: new Date().toISOString(), pages }, null, 2) + '\n',
 );
-console.log(`[registry] ${pages.length} landing page: ${pages.map((p) => p.slug).join(', ')}`);
+console.log(`[registry] ${pages.length} landing page (${kept.length} dựng từ section): ${pages.map((p) => p.slug).join(', ')}`);
