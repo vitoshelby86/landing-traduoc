@@ -157,6 +157,174 @@
           }
         ]
       }
+    },
+    {
+      "slug": "van-phuc-tra",
+      "title": "Vạn Phúc Trà · Style A",
+      "filePath": "data/landingRegistry.json",
+      "draftOnly": false,
+      "sections": [
+        "SL-01-A",
+        "SL-04-A",
+        "TR-01-A",
+        "GF-01-A",
+        "SL-13-A",
+        "TY-01-A"
+      ],
+      "product": {
+        "name": "Vạn Phúc Trà — Trà Móc Câu Thái Nguyên",
+        "productSlug": "van-phuc-tra",
+        "tagline": "Trà móc câu Thái Nguyên cánh xoăn nhỏ, nước xanh vàng, vị chát dịu và hậu ngọt — pha uống hằng ngày hay tiếp khách đều hợp. Mỗi gói có tem QR truy xuất 8 bước, chuẩn ISO 22000:2018.",
+        "highlights": [
+          "Trà móc câu Thái Nguyên, cánh xoăn nhỏ, nước xanh vàng, vị chát dịu hậu ngọt.",
+          "Rõ nguồn gốc: quét mã QR trên bao bì để xem lý lịch lô, vùng trồng và quy trình chế biến.",
+          "Sản xuất khép kín chuẩn ISO 22000:2018, liên kết hơn 20 vùng nguyên liệu VietGAP."
+        ],
+        "variants": [
+          {
+            "id": "tui-100g",
+            "label": "Túi 100g",
+            "sublabel": "Gọn nhẹ, dùng thử hoặc dùng hằng ngày",
+            "sku": "pouch100g",
+            "price": 47000
+          },
+          {
+            "id": "tui-500g",
+            "label": "Túi 500g",
+            "sublabel": "Tiết kiệm cho nhu cầu dùng đều",
+            "sku": "pouch500g",
+            "price": 235000,
+            "badge": "Tiết kiệm"
+          }
+        ],
+        "ingredients": [
+          "Trà móc câu Thái Nguyên, cánh xoăn nhỏ"
+        ],
+        "experience": [
+          "Nước xanh vàng",
+          "Vị chát dịu",
+          "Hậu ngọt"
+        ],
+        "brew": {
+          "amount": "5–8g trà / ấm 150ml",
+          "temperature": "85–90°C",
+          "time": "30–45 giây"
+        }
+      },
+      "trace": {
+        "steps": [
+          {
+            "step": 1,
+            "title": "Vùng trồng",
+            "detail": "Nguyên liệu từ các vùng trồng liên kết đạt chuẩn VietGAP tại Thái Nguyên."
+          },
+          {
+            "step": 2,
+            "title": "Chăm bón & Thu hái",
+            "detail": "Ghi nhận nhật ký chăm sóc, thu hái búp tươi theo từng đợt."
+          },
+          {
+            "step": 3,
+            "title": "Sản xuất",
+            "detail": "Phơi héo, diệt men, vò, sao khô, làm sạch và sơ chế theo từng lô sản xuất."
+          },
+          {
+            "step": 4,
+            "title": "Kiểm nghiệm",
+            "detail": "Hệ thống quản lý an toàn thực phẩm ISO 22000:2018 áp dụng cho khâu sản xuất."
+          },
+          {
+            "step": 5,
+            "title": "Đóng gói",
+            "detail": "Đóng gói theo lô, dán tem QR định danh để khách tra cứu lý lịch."
+          },
+          {
+            "step": 6,
+            "title": "Bán hàng",
+            "detail": "Ghi nhận đơn vị bán Trà Dược Việt Nam và nhân viên phụ trách đơn."
+          },
+          {
+            "step": 7,
+            "title": "Vận chuyển",
+            "detail": "Đóng hộp chống sốc, giao hàng toàn quốc."
+          },
+          {
+            "step": 8,
+            "title": "Phản hồi khách hàng",
+            "detail": "Khách xác thực bằng 4 số cuối SĐT hoặc mã đơn để đánh giá trực tiếp từng lô trà."
+          }
+        ],
+        "verifyUrl": "https://traduoc.vn/san-pham/van-phuc-tra-tui-100g/"
+      },
+      "gift": {
+        "headline": "Quà biếu trà Vạn Phúc cho đối tác và người thân",
+        "intro": "Hộp biếu gọn đẹp, phù hợp biếu tặng và tiếp khách.",
+        "items": [
+          {
+            "title": "Hộp biếu Vạn Phúc",
+            "sku": "giftBox"
+          }
+        ]
+      }
+    },
+    {
+      "slug": "gioi-thieu-cong-ty",
+      "title": "Giới thiệu công ty · Style B",
+      "filePath": "data/landingRegistry.json",
+      "draftOnly": false,
+      "sections": [
+        "BR-01-B",
+        "BR-04-B",
+        "BR-06-B",
+        "TR-01-B",
+        "LD-01-B",
+        "TY-01-B"
+      ],
+      "trace": {
+        "steps": [
+          {
+            "step": 1,
+            "title": "Vùng trồng",
+            "detail": "Nguyên liệu từ các vùng trồng liên kết đạt chuẩn VietGAP tại Thái Nguyên."
+          },
+          {
+            "step": 2,
+            "title": "Chăm bón & Thu hái",
+            "detail": "Ghi nhận nhật ký chăm sóc, thu hái búp tươi theo từng đợt."
+          },
+          {
+            "step": 3,
+            "title": "Sản xuất",
+            "detail": "Phơi héo, diệt men, vò, sao khô, làm sạch và sơ chế theo từng lô sản xuất."
+          },
+          {
+            "step": 4,
+            "title": "Kiểm nghiệm",
+            "detail": "Hệ thống quản lý an toàn thực phẩm ISO 22000:2018 áp dụng cho khâu sản xuất."
+          },
+          {
+            "step": 5,
+            "title": "Đóng gói",
+            "detail": "Đóng gói theo lô, dán tem QR định danh để khách tra cứu lý lịch."
+          },
+          {
+            "step": 6,
+            "title": "Bán hàng",
+            "detail": "Ghi nhận đơn vị bán Trà Dược Việt Nam và nhân viên phụ trách đơn."
+          },
+          {
+            "step": 7,
+            "title": "Vận chuyển",
+            "detail": "Đóng hộp chống sốc, giao hàng toàn quốc."
+          },
+          {
+            "step": 8,
+            "title": "Phản hồi khách hàng",
+            "detail": "Khách xác thực bằng 4 số cuối SĐT hoặc mã đơn để đánh giá trực tiếp từng lô trà."
+          }
+        ],
+        "verifyUrl": "https://traduoc.vn"
+      }
     }
   ]
 }
