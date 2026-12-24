@@ -35,20 +35,35 @@ export function giftImage(slot: string, index = 0): string | undefined {
   return arr?.length ? arr[Math.min(index, arr.length - 1)] : undefined;
 }
 
-// id khung ảnh trong config → slot trong kho.
-// KHOÁ THEO SKU: mỗi mã/quy cách chỉ lấy đúng slot của nó (cùng họ hộp thiếc được phép thay nhau),
-// KHÔNG fallback chéo sang ảnh tư liệu (leaf/liquor/spent/cert/farm/factory) hay sang quy cách khác.
-export const PHOTO_SLOTS: Record<string, string[]> = {
-  pouch100g: ['pouch100g'],
-  pouch500g: ['pouch500g'],
-  tin100g: ['tin100g', 'tinRed', 'tinBlue'],
-  gift200: ['gift200'],
-  giftSet: ['giftBox', 'tinRed', 'tinBlue'], // hộp biếu / hộp quà (hero Mẫu 2)
-  brewCup: ['liquor'], // ảnh tư liệu riêng, không dùng làm ảnh SKU
-};
+// ---------------------------------------------------------------------------
+// KHOÁ SKU (nghiêm ngặt). Mỗi SKU chỉ lấy đúng slot cùng tên trong kho ảnh.
+// Thiếu ảnh đúng SKU thì trả undefined → section ẨN khung.
+// CẤM fallback chéo: sang quy cách khác, hộp thiếc khác màu (tinRed/tinBlue), hay ảnh tư liệu
+// (leaf/liquor/spent/cert/farm/factory/concept). `brewCup` chưa có slot riêng → luôn ẩn, KHÔNG dùng `liquor`.
+// ---------------------------------------------------------------------------
+export const SKU_IDS = ['pouch100g', 'tin100g', 'gift200', 'pouch500g', 'giftBox', 'brewCup'] as const;
+export type SkuId = (typeof SKU_IDS)[number];
+
+export const isSkuId = (id: string): id is SkuId => (SKU_IDS as readonly string[]).includes(id);
+
+/** Ảnh đúng SKU của sản phẩm; `index` chỉ chọn trong các ảnh của CHÍNH SKU đó. */
+export function skuImage(slug: string, sku: SkuId, index = 0): string | undefined {
+  const arr = productPool(slug)[sku];
+  return arr?.length ? arr[Math.min(index, arr.length - 1)] : undefined;
+}
+
+/** Tất cả ảnh của đúng SKU (dải ảnh phụ); rỗng nếu thiếu. */
+export function skuImages(slug: string, sku: SkuId): string[] {
+  // brewCup chưa có slot riêng: không bao giờ lấy ảnh cho nó (không fallback sang SKU khác).
+  if (sku === 'brewCup') return [];
+  return [...(productPool(slug)[sku] ?? [])];
+}
+
+// id khung ảnh trong config → slot trong kho. Với SKU: slot trùng tên, không có đường lùi nào khác.
+export const PHOTO_SLOTS: Record<string, string[]> = Object.fromEntries(SKU_IDS.map((id) => [id, [id]]));
 
 /** Các id ảnh là ẢNH SẢN PHẨM theo SKU (được phép làm ảnh đại diện cho quy cách). */
-export const SKU_PHOTO_IDS = new Set(['pouch100g', 'pouch500g', 'tin100g', 'gift200', 'giftSet']);
+export const SKU_PHOTO_IDS = new Set<string>(SKU_IDS);
 
 export const COMPANY_SLOTS: Record<string, string> = {
   farm: 'farm',

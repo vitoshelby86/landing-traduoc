@@ -1,35 +1,162 @@
 {
-  "generatedAt": "2026-12-21T04:53:37.824Z",
+  "generatedAt": "2026-12-24T03:58:34.020Z",
   "pages": [
     {
-      "slug": "van-hy-tra-mau-2",
-      "title": "Vạn Hỷ Trà (Quà Biếu Thượng Hạng)",
-      "template": "editorial",
-      "filePath": "app/van-hy-tra-mau-2/page.tsx",
-      "heroImage": "",
-      "minPrice": 117000,
-      "variantCount": 6,
-      "warnings": [
-        "Chưa có ảnh hero",
-        "Chưa có phiếu lô truy xuất"
+      "slug": "xem-thu-section",
+      "title": "Xem thử section (draft)",
+      "filePath": "data/landingRegistry.json",
+      "draftOnly": true,
+      "sections": [
+        "BR-01-A",
+        "BR-01-B",
+        "BR-01-C",
+        "BR-04-A",
+        "BR-04-B",
+        "BR-04-C",
+        "BR-06-A",
+        "BR-06-B",
+        "BR-06-C",
+        "SL-01-A",
+        "SL-01-B",
+        "SL-01-C",
+        "SL-04-A",
+        "SL-04-B",
+        "SL-04-C",
+        "TR-01-A",
+        "TR-01-B",
+        "TR-01-C",
+        "SL-07-A",
+        "SL-07-B",
+        "SL-07-C",
+        "SL-13-A",
+        "SL-13-B",
+        "SL-13-C",
+        "GF-01-A",
+        "GF-01-B",
+        "GF-01-C",
+        "GF-03-A",
+        "GF-03-B",
+        "GF-03-C",
+        "LD-01-A",
+        "LD-01-B",
+        "LD-01-C",
+        "TY-01-A",
+        "TY-01-B",
+        "TY-01-C"
       ],
-      "createdAt": "2026-12-15T13:39:47+07:00",
-      "updatedAt": "2026-12-15T10:39:21Z"
-    },
-    {
-      "slug": "van-hy-tra",
-      "title": "Vạn Hỷ Trà — Trà Xanh Thái Nguyên",
-      "template": "editorial",
-      "filePath": "app/van-hy-tra/page.tsx",
-      "heroImage": "",
-      "minPrice": 117000,
-      "variantCount": 6,
-      "warnings": [
-        "Chưa có ảnh hero",
-        "Chưa có phiếu lô truy xuất"
-      ],
-      "createdAt": "2026-12-13T21:20:58+07:00",
-      "updatedAt": "2026-12-15T10:39:21Z"
+      "product": {
+        "name": "Vạn Hỷ Trà",
+        "productSlug": "van-hy-tra",
+        "tagline": "Trà đinh nõn thượng hạng Thái Nguyên, hương cốm tự nhiên, hậu ngọt.",
+        "highlights": [
+          "100% búp trà xanh Tân Cương, không tẩm ướp hương liệu.",
+          "Truy xuất nguồn gốc 8 bước đến từng lô đóng gói.",
+          "Xưởng sản xuất đạt chứng nhận ISO 22000:2018."
+        ],
+        "variants": [
+          {
+            "id": "vht-100g",
+            "label": "Vạn Hỷ Trà 100g (hộp thiếc)",
+            "sublabel": "Dùng thử, uống hàng ngày",
+            "sku": "tin100g",
+            "price": 117000,
+            "purpose": "trial"
+          },
+          {
+            "id": "vht-200g",
+            "label": "Combo quà biếu 200g",
+            "sublabel": "Hộp quà gọn đẹp",
+            "sku": "gift200",
+            "price": 234000,
+            "combo": true,
+            "recommended": true,
+            "purpose": "gift"
+          },
+          {
+            "id": "vht-500g",
+            "label": "Túi 500g",
+            "sublabel": "Dùng đều cho gia đình, văn phòng",
+            "sku": "pouch500g",
+            "price": 585000,
+            "combo": true,
+            "purpose": "daily"
+          }
+        ],
+        "ingredients": [
+          "100% búp trà xanh Tân Cương",
+          "Không tẩm ướp hương liệu"
+        ],
+        "experience": [
+          "Hương cốm non thanh mát",
+          "Vị chát nhẹ ở đầu lưỡi",
+          "Hậu ngọt",
+          "Nước trà xanh vàng trong"
+        ],
+        "brew": {
+          "amount": "5–8g trà / ấm 150–200ml",
+          "temperature": "80–85°C",
+          "time": "30–45 giây",
+          "note": "Hãm được 4–5 nước."
+        }
+      },
+      "gift": {
+        "headline": "Quà biếu trà Thái Nguyên cho đối tác và khách hàng",
+        "intro": "Bộ quà trà đóng hộp, gọn đẹp, phù hợp biếu tặng dịp lễ và tiếp khách doanh nghiệp.",
+        "items": [
+          {
+            "title": "Hộp quà Vạn Hỷ Trà",
+            "sku": "giftBox"
+          },
+          {
+            "title": "Quà biếu 200g",
+            "sku": "gift200"
+          }
+        ]
+      },
+      "trace": {
+        "steps": [
+          {
+            "step": 1,
+            "title": "Vùng trồng",
+            "detail": "Định danh rõ từng thửa trồng tại Tân Cương, Thái Nguyên."
+          },
+          {
+            "step": 2,
+            "title": "Chăm bón và thu hái",
+            "detail": "Ghi nhận nhật ký chăm sóc và sản lượng hái theo ngày."
+          },
+          {
+            "step": 3,
+            "title": "Sản xuất",
+            "detail": "Quy trình khép kín theo mã lô: phơi héo, diệt men, vò, sao khô, bảo quản."
+          },
+          {
+            "step": 4,
+            "title": "Kiểm nghiệm",
+            "detail": "Kiểm nghiệm theo dòng sản phẩm, tuân thủ hệ thống ISO 22000:2018."
+          },
+          {
+            "step": 5,
+            "title": "Đóng gói",
+            "detail": "Đóng gói đúng quy cách theo từng lô thành phẩm."
+          },
+          {
+            "step": 6,
+            "title": "Bán hàng",
+            "detail": "Ghi nhận đơn vị bán và nhân viên phụ trách đơn hàng."
+          },
+          {
+            "step": 7,
+            "title": "Vận chuyển",
+            "detail": "Đóng gói chống sốc, giao hàng toàn quốc."
+          },
+          {
+            "step": 8,
+            "title": "Phản hồi khách hàng",
+            "detail": "Khách xác thực đơn để phản hồi chất lượng từng lô trà."
+          }
+        ]
+      }
     }
   ]
 }
