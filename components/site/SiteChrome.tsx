@@ -50,13 +50,19 @@ export function siteChrome(codes: string[]) {
 
 type Chrome = ReturnType<typeof siteChrome>;
 
-export function SiteHeader({ chrome }: { chrome: Chrome }) {
+export function SiteHeader({ chrome, product }: { chrome: Chrome; product?: { name: string; image?: string } }) {
   return (
     <header className="bg-[#16241B] text-white">
       <div className="mx-auto flex max-w-6xl items-center gap-4 px-4 py-3">
-        <a href="#" className="shrink-0" aria-label={BRAND.name}>
+        <a href="#" className="inline-flex min-h-[44px] shrink-0 items-center" aria-label={BRAND.name}>
           <img src={logoFor('white')} alt={BRAND.name} className="h-9 w-auto" />
         </a>
+        {chrome.kind === 'retail' && product?.image && (
+          <div className="flex min-w-0 items-center gap-2">
+            <img src={product.image} alt={product.name} width={40} height={40} className="h-10 w-10 shrink-0 rounded-md bg-white object-contain" />
+            <span className="hidden max-w-[220px] truncate text-sm font-semibold lg:block">{product.name}</span>
+          </div>
+        )}
         <nav aria-label="Mục lục trang" className="hidden min-w-0 flex-1 items-center gap-6 md:flex">
           {chrome.nav.map((n) => (
             <a key={n.href} href={n.href} className="inline-flex min-h-[44px] items-center text-sm font-semibold text-white/90 hover:text-white">

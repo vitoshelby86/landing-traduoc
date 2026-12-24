@@ -168,12 +168,12 @@
         "SL-04-A",
         "TR-01-A",
         "GF-01-A",
-        "SL-13-A",
-        "TY-01-A"
+        "SL-13-A"
       ],
       "product": {
         "name": "Vạn Phúc Trà — Trà Móc Câu Thái Nguyên",
         "productSlug": "van-phuc-tra",
+        "heroImage": "https://traduoc.vn/wp-content/uploads/2025/06/01_ca1e30ec.jpg",
         "tagline": "Trà móc câu Thái Nguyên cánh xoăn nhỏ, nước xanh vàng, vị chát dịu và hậu ngọt — pha uống hằng ngày hay tiếp khách đều hợp. Mỗi gói có tem QR truy xuất 8 bước, chuẩn ISO 22000:2018.",
         "highlights": [
           "Trà móc câu Thái Nguyên, cánh xoăn nhỏ, nước xanh vàng, vị chát dịu hậu ngọt.",
@@ -277,8 +277,7 @@
         "BR-04-B",
         "BR-06-B",
         "TR-01-B",
-        "LD-01-B",
-        "TY-01-B"
+        "LD-01-B"
       ],
       "trace": {
         "steps": [

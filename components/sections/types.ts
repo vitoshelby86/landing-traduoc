@@ -74,6 +74,8 @@ export interface PageProduct {
   name: string;
   /** Khoá kho ảnh sale-kit, ví dụ 'van-hy-tra'. */
   productSlug: string;
+  /** Ảnh đại diện sản phẩm cho header trang bán lẻ (URL tuyệt đối, ví dụ traduoc.vn). */
+  heroImage?: string;
   tagline?: string;
   highlights?: string[];
   /** Thành phần (SL-04). */

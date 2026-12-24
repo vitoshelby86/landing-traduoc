@@ -76,7 +76,7 @@ export default async function LandingPage({ params }: { params: Promise<{ slug: 
   const chrome = siteChrome(sections.map((s) => s.code));
   return (
     <>
-      <SiteHeader chrome={chrome} />
+      <SiteHeader chrome={chrome} product={page.product ? { name: page.product.name, image: page.product.heroImage } : undefined} />
       <main className="w-full overflow-x-hidden">
         {sections.map((s) => {
           const Section = SECTION_COMPONENTS[s.code]!;
