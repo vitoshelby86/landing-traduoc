@@ -14,6 +14,8 @@ export interface OrderVariant {
   price?: number;
   /** Ảnh đúng SKU; không có thì ẩn khung ảnh. */
   image?: string;
+  /** Mã quy cách (SKU), gửi về Sheet để đối chiếu đơn. */
+  sku?: string;
 }
 
 type Tracker = {
@@ -52,6 +54,8 @@ export default function OrderForm({
   leadLabel = 'Tư vấn',
   quantityLabel = 'Số lượng dự kiến',
   styleId,
+  stickyTarget = '#order-form',
+  stickyLabel = 'Đặt hàng',
 }: {
   slug: string;
   productName: string;
@@ -68,6 +72,10 @@ export default function OrderForm({
   quantityLabel?: string;
   /** Chỉ đổi giao diện (Style A/B/C); không có thì giữ giao diện mặc định. */
   styleId?: StyleId;
+  /** Đích nút trên thanh đáy mobile (mặc định form đặt hàng). */
+  stickyTarget?: string;
+  /** Nhãn nút trên thanh đáy mobile. */
+  stickyLabel?: string;
 }) {
   const router = useRouter();
   const list = useMemo(() => (mode === 'order' ? variants : EMPTY), [mode, variants]);
@@ -76,6 +84,7 @@ export default function OrderForm({
   const [name, setName] = useState('');
   const [phone, setPhone] = useState('');
   const [note, setNote] = useState('');
+  const [address, setAddress] = useState('');
   const [bucket, setBucket] = useState('');
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState('');
@@ -132,6 +141,10 @@ export default function OrderForm({
       setError('Vui lòng nhập họ tên và số điện thoại.');
       return;
     }
+    if (mode === 'order' && !address.trim()) {
+      setError('Vui lòng nhập địa chỉ nhận hàng.');
+      return;
+    }
     if (quantityOptions?.length && !bucket) {
       setError(`Vui lòng chọn: ${quantityLabel.toLowerCase()}.`);
       return;
@@ -147,6 +160,9 @@ export default function OrderForm({
           slug,
           productName,
           variant: mode === 'order' ? (variant?.label ?? '') : leadLabel,
+          mode,
+          sku: mode === 'order' ? (variant?.sku ?? '') : '',
+          address: mode === 'order' ? address.trim() : '',
           quantity: mode === 'order' ? effQty : undefined,
           totalPrice: total,
           name: name.trim(),
@@ -325,6 +341,14 @@ export default function OrderForm({
         </label>
         <input id={`${uid}-phone`} className={FIELD_} value={phone} onChange={(e) => setPhone(e.target.value)} type="tel" inputMode="tel" autoComplete="tel" required />
       </div>
+      {mode === 'order' && (
+        <div>
+          <label htmlFor={`${uid}-address`} className={LABEL}>
+            Địa chỉ nhận hàng
+          </label>
+          <textarea id={`${uid}-address`} className={`${FIELD_} min-h-[88px]`} value={address} onChange={(e) => setAddress(e.target.value)} autoComplete="street-address" rows={2} required />
+        </div>
+      )}
       {withNote && (
         <div>
           <label htmlFor={`${uid}-note`} className={LABEL}>
@@ -446,8 +470,8 @@ export default function OrderForm({
             <a href={BRAND.hotlineTel} aria-label={`Gọi Hotline ${BRAND.hotline}`} className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-td-text/25 text-lg">
               ☎
             </a>
-            <a href="#order-form" className={sty ? `${btn(sty, 'light', 'primary')} shrink-0 !px-5 font-bold` : 'inline-flex min-h-[44px] shrink-0 items-center justify-center rounded-full bg-td-leaf px-5 text-base font-bold text-white'}>
-              Đặt hàng
+            <a href={stickyTarget} className={sty ? `${btn(sty, 'light', 'primary')} shrink-0 !px-5 font-bold` : 'inline-flex min-h-[44px] shrink-0 items-center justify-center rounded-full bg-td-leaf px-5 text-base font-bold text-white'}>
+              {stickyLabel}
             </a>
           </div>
         </div>

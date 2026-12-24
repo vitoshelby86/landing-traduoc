@@ -63,6 +63,6 @@ export const BRAND_TIMELINE = [
 
 /** Câu VAT cho phần giới thiệu năng lực, đã đi qua adsSafeText (viết hoa chữ đầu). */
 export const VAT_CAPTION = (() => {
-  const t = adsSafeText('Hỗ trợ xuất hóa đơn VAT miễn phí theo yêu cầu cho cá nhân/doanh nghiệp, giao hàng toàn quốc.');
+  const t = adsSafeText('Hỗ trợ xuất hóa đơn VAT theo yêu cầu cho cá nhân/doanh nghiệp, giao hàng toàn quốc.');
   return t.charAt(0).toUpperCase() + t.slice(1);
 })();

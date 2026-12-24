@@ -33,7 +33,7 @@ export default function LD01B({ page }: SectionProps) {
           </p>
         </div>
         <div className="rounded-3xl bg-[#3F7D48] p-3 shadow-2xl sm:p-5">
-          <OrderForm styleId="B" slug={page.slug} productName={page.product?.name ?? page.title} mode="lead" layout="quick" leadLabel={LD_LABEL} submitLabel={LD_SUBMIT} />
+          <OrderForm styleId="B" slug={page.slug} productName={page.product?.name ?? page.title} mode="lead" layout="quick" stickyBar stickyTarget="#lead-form" stickyLabel="Nhận tư vấn" leadLabel={LD_LABEL} submitLabel={LD_SUBMIT} />
         </div>
       </div>
     </StyledSection>

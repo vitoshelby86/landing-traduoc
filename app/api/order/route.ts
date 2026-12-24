@@ -11,7 +11,10 @@ export async function POST(req: NextRequest) {
       eventId,
       slug,
       productName,
+      mode,
       variant,
+      sku,
+      address,
       quantity,
       totalPrice,
       name,
@@ -28,12 +31,24 @@ export async function POST(req: NextRequest) {
       return NextResponse.json({ error: 'Thiếu họ tên hoặc số điện thoại' }, { status: 400 });
     }
 
+    const isOrder = mode === 'order';
+    if (isOrder && (!sku || !String(address ?? '').trim())) {
+      return NextResponse.json({ error: 'Thiếu mã quy cách hoặc địa chỉ nhận hàng' }, { status: 400 });
+    }
+
     const clientIp = req.headers.get('x-forwarded-for')?.split(',')[0]?.trim() || '';
     const userAgent = req.headers.get('user-agent') || '';
 
+    // Đơn/lead phải ghi được vào Google Sheet trước khi báo thành công. Thiếu cấu hình hoặc Sheet lỗi thì trả lỗi thật.
     const sheetUrl = process.env.SHEET_WEBHOOK_URL;
-    if (sheetUrl) {
-      await fetch(sheetUrl, {
+    if (!sheetUrl) {
+      console.error('[api/order] THIẾU biến SHEET_WEBHOOK_URL: không ghi được đơn vào Google Sheet.');
+      return NextResponse.json({ error: 'Hệ thống nhận đơn đang gián đoạn', code: 'sheet_not_configured' }, { status: 503 });
+    }
+
+    let sheetRes: Response;
+    try {
+      sheetRes = await fetch(sheetUrl, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
@@ -45,7 +60,6 @@ export async function POST(req: NextRequest) {
           totalPrice,
           name,
           phone,
-          note: note || '',
           utm_source: utm?.utm_source || '',
           utm_medium: utm?.utm_medium || '',
           utm_campaign: utm?.utm_campaign || '',
@@ -53,8 +67,18 @@ export async function POST(req: NextRequest) {
           utm_term: utm?.utm_term || '',
           fbclid: utm?.fbclid || '',
           sourceUrl,
+          address: isOrder ? String(address).trim() : '',
+          sku: isOrder ? String(sku) : '',
+          note: note || '',
         }),
       });
+    } catch (err) {
+      console.error('[api/order] Lỗi mạng khi gửi Google Sheet:', err);
+      return NextResponse.json({ error: 'Chưa ghi được đơn vào hệ thống', code: 'sheet_network' }, { status: 502 });
+    }
+    if (!sheetRes.ok) {
+      console.error(`[api/order] Google Sheet trả HTTP ${sheetRes.status}: đơn chưa được ghi.`);
+      return NextResponse.json({ error: 'Chưa ghi được đơn vào hệ thống', code: 'sheet_http' }, { status: 502 });
     }
 
     const pixelId = fbPixelId || process.env.META_PIXEL_ID;
@@ -93,7 +117,7 @@ export async function POST(req: NextRequest) {
             ],
           }),
         }
-      );
+      ).catch((err) => console.error('[api/order] Meta CAPI lỗi (đơn đã ghi vào Sheet):', err));
     }
 
     return NextResponse.json({ ok: true });

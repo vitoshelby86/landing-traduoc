@@ -11,6 +11,7 @@ import {
   variantLetter,
 } from '@/components/sections/registry';
 import type { LandingRegistryEntry } from '@/components/sections/types';
+import { SiteFooter, SiteHeader, anchorFor, siteChrome } from '@/components/site/SiteChrome';
 
 // Route render động tối thiểu: đọc data/landingRegistry.json, chỉ dựng section ĐÃ DUYỆT và có component.
 // Khi chạy dev (không phải production) section 'draft' cũng hiện để người dùng xem thử và duyệt.
@@ -72,12 +73,21 @@ export default async function LandingPage({ params }: { params: Promise<{ slug: 
     );
   }
 
+  const chrome = siteChrome(sections.map((s) => s.code));
   return (
-    <main className="w-full overflow-x-hidden">
-      {sections.map((s) => {
-        const Section = SECTION_COMPONENTS[s.code]!;
-        return <Section key={s.code} page={page} logoVariant={s.logoVariant} />;
-      })}
-    </main>
+    <>
+      <SiteHeader chrome={chrome} />
+      <main className="w-full overflow-x-hidden">
+        {sections.map((s) => {
+          const Section = SECTION_COMPONENTS[s.code]!;
+          return (
+            <div key={s.code} id={anchorFor(s.code)}>
+              <Section page={page} logoVariant={s.logoVariant} />
+            </div>
+          );
+        })}
+      </main>
+      <SiteFooter />
+    </>
   );
 }

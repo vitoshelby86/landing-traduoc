@@ -12,6 +12,7 @@ export function sl13Data(page: LandingRegistryEntry): { slug: string; productNam
     productName: adsSafeText(p.name),
     variants: p.variants.map((v) => ({
       id: v.id,
+      sku: v.sku,
       label: adsSafeText(v.label),
       price: v.price,
       image: skuImage(p.productSlug, v.sku),
